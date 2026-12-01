@@ -27,3 +27,31 @@ trajectory following. They do not currently consume EEG destination candidates.
 The EEG CLI can optionally publish a candidate on `/bci/destination_candidate`
 (`std_msgs/msg/String`, `left` or `right`). Mapping a confirmed candidate to
 actual destination coordinates remains an integration step.
+
+### Drive around a selected cone
+
+With the TurtleBot camera, camera calibration and odometry running, build the
+navigation packages from the repository root and source the overlay in both
+terminals. Start with the robot stationary and both cones fully in view.
+
+```bash
+colcon build --packages-select perception plannedcntrl
+source install/setup.bash
+ros2 run perception cone_publisher
+```
+
+In the second terminal choose the cone as seen from the robot:
+
+```bash
+source install/setup.bash
+ros2 run plannedcntrl turtlebot_control --ros-args -p cone_side:=left
+```
+
+Use `cone_side:=right` for the opposite cone. The controller waits for ten
+consecutive observations containing exactly two forward cones, plans past the
+outside of the chosen cone, then returns to its lateral position beyond it.
+Both cones are included in the clearance check. The controller waits if the
+approach is too close or the computed path has insufficient clearance.
+The run uses the initial snapshot. To take a fresh snapshot with the same
+choice, call `ros2 service call /replan std_srvs/srv/Trigger "{}"` in the
+default namespace. Omitting `cone_side` selects the original six-foot goal.

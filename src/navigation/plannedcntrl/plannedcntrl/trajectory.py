@@ -355,9 +355,23 @@ def path_clearance(waypoints, obstacles):
     )
 
 
-def plan_trajectory(obstacles_base, robot_pose, mode='bezier', plot=True):
-    """Plan from `robot_pose` (x, y, yaw in odom) to a point GOAL_DISTANCE
-    straight ahead. `obstacles_base` is cone (x, y) in base_link.
+def ordered_cone_pair(points):
+    """Order exactly two forward detections from camera left to camera right."""
+    if len(points) != 2 or any(x <= 0 or not np.isfinite((x, y)).all()
+                               for x, y in points):
+        return None
+    bearings = [np.arctan2(y, x) for x, y in points]
+    if np.isclose(*bearings):
+        return None
+    return [points[i] for i in np.argsort(bearings)[::-1]]
+
+
+def plan_trajectory(obstacles_base, robot_pose, mode='bezier', plot=True,
+                    cone_side=None, tracking_offset=0.0):
+    """Plan straight ahead or around the outside of a selected cone.
+
+    robot_pose is the base pose in odom. Cone positions are in base_link.
+    tracking_offset locates the controlled point ahead of the base origin.
 
     Returns timed waypoints: [(t, x, y, theta, v)].
     """
@@ -370,16 +384,33 @@ def plan_trajectory(obstacles_base, robot_pose, mode='bezier', plot=True):
             y1 + px * np.sin(yaw) + py * np.cos(yaw),
         ])
 
-    start = np.array([x1, y1])
-    goal = to_odom((GOAL_DISTANCE, 0.0))
+    start = to_odom((tracking_offset, 0.0))
+    goal = to_odom((tracking_offset + GOAL_DISTANCE, 0.0))
     obstacles = [to_odom(o) for o in obstacles_base]
 
-    vertices = avoid_obstacles([start, goal], obstacles)
+    route = [start, goal]
+    if cone_side is not None:
+        pair = ordered_cone_pair(obstacles_base)
+        if pair is None or cone_side not in ('left', 'right'):
+            raise ValueError('select left or right with two distinct forward cones')
+        left = cone_side == 'left'
+        x, y = pair[0 if left else 1]
+        margin = SAFETY * OBSTACLE_RADIUS + tracking_offset
+        if x - margin <= tracking_offset:
+            raise ValueError('selected cone is too close for a forward approach')
+        outside = y + (margin if left else -margin)
+        route = [start, to_odom((x - margin, outside)),
+                 to_odom((x + margin, outside)), to_odom((x + 2 * margin, y))]
+
+    vertices = avoid_obstacles(route, obstacles)
     raw = vertices
     if mode == 'bezier':
         vertices = fillet_corners(vertices)
 
     waypoints = waypoints_from_vertices(vertices)
+    if (cone_side is not None and
+            path_clearance(waypoints, obstacles) < OBSTACLE_RADIUS + tracking_offset):
+        raise ValueError('insufficient clearance around the cone pair')
     # 'straight' is the naive path-to-trajectory conversion: constant velocity
     # along each segment, with no curvature awareness. That is what makes it
     # jerky at a corner. 'bezier' both rounds the corner and slows for whatever

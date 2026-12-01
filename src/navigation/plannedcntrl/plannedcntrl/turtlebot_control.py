@@ -10,7 +10,7 @@ from geometry_msgs.msg import PoseArray, Twist
 from rclpy.node import Node
 from std_srvs.srv import Trigger
 
-from plannedcntrl.trajectory import plan_trajectory, sample_trajectory
+from plannedcntrl.trajectory import ordered_cone_pair, plan_trajectory, sample_trajectory
 
 OFFSET_L = 0.10
 GOAL_TOL = 0.05
@@ -29,6 +29,11 @@ class TurtleBotController(Node):
         super().__init__('turtlebot_controller')
 
         self.declare_parameter('path_mode', 'bezier')   # 'straight' or 'bezier'
+        self.declare_parameter('cone_side', 'auto')
+        side = self.get_parameter('cone_side').value
+        if side not in ('auto', 'left', 'right'):
+            raise ValueError('cone_side must be auto, left or right')
+        self.cone_side = None if side == 'auto' else side
         self.declare_parameter('k1', 1.0)
         self.declare_parameter('k2', 1.0)
         self.declare_parameter('offset_l', OFFSET_L)
@@ -95,7 +100,7 @@ class TurtleBotController(Node):
             self.pub.publish(Twist())
             self.get_logger().info(
                 'Goal reached. Call the replan service to go again: '
-                'ros2 service call /turtlebot_controller/replan '
+                'ros2 service call /replan '
                 'std_srvs/srv/Trigger'
             )
             return
@@ -121,7 +126,14 @@ class TurtleBotController(Node):
         if self.planned:
             return
 
-        self.snapshot.append([(p.position.x, p.position.y) for p in msg.poses])
+        points = [(p.position.x, p.position.y) for p in msg.poses]
+        if self.cone_side:
+            points = ordered_cone_pair(points)
+            if points is None:
+                self.snapshot.clear()
+                return
+        self.snapshot.append(points)
+        self.snapshot = self.snapshot[-SNAPSHOT_FRAMES:]
         if len(self.snapshot) < SNAPSHOT_FRAMES:
             return
 
@@ -129,22 +141,21 @@ class TurtleBotController(Node):
         if pose is None:
             self.get_logger().warn('TF not ready; retrying')
             return
-        x, y, theta = pose
-
-        # Plan from the controlled point, not the robot's center. Otherwise
-        # t=0 opens with an offset_l error pulling backwards and the robot
-        # crawls off the line.
-        start = (x + self.offset_l * math.cos(theta),
-                 y + self.offset_l * math.sin(theta),
-                 theta)
-
-        obstacles = self._consolidate(self.snapshot)
+        if self.cone_side:
+            obstacles = np.median(self.snapshot, axis=0).tolist()
+        else:
+            obstacles = self._consolidate(self.snapshot)
+        try:
+            self.trajectory = plan_trajectory(
+                obstacles, pose, mode=self.path_mode, plot=False,
+                cone_side=self.cone_side, tracking_offset=self.offset_l,
+            )
+        except ValueError as exc:
+            self.get_logger().warn(f'Waiting for a feasible cone route: {exc}',
+                                   throttle_duration_sec=5.0)
+            self.snapshot.clear()
+            return
         self.planned = True
-        self.get_logger().info(
-            f'Planning around {len(obstacles)} cone(s) from '
-            f'{SNAPSHOT_FRAMES} frames, mode={self.path_mode}'
-        )
-        self.trajectory = plan_trajectory(obstacles, start, mode=self.path_mode)
         self.t_start = self.get_clock().now()
         self.get_logger().info(
             f'Trajectory: {len(self.trajectory)} points, '

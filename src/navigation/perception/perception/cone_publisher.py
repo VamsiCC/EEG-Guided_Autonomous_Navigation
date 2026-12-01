@@ -145,8 +145,6 @@ class ImageSubscriber(Node):
         if len(masks) != self.last_count:
             self.get_logger().info(f'{len(masks)} cone(s) detected')
             self.last_count = len(masks)
-        if not masks:
-            return
 
         cones = PoseArray()
         cones.header.stamp = msg.header.stamp
@@ -187,6 +185,7 @@ class ImageSubscriber(Node):
                 f'depth={depth:.3f}m'
             )
 
+        # Publish empty observations too so a lost pair resets acquisition.
         self.cones_pub.publish(cones)
 
     def camera_info_callback(self, msg):
