@@ -1,0 +1,334 @@
+{
+  "method": "csp",
+  "evaluation": "session_holdout",
+  "labels": [
+    "left",
+    "right"
+  ],
+  "train_trials": 42,
+  "excluded_train_rest_trials": 17,
+  "test_trials": 25,
+  "scored_test_trials": 17,
+  "test_rest_trials": 8,
+  "balanced_accuracy": 0.5,
+  "confusion_matrix": [
+    [
+      8,
+      0
+    ],
+    [
+      9,
+      0
+    ]
+  ],
+  "classification": {
+    "left": {
+      "precision": 0.47058823529411764,
+      "recall": 1.0,
+      "f1-score": 0.64,
+      "support": 8.0
+    },
+    "right": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 9.0
+    },
+    "accuracy": 0.47058823529411764,
+    "macro avg": {
+      "precision": 0.23529411764705882,
+      "recall": 0.5,
+      "f1-score": 0.32,
+      "support": 17.0
+    },
+    "weighted avg": {
+      "precision": 0.22145328719723184,
+      "recall": 0.47058823529411764,
+      "f1-score": 0.3011764705882353,
+      "support": 17.0
+    }
+  },
+  "candidate_threshold": 0.8,
+  "candidate_window_coverage": 0.0,
+  "candidate_window_accuracy": null,
+  "rest_false_candidate_window_rate": 0.0,
+  "rejected_trials": [
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_000_right.npz",
+      "reason": "large input amplitude / possible artifact or electrical interference"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_005_left.npz",
+      "reason": "large input amplitude / possible artifact or electrical interference"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_006_right.npz",
+      "reason": "large input amplitude / possible artifact or electrical interference"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_007_rest.npz",
+      "reason": "large input amplitude / possible artifact or electrical interference"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_014_rest.npz",
+      "reason": "large input amplitude / possible artifact or electrical interference"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_017_right.npz",
+      "reason": "large input amplitude / possible artifact or electrical interference"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_028_left.npz",
+      "reason": "large input amplitude / possible artifact or electrical interference"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_029_rest.npz",
+      "reason": "large input amplitude / possible artifact or electrical interference"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_037_left.npz",
+      "reason": "large input amplitude / possible artifact or electrical interference"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_045_left.npz",
+      "reason": "large input amplitude / possible artifact or electrical interference"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_047_rest.npz",
+      "reason": "large input amplitude / possible artifact or electrical interference"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_048_left.npz",
+      "reason": "large input amplitude / possible artifact or electrical interference"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_049_rest.npz",
+      "reason": "large input amplitude / possible artifact or electrical interference"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_050_right.npz",
+      "reason": "large input amplitude / possible artifact or electrical interference"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_051_rest.npz",
+      "reason": "large input amplitude / possible artifact or electrical interference"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_053_right.npz",
+      "reason": "large input amplitude / possible artifact or electrical interference"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_054_left.npz",
+      "reason": "large input amplitude / possible artifact or electrical interference"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_055_rest.npz",
+      "reason": "large input amplitude / possible artifact or electrical interference"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_056_right.npz",
+      "reason": "large input amplitude / possible artifact or electrical interference"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_058_left.npz",
+      "reason": "large input amplitude / possible artifact or electrical interference"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_059_rest.npz",
+      "reason": "large input amplitude / possible artifact or electrical interference"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_061_left.npz",
+      "reason": "large input amplitude / possible artifact or electrical interference"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_062_rest.npz",
+      "reason": "large input amplitude / possible artifact or electrical interference"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_063_right.npz",
+      "reason": "large input amplitude / possible artifact or electrical interference"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_064_left.npz",
+      "reason": "large input amplitude / possible artifact or electrical interference"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_065_rest.npz",
+      "reason": "large input amplitude / possible artifact or electrical interference"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_066_rest.npz",
+      "reason": "large input amplitude / possible artifact or electrical interference"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_079_right.npz",
+      "reason": "large input amplitude / possible artifact or electrical interference"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_081_rest.npz",
+      "reason": "large input amplitude / possible artifact or electrical interference"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_082_right.npz",
+      "reason": "large input amplitude / possible artifact or electrical interference"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_085_rest.npz",
+      "reason": "large input amplitude / possible artifact or electrical interference"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_validation01/trial_004_rest.npz",
+      "reason": "large input amplitude / possible artifact or electrical interference"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_validation01/trial_005_left.npz",
+      "reason": "large input amplitude / possible artifact or electrical interference"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_validation01/trial_017_left.npz",
+      "reason": "large input amplitude / possible artifact or electrical interference"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_validation01/trial_024_right.npz",
+      "reason": "large input amplitude / possible artifact or electrical interference"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_validation01/trial_025_rest.npz",
+      "reason": "large input amplitude / possible artifact or electrical interference"
+    }
+  ],
+  "train_files": [
+    "data/eeg/motor_C3_C4_session01/trial_001_left.npz",
+    "data/eeg/motor_C3_C4_session01/trial_002_rest.npz",
+    "data/eeg/motor_C3_C4_session01/trial_003_right.npz",
+    "data/eeg/motor_C3_C4_session01/trial_004_rest.npz",
+    "data/eeg/motor_C3_C4_session01/trial_008_left.npz",
+    "data/eeg/motor_C3_C4_session01/trial_009_right.npz",
+    "data/eeg/motor_C3_C4_session01/trial_010_left.npz",
+    "data/eeg/motor_C3_C4_session01/trial_011_rest.npz",
+    "data/eeg/motor_C3_C4_session01/trial_012_right.npz",
+    "data/eeg/motor_C3_C4_session01/trial_013_left.npz",
+    "data/eeg/motor_C3_C4_session01/trial_015_rest.npz",
+    "data/eeg/motor_C3_C4_session01/trial_016_left.npz",
+    "data/eeg/motor_C3_C4_session01/trial_018_rest.npz",
+    "data/eeg/motor_C3_C4_session01/trial_019_right.npz",
+    "data/eeg/motor_C3_C4_session01/trial_020_left.npz",
+    "data/eeg/motor_C3_C4_session01/trial_021_right.npz",
+    "data/eeg/motor_C3_C4_session01/trial_022_left.npz",
+    "data/eeg/motor_C3_C4_session01/trial_023_rest.npz",
+    "data/eeg/motor_C3_C4_session01/trial_024_rest.npz",
+    "data/eeg/motor_C3_C4_session01/trial_025_left.npz",
+    "data/eeg/motor_C3_C4_session01/trial_026_right.npz",
+    "data/eeg/motor_C3_C4_session01/trial_027_right.npz",
+    "data/eeg/motor_C3_C4_session01/trial_030_rest.npz",
+    "data/eeg/motor_C3_C4_session01/trial_031_right.npz",
+    "data/eeg/motor_C3_C4_session01/trial_032_left.npz",
+    "data/eeg/motor_C3_C4_session01/trial_033_right.npz",
+    "data/eeg/motor_C3_C4_session01/trial_034_left.npz",
+    "data/eeg/motor_C3_C4_session01/trial_035_rest.npz",
+    "data/eeg/motor_C3_C4_session01/trial_036_rest.npz",
+    "data/eeg/motor_C3_C4_session01/trial_038_right.npz",
+    "data/eeg/motor_C3_C4_session01/trial_039_right.npz",
+    "data/eeg/motor_C3_C4_session01/trial_040_left.npz",
+    "data/eeg/motor_C3_C4_session01/trial_041_rest.npz",
+    "data/eeg/motor_C3_C4_session01/trial_042_right.npz",
+    "data/eeg/motor_C3_C4_session01/trial_043_left.npz",
+    "data/eeg/motor_C3_C4_session01/trial_044_rest.npz",
+    "data/eeg/motor_C3_C4_session01/trial_046_right.npz",
+    "data/eeg/motor_C3_C4_session01/trial_052_left.npz",
+    "data/eeg/motor_C3_C4_session01/trial_057_right.npz",
+    "data/eeg/motor_C3_C4_session01/trial_060_right.npz",
+    "data/eeg/motor_C3_C4_session01/trial_067_right.npz",
+    "data/eeg/motor_C3_C4_session01/trial_068_left.npz",
+    "data/eeg/motor_C3_C4_session01/trial_069_left.npz",
+    "data/eeg/motor_C3_C4_session01/trial_070_right.npz",
+    "data/eeg/motor_C3_C4_session01/trial_071_rest.npz",
+    "data/eeg/motor_C3_C4_session01/trial_072_rest.npz",
+    "data/eeg/motor_C3_C4_session01/trial_073_left.npz",
+    "data/eeg/motor_C3_C4_session01/trial_074_right.npz",
+    "data/eeg/motor_C3_C4_session01/trial_075_left.npz",
+    "data/eeg/motor_C3_C4_session01/trial_076_right.npz",
+    "data/eeg/motor_C3_C4_session01/trial_077_rest.npz",
+    "data/eeg/motor_C3_C4_session01/trial_078_rest.npz",
+    "data/eeg/motor_C3_C4_session01/trial_080_left.npz",
+    "data/eeg/motor_C3_C4_session01/trial_083_left.npz",
+    "data/eeg/motor_C3_C4_session01/trial_084_left.npz",
+    "data/eeg/motor_C3_C4_session01/trial_086_right.npz",
+    "data/eeg/motor_C3_C4_session01/trial_087_right.npz",
+    "data/eeg/motor_C3_C4_session01/trial_088_left.npz",
+    "data/eeg/motor_C3_C4_session01/trial_089_rest.npz"
+  ],
+  "fit_files": [
+    "data/eeg/motor_C3_C4_session01/trial_001_left.npz",
+    "data/eeg/motor_C3_C4_session01/trial_003_right.npz",
+    "data/eeg/motor_C3_C4_session01/trial_008_left.npz",
+    "data/eeg/motor_C3_C4_session01/trial_009_right.npz",
+    "data/eeg/motor_C3_C4_session01/trial_010_left.npz",
+    "data/eeg/motor_C3_C4_session01/trial_012_right.npz",
+    "data/eeg/motor_C3_C4_session01/trial_013_left.npz",
+    "data/eeg/motor_C3_C4_session01/trial_016_left.npz",
+    "data/eeg/motor_C3_C4_session01/trial_019_right.npz",
+    "data/eeg/motor_C3_C4_session01/trial_020_left.npz",
+    "data/eeg/motor_C3_C4_session01/trial_021_right.npz",
+    "data/eeg/motor_C3_C4_session01/trial_022_left.npz",
+    "data/eeg/motor_C3_C4_session01/trial_025_left.npz",
+    "data/eeg/motor_C3_C4_session01/trial_026_right.npz",
+    "data/eeg/motor_C3_C4_session01/trial_027_right.npz",
+    "data/eeg/motor_C3_C4_session01/trial_031_right.npz",
+    "data/eeg/motor_C3_C4_session01/trial_032_left.npz",
+    "data/eeg/motor_C3_C4_session01/trial_033_right.npz",
+    "data/eeg/motor_C3_C4_session01/trial_034_left.npz",
+    "data/eeg/motor_C3_C4_session01/trial_038_right.npz",
+    "data/eeg/motor_C3_C4_session01/trial_039_right.npz",
+    "data/eeg/motor_C3_C4_session01/trial_040_left.npz",
+    "data/eeg/motor_C3_C4_session01/trial_042_right.npz",
+    "data/eeg/motor_C3_C4_session01/trial_043_left.npz",
+    "data/eeg/motor_C3_C4_session01/trial_046_right.npz",
+    "data/eeg/motor_C3_C4_session01/trial_052_left.npz",
+    "data/eeg/motor_C3_C4_session01/trial_057_right.npz",
+    "data/eeg/motor_C3_C4_session01/trial_060_right.npz",
+    "data/eeg/motor_C3_C4_session01/trial_067_right.npz",
+    "data/eeg/motor_C3_C4_session01/trial_068_left.npz",
+    "data/eeg/motor_C3_C4_session01/trial_069_left.npz",
+    "data/eeg/motor_C3_C4_session01/trial_070_right.npz",
+    "data/eeg/motor_C3_C4_session01/trial_073_left.npz",
+    "data/eeg/motor_C3_C4_session01/trial_074_right.npz",
+    "data/eeg/motor_C3_C4_session01/trial_075_left.npz",
+    "data/eeg/motor_C3_C4_session01/trial_076_right.npz",
+    "data/eeg/motor_C3_C4_session01/trial_080_left.npz",
+    "data/eeg/motor_C3_C4_session01/trial_083_left.npz",
+    "data/eeg/motor_C3_C4_session01/trial_084_left.npz",
+    "data/eeg/motor_C3_C4_session01/trial_086_right.npz",
+    "data/eeg/motor_C3_C4_session01/trial_087_right.npz",
+    "data/eeg/motor_C3_C4_session01/trial_088_left.npz"
+  ],
+  "test_files": [
+    "data/eeg/motor_C3_C4_validation01/trial_000_left.npz",
+    "data/eeg/motor_C3_C4_validation01/trial_001_right.npz",
+    "data/eeg/motor_C3_C4_validation01/trial_002_rest.npz",
+    "data/eeg/motor_C3_C4_validation01/trial_003_right.npz",
+    "data/eeg/motor_C3_C4_validation01/trial_006_left.npz",
+    "data/eeg/motor_C3_C4_validation01/trial_007_right.npz",
+    "data/eeg/motor_C3_C4_validation01/trial_008_rest.npz",
+    "data/eeg/motor_C3_C4_validation01/trial_009_rest.npz",
+    "data/eeg/motor_C3_C4_validation01/trial_010_left.npz",
+    "data/eeg/motor_C3_C4_validation01/trial_011_right.npz",
+    "data/eeg/motor_C3_C4_validation01/trial_012_rest.npz",
+    "data/eeg/motor_C3_C4_validation01/trial_013_left.npz",
+    "data/eeg/motor_C3_C4_validation01/trial_014_right.npz",
+    "data/eeg/motor_C3_C4_validation01/trial_015_rest.npz",
+    "data/eeg/motor_C3_C4_validation01/trial_016_right.npz",
+    "data/eeg/motor_C3_C4_validation01/trial_018_left.npz",
+    "data/eeg/motor_C3_C4_validation01/trial_019_rest.npz",
+    "data/eeg/motor_C3_C4_validation01/trial_020_right.npz",
+    "data/eeg/motor_C3_C4_validation01/trial_021_left.npz",
+    "data/eeg/motor_C3_C4_validation01/trial_022_rest.npz",
+    "data/eeg/motor_C3_C4_validation01/trial_023_right.npz",
+    "data/eeg/motor_C3_C4_validation01/trial_026_left.npz",
+    "data/eeg/motor_C3_C4_validation01/trial_027_right.npz",
+    "data/eeg/motor_C3_C4_validation01/trial_028_left.npz",
+    "data/eeg/motor_C3_C4_validation01/trial_029_rest.npz"
+  ],
+  "note": "Window scores are uncalibrated. Validate latched decisions and idle false activations live. Trial holdout alone does not establish generalization to another session. Binary CSP always predicts left or right; rest is NOT a learned class. Run only during a deliberate selection attempt."
+}

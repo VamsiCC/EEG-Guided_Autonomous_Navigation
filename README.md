@@ -11,6 +11,12 @@ The EEG workflow is in [`src/eeg`](src/eeg).
   model design, data formats, current evidence, and planned robot integration.
 - [Detailed EEG implementation guide](docs/eeg_pipeline.md): additional experiment
   and implementation notes.
+- [December 17 demo work plan](docs/demo_plan.md): today's recording commands,
+  offline analysis, fresh validation, and integration milestones.
+- [December 3 model comparison](docs/eeg_results_2026-12-03.md): results from
+  the existing C3/C4 data and what they imply for the next collection.
+- [External model review and tests](docs/external_models_review.md): neuromotion,
+  EEGDrone, pretrained EEGNet, and arm-project compatibility and measured results.
 
 The default setup is **8-channel Cyton mode** with **binary CSP + logistic
 regression**, following the classifier design in OpenBCI's motor imagery
@@ -21,6 +27,12 @@ Each live prediction run is one bounded destination-selection attempt.
 ```bash
 python3 -m src.eeg --help
 ```
+
+The offline `analyze` command compares binary CSP/logistic regression,
+CSP/shrinkage LDA, and band-power/shrinkage LDA on identical grouped folds,
+with a selection-adjusted permutation test. Install its plotting dependencies
+with `python -m pip install -r requirements-eeg-analysis.txt`. Collection can
+optionally retain pre-cue rest with `--baseline-seconds 2 --rest-seconds 3`.
 
 The existing ROS 2 packages in `src/navigation` implement cone perception and
 trajectory following. They do not currently consume EEG destination candidates.

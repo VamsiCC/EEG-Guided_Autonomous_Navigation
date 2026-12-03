@@ -1,0 +1,794 @@
+{
+  "model": "models/eeg/participant01_csp_C3_C4_session01.pkl",
+  "evaluation": "session_holdout",
+  "channel_names": [
+    "C3",
+    "C4"
+  ],
+  "channels": [
+    1,
+    3
+  ],
+  "sample_rate_hz": 250.0,
+  "datasets": {
+    "data/eeg/motor_C3_C4_session01": {
+      "recorded": {
+        "right": 30,
+        "left": 30,
+        "rest": 30
+      },
+      "accepted": {
+        "left": 21,
+        "rest": 17,
+        "right": 21
+      },
+      "total": 90,
+      "session_ids": [
+        "9c67e757-7d96-49df-b12d-2995c8f2d947"
+      ],
+      "files": [
+        {
+          "file": "data/eeg/motor_C3_C4_session01/trial_000_right.npz",
+          "sha256": "7893e0f9531e1895bb535c4992054fbc5acb3541f4ce422942f1310df2f720c3",
+          "label": "right",
+          "quality_error": "large input amplitude / possible artifact or electrical interference"
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_session01/trial_001_left.npz",
+          "sha256": "6dbf7169ab71d352140c0dcc75ee7780d9ff96969bc9702d30d488ecd695161f",
+          "label": "left",
+          "quality_error": null
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_session01/trial_002_rest.npz",
+          "sha256": "7f36830762c537d8f3bf937ba38357cff0643aacd74511aa18e32d30ef7ce172",
+          "label": "rest",
+          "quality_error": null
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_session01/trial_003_right.npz",
+          "sha256": "75df6ff1176397db7983275eaef89e9266c54dd9b1e3a3d5bc083d44ec4fa798",
+          "label": "right",
+          "quality_error": null
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_session01/trial_004_rest.npz",
+          "sha256": "4870f7da69938e4830fcaf1dc1d2ad70ff8f8b7d3b9525dc8d96adc078c7c6dd",
+          "label": "rest",
+          "quality_error": null
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_session01/trial_005_left.npz",
+          "sha256": "6a195e70bd90482f307a5bba8ee78725fa99279cd01eed38bb855b48bffd7a78",
+          "label": "left",
+          "quality_error": "large input amplitude / possible artifact or electrical interference"
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_session01/trial_006_right.npz",
+          "sha256": "4cb106725f2e3d075864fb81fbdc6003dcaaefd0c803253c6098b594d5aae188",
+          "label": "right",
+          "quality_error": "large input amplitude / possible artifact or electrical interference"
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_session01/trial_007_rest.npz",
+          "sha256": "3e944683fde2fa5e3bc3694df978521da19448ada27264ee65e24be83f6e0777",
+          "label": "rest",
+          "quality_error": "large input amplitude / possible artifact or electrical interference"
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_session01/trial_008_left.npz",
+          "sha256": "d773815c8fb538a811ffebffff1479714470fdfecb967b946530e1624928423a",
+          "label": "left",
+          "quality_error": null
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_session01/trial_009_right.npz",
+          "sha256": "461deacaa9fe0b1077a044c5450da5a9505076205bc8c5f3077c9970cc68f8bd",
+          "label": "right",
+          "quality_error": null
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_session01/trial_010_left.npz",
+          "sha256": "329f8c2464bb8257eea18ea01f0f1edf210b1130dd6c5ac31c5af6bcb169b327",
+          "label": "left",
+          "quality_error": null
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_session01/trial_011_rest.npz",
+          "sha256": "a78496c00d57f76621f50cf263105684dc9a04c33757dab853616a9911cc9898",
+          "label": "rest",
+          "quality_error": null
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_session01/trial_012_right.npz",
+          "sha256": "0045245f064750d4afd33da6c0660074808e29ea6bb7a68c4245e1c895a7e7e7",
+          "label": "right",
+          "quality_error": null
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_session01/trial_013_left.npz",
+          "sha256": "5b29166f0120cba5eb96070bae2a15575f823cf283bb662ab298c88e7dba9bd5",
+          "label": "left",
+          "quality_error": null
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_session01/trial_014_rest.npz",
+          "sha256": "2b3f2dbb76d939511fd5f0996cf95d64beffe09df3fc821b1e5f0eb3e544c5ad",
+          "label": "rest",
+          "quality_error": "large input amplitude / possible artifact or electrical interference"
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_session01/trial_015_rest.npz",
+          "sha256": "8902cd85263d9befdc76475d65f8a1f4051588a1660503f91a80c5f04b8fa4e3",
+          "label": "rest",
+          "quality_error": null
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_session01/trial_016_left.npz",
+          "sha256": "1b10e654d9ddd96f1e4a73786093aae7de13806260f3ed92f6b3e364e067a8a2",
+          "label": "left",
+          "quality_error": null
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_session01/trial_017_right.npz",
+          "sha256": "a7664743df5661485d992240dfb6af054fcb2c6c7ade130cdc484b0adac98ffb",
+          "label": "right",
+          "quality_error": "large input amplitude / possible artifact or electrical interference"
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_session01/trial_018_rest.npz",
+          "sha256": "f17f203c245a319cc393c7289b3737e53d56b5d274ae50024f37384660c2d84e",
+          "label": "rest",
+          "quality_error": null
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_session01/trial_019_right.npz",
+          "sha256": "3e674c15476db79399be54af4bded7d0742de6791d987f2ea548fcfdec5615db",
+          "label": "right",
+          "quality_error": null
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_session01/trial_020_left.npz",
+          "sha256": "e29401e0a0e37af8867f7c68a321c5598470049b5b225836e814d3253741b27f",
+          "label": "left",
+          "quality_error": null
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_session01/trial_021_right.npz",
+          "sha256": "d89a9de8584d4adfa9fd0e1c7b11e5c120822ceae03658c665d3d5681a94208c",
+          "label": "right",
+          "quality_error": null
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_session01/trial_022_left.npz",
+          "sha256": "813880500532a213070b96025bc4f43012bb0431d207968322a8238e0c2e9e30",
+          "label": "left",
+          "quality_error": null
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_session01/trial_023_rest.npz",
+          "sha256": "1ecd0e72a54760ca30a9c914df187c6664d84efdbabe834ad8a0f6e9e07e3007",
+          "label": "rest",
+          "quality_error": null
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_session01/trial_024_rest.npz",
+          "sha256": "ea4c609da495dad1611532e9a58c06eb49902d101deea137cd7b0ecc91899688",
+          "label": "rest",
+          "quality_error": null
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_session01/trial_025_left.npz",
+          "sha256": "acae6f212f7753b20c4013d62c84107bbbcc40bdd5f9d7a7a0b3d186e08a9613",
+          "label": "left",
+          "quality_error": null
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_session01/trial_026_right.npz",
+          "sha256": "fad28c80b5dafd636c78c5e90ddbe4f624391b6c7736b899344d75673915812f",
+          "label": "right",
+          "quality_error": null
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_session01/trial_027_right.npz",
+          "sha256": "52c0b545decc2a7d7e5f976fb9b12d225e6e7d70465261d2bf2d0e820d24800b",
+          "label": "right",
+          "quality_error": null
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_session01/trial_028_left.npz",
+          "sha256": "547ceaa25df21dcf7d0c26232fbe5e523b582f005ad60a29aab07a368e35a915",
+          "label": "left",
+          "quality_error": "large input amplitude / possible artifact or electrical interference"
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_session01/trial_029_rest.npz",
+          "sha256": "aa55b981276e3800746ea40101b927d238d4120aee20d3b79dfc2c066532d1fa",
+          "label": "rest",
+          "quality_error": "large input amplitude / possible artifact or electrical interference"
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_session01/trial_030_rest.npz",
+          "sha256": "f3219873c5b8dcc2d6126cda93aa2bef0db56e41d347d83722484b6c70957c3e",
+          "label": "rest",
+          "quality_error": null
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_session01/trial_031_right.npz",
+          "sha256": "e57eefdb9e317776bf11bef967d519906f1b19f6f3bce5f114e311d0b3c3db26",
+          "label": "right",
+          "quality_error": null
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_session01/trial_032_left.npz",
+          "sha256": "33ccfd0fe3b2e5d5952bea75ae571cb01bf974a396bdc7793fa39c7bf39e7975",
+          "label": "left",
+          "quality_error": null
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_session01/trial_033_right.npz",
+          "sha256": "6bc04db936a918fdab24e543ed31eb45b738225b20ca099cf0b04070fca751bb",
+          "label": "right",
+          "quality_error": null
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_session01/trial_034_left.npz",
+          "sha256": "0f5220da47acfa8f002b59f6286bd0ab4fdc6dc3a97413addb21813a6cb817e4",
+          "label": "left",
+          "quality_error": null
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_session01/trial_035_rest.npz",
+          "sha256": "bc713fee93d5bdb7d6a5bee8b4cfbf13eb1e276cd8be0ca565f57420573ccabd",
+          "label": "rest",
+          "quality_error": null
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_session01/trial_036_rest.npz",
+          "sha256": "103803f17bad8b202b6d4ab0aa0bb5fab444f1c7a8b2c3faa69b8f2396b6dc6d",
+          "label": "rest",
+          "quality_error": null
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_session01/trial_037_left.npz",
+          "sha256": "84fc9e7398c552ca1e3aae23ba11f918356c5160df8703260e5226022f18ab09",
+          "label": "left",
+          "quality_error": "large input amplitude / possible artifact or electrical interference"
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_session01/trial_038_right.npz",
+          "sha256": "0c0437a5c8645350fa8c13ee437ddc695e7dcca1e4a4bdf864ca49c1b451bce3",
+          "label": "right",
+          "quality_error": null
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_session01/trial_039_right.npz",
+          "sha256": "f3cf46a2fea0b0667b02eec33b141a12040a1b92ba52cd6443e620e47600432e",
+          "label": "right",
+          "quality_error": null
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_session01/trial_040_left.npz",
+          "sha256": "fb268e39bfc242188df6727833e3d547ee5b389d6c8fd494b4eb4cfe74cb93d6",
+          "label": "left",
+          "quality_error": null
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_session01/trial_041_rest.npz",
+          "sha256": "7255e990610db5d633a170118ac68c19f7cadeb46cb65181053ed5fdb26944eb",
+          "label": "rest",
+          "quality_error": null
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_session01/trial_042_right.npz",
+          "sha256": "1959de74a1cdedde3a3538dc30e29acaf08e41f7e72d4e4507fde000cd5039a6",
+          "label": "right",
+          "quality_error": null
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_session01/trial_043_left.npz",
+          "sha256": "41ffb9be940e09f86509527d6369699a73ec6f3ea822b592b94e69bd0b5154a0",
+          "label": "left",
+          "quality_error": null
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_session01/trial_044_rest.npz",
+          "sha256": "0d112631bfbe23e87c4c66f6b687ba5fe3e130bc015eddc8f4f92fed6ea48a06",
+          "label": "rest",
+          "quality_error": null
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_session01/trial_045_left.npz",
+          "sha256": "8377c8809d1c9557688c57d964697a2bacdeb58f2e1f68c2d49f00a9ff1d76d1",
+          "label": "left",
+          "quality_error": "large input amplitude / possible artifact or electrical interference"
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_session01/trial_046_right.npz",
+          "sha256": "c5d56f0180dd7507608036ee427637dbbe01042cb8a0300f4f0a31b992796521",
+          "label": "right",
+          "quality_error": null
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_session01/trial_047_rest.npz",
+          "sha256": "fcbcae73f48232811d84be1ff460eff4f7b91d9f2a6da96f074546fd8c7a724f",
+          "label": "rest",
+          "quality_error": "large input amplitude / possible artifact or electrical interference"
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_session01/trial_048_left.npz",
+          "sha256": "8fe6074c8c0d8596811382f4d8d1ca529615bae5f8b953df24c8fd1ccff96ad6",
+          "label": "left",
+          "quality_error": "large input amplitude / possible artifact or electrical interference"
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_session01/trial_049_rest.npz",
+          "sha256": "553c479cc647f9c212abb69619b309087d0cbe56805fb70b8947ea64583bac4e",
+          "label": "rest",
+          "quality_error": "large input amplitude / possible artifact or electrical interference"
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_session01/trial_050_right.npz",
+          "sha256": "e5a96c400874dc2483b67e482fca1480ec9b4ccdab9157ed958bc58c1549db8a",
+          "label": "right",
+          "quality_error": "large input amplitude / possible artifact or electrical interference"
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_session01/trial_051_rest.npz",
+          "sha256": "287b056e92a44391f1a7ddbd78b9d6547699c483b2eecb718b209ec08c9bb19d",
+          "label": "rest",
+          "quality_error": "large input amplitude / possible artifact or electrical interference"
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_session01/trial_052_left.npz",
+          "sha256": "44c8eea5b7d7270a2b364b8fa6ea29012458d47071b4138195b99828487b50c6",
+          "label": "left",
+          "quality_error": null
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_session01/trial_053_right.npz",
+          "sha256": "d7eac7f8905b8678e12ef7b467ac947f82df763df67faef706fee31647bd35b2",
+          "label": "right",
+          "quality_error": "large input amplitude / possible artifact or electrical interference"
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_session01/trial_054_left.npz",
+          "sha256": "2864577a5af28edc28871e9bc178dfcb70ad13ff21d7f1d4ff8b2fb69a77284b",
+          "label": "left",
+          "quality_error": "large input amplitude / possible artifact or electrical interference"
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_session01/trial_055_rest.npz",
+          "sha256": "b7f507bc20e7535e315255c8391179f2c97ff0c97afcaa05abb25447238cb8ae",
+          "label": "rest",
+          "quality_error": "large input amplitude / possible artifact or electrical interference"
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_session01/trial_056_right.npz",
+          "sha256": "a83342f4222363bf8c584bc89a0d307f0a48527eca69e7c29a2b60c56b1a9675",
+          "label": "right",
+          "quality_error": "large input amplitude / possible artifact or electrical interference"
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_session01/trial_057_right.npz",
+          "sha256": "8bfe8beb6d6ea18a610d941088b73f4b2959c9295cec3316f7077c25b1e4357c",
+          "label": "right",
+          "quality_error": null
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_session01/trial_058_left.npz",
+          "sha256": "519819d65d6da2ad5057bd5d3bd6fc816aac56e857df15df6d4fabd5e0cc80b3",
+          "label": "left",
+          "quality_error": "large input amplitude / possible artifact or electrical interference"
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_session01/trial_059_rest.npz",
+          "sha256": "654add07977b4da93781a0fd2968d02d30faa8015f457858228299c1f1592af9",
+          "label": "rest",
+          "quality_error": "large input amplitude / possible artifact or electrical interference"
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_session01/trial_060_right.npz",
+          "sha256": "a16fc59afe43dcdc00cdba1c6a537fe46711b765555dbe5aa9e5ff94f8bd11b7",
+          "label": "right",
+          "quality_error": null
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_session01/trial_061_left.npz",
+          "sha256": "51423bf11496b02b0f1e687b467e7b1fce5032fe9d5f40f0f615ce92457f872f",
+          "label": "left",
+          "quality_error": "large input amplitude / possible artifact or electrical interference"
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_session01/trial_062_rest.npz",
+          "sha256": "1f07841e8fc2634f153e28c45cddf8d9a6267b8aaaf4e4eafb426fc3ba12c558",
+          "label": "rest",
+          "quality_error": "large input amplitude / possible artifact or electrical interference"
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_session01/trial_063_right.npz",
+          "sha256": "d01cad5dfed322ea87b2502f99ddf1fd885a1a8ed416349be08f9048b6705071",
+          "label": "right",
+          "quality_error": "large input amplitude / possible artifact or electrical interference"
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_session01/trial_064_left.npz",
+          "sha256": "b91268b287bae1a5031cc9f8afb27c954fb00f2d54edfb6b4022d5b40d76c463",
+          "label": "left",
+          "quality_error": "large input amplitude / possible artifact or electrical interference"
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_session01/trial_065_rest.npz",
+          "sha256": "8555270a22782f2529351764bdc5db716293c50092887b0558b0757300ed831b",
+          "label": "rest",
+          "quality_error": "large input amplitude / possible artifact or electrical interference"
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_session01/trial_066_rest.npz",
+          "sha256": "b53e25a02fbba214713b0b83d2b3062116a7095c62dfea05a29a71198b12699e",
+          "label": "rest",
+          "quality_error": "large input amplitude / possible artifact or electrical interference"
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_session01/trial_067_right.npz",
+          "sha256": "f8b8c5f920d9b393030e15565b74addcdec4b5e46403d83d7d5b961aa93d5921",
+          "label": "right",
+          "quality_error": null
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_session01/trial_068_left.npz",
+          "sha256": "2f1e740a51bab53a2ecc970cb129765a3ce4ef3553ce7d102f6b2eec9d60f957",
+          "label": "left",
+          "quality_error": null
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_session01/trial_069_left.npz",
+          "sha256": "b944a9599f8202ef93e3e62967944cff7d0587838591790369bb04da14468483",
+          "label": "left",
+          "quality_error": null
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_session01/trial_070_right.npz",
+          "sha256": "34cc39895d3564055d5d3bb4ed0b65a394a632d9acbc16ec1dafcaaaa1c9ff19",
+          "label": "right",
+          "quality_error": null
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_session01/trial_071_rest.npz",
+          "sha256": "9e9b4c4e8ffd413c282af954c8fb70ae556800b8137eb5f1b8aea21621b79feb",
+          "label": "rest",
+          "quality_error": null
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_session01/trial_072_rest.npz",
+          "sha256": "d4dc59aee3b3e6cfa496982b7694da1e7ee6c53b61842f511d754087265eb7cc",
+          "label": "rest",
+          "quality_error": null
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_session01/trial_073_left.npz",
+          "sha256": "b0523dc41c4f01b6d0c918be3f1c327d304b73cac2f66da515d692d629347c6e",
+          "label": "left",
+          "quality_error": null
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_session01/trial_074_right.npz",
+          "sha256": "13d45e090ca5cabf0cea511ab2c5d510834ec125d30379d10444b67230d53d5c",
+          "label": "right",
+          "quality_error": null
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_session01/trial_075_left.npz",
+          "sha256": "9ee41b8d91f4697de14b34817609fceb17f73b07d686d8e934df9c9f7393b504",
+          "label": "left",
+          "quality_error": null
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_session01/trial_076_right.npz",
+          "sha256": "a516e30c65d7201163e571e1e6db4436b5add22d2525ab377582f79cdb5b6e83",
+          "label": "right",
+          "quality_error": null
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_session01/trial_077_rest.npz",
+          "sha256": "93625bdf57c81bdddd868c7368e2c2bde1f760c3972cac132e06ca442cb3ee88",
+          "label": "rest",
+          "quality_error": null
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_session01/trial_078_rest.npz",
+          "sha256": "21457b22d4f13da7801fee5384c5ae8589d4682e2c8ac5f6da75130c5f89e729",
+          "label": "rest",
+          "quality_error": null
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_session01/trial_079_right.npz",
+          "sha256": "ab65386ef0efe6409d8cc04cb9ee21390267b452efd192c58adc44e6c557449d",
+          "label": "right",
+          "quality_error": "large input amplitude / possible artifact or electrical interference"
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_session01/trial_080_left.npz",
+          "sha256": "3bfdd2268bfb708801bae3365cb5d0cde9182d583a4936a808cd6fe3295c40ff",
+          "label": "left",
+          "quality_error": null
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_session01/trial_081_rest.npz",
+          "sha256": "2c4b4c0737b9999ffe506b78bdd4b160479c4170fb63a28ba4d54c098f20fbe7",
+          "label": "rest",
+          "quality_error": "large input amplitude / possible artifact or electrical interference"
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_session01/trial_082_right.npz",
+          "sha256": "39105b2bc904376a05090133e2bc63308aef5dbbef9c8eb3d4c1e3617e639cd7",
+          "label": "right",
+          "quality_error": "large input amplitude / possible artifact or electrical interference"
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_session01/trial_083_left.npz",
+          "sha256": "466e8eaa39db7f87da51d3922b7d4638692aed07585bcc21c3fd21bbfdfe18da",
+          "label": "left",
+          "quality_error": null
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_session01/trial_084_left.npz",
+          "sha256": "e39e69698aa118b6c4be18ecf384827e240482f54643b884bfc4270de77cbd73",
+          "label": "left",
+          "quality_error": null
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_session01/trial_085_rest.npz",
+          "sha256": "aa814309a0ce6e171e8655864ae78234479616f94a0dedb6ea24e78632318596",
+          "label": "rest",
+          "quality_error": "large input amplitude / possible artifact or electrical interference"
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_session01/trial_086_right.npz",
+          "sha256": "ae1a2f335bb3c1c602258bf56f5550b6ae3d988c330475322d0adba145056fbe",
+          "label": "right",
+          "quality_error": null
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_session01/trial_087_right.npz",
+          "sha256": "2944a8d9aaf32b0a077584c0f5855db8a3536a2a18cc41b8a37ea607a8803f02",
+          "label": "right",
+          "quality_error": null
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_session01/trial_088_left.npz",
+          "sha256": "a4d13c40d71a20bac6535b563f9aa2509252fab1ed532f8a234af2e768c3da9e",
+          "label": "left",
+          "quality_error": null
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_session01/trial_089_rest.npz",
+          "sha256": "1c130710e2a3925eb3a5a07b97f411c9dcbd85f761bcff5441e2ee891abe5993",
+          "label": "rest",
+          "quality_error": null
+        }
+      ]
+    },
+    "data/eeg/motor_C3_C4_validation01": {
+      "recorded": {
+        "left": 10,
+        "right": 10,
+        "rest": 10
+      },
+      "accepted": {
+        "left": 8,
+        "right": 9,
+        "rest": 8
+      },
+      "total": 30,
+      "session_ids": [
+        "86086db9-a25b-498d-aabe-eae74ed19191"
+      ],
+      "files": [
+        {
+          "file": "data/eeg/motor_C3_C4_validation01/trial_000_left.npz",
+          "sha256": "12a3143cf473cb946da80d7171b2757b09a745f680570b32951f6d6fdcc921a4",
+          "label": "left",
+          "quality_error": null
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_validation01/trial_001_right.npz",
+          "sha256": "6eeffe83e3031aefd3880badb494d4480a6501c80b52f83526b969f3a590f56f",
+          "label": "right",
+          "quality_error": null
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_validation01/trial_002_rest.npz",
+          "sha256": "f06197e8f457a514844eb5c84d5ae99c758a385256089c9881a2bb52718df98d",
+          "label": "rest",
+          "quality_error": null
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_validation01/trial_003_right.npz",
+          "sha256": "740b31f48bf177d77b4094126acdcdf3a8bda686232165fae215a665ed065864",
+          "label": "right",
+          "quality_error": null
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_validation01/trial_004_rest.npz",
+          "sha256": "3f01c71ca92c0a2a996e7c236a748c904adf6523e041dd9af22c5d000ebc808b",
+          "label": "rest",
+          "quality_error": "large input amplitude / possible artifact or electrical interference"
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_validation01/trial_005_left.npz",
+          "sha256": "715e85309337ab48bf75ea6a2374b31121bea91426441f8ccf203ef87f5a0216",
+          "label": "left",
+          "quality_error": "large input amplitude / possible artifact or electrical interference"
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_validation01/trial_006_left.npz",
+          "sha256": "cb62fb6b47204dcda642eb3d5ddd13d2d67964b1c86a5f2d558be80eac8429df",
+          "label": "left",
+          "quality_error": null
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_validation01/trial_007_right.npz",
+          "sha256": "188bd439158202c3a418a94f6b69e1eb0327c610416e1bd49db3821920eb83db",
+          "label": "right",
+          "quality_error": null
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_validation01/trial_008_rest.npz",
+          "sha256": "4c688ff67b41fffa6811fe61d7f77d6ef71bf9fa5f72729706eec9c108f8f329",
+          "label": "rest",
+          "quality_error": null
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_validation01/trial_009_rest.npz",
+          "sha256": "b90a2865ff8ea8dca5f26f33d5e3f8d1a4356c3b0be9fc76d0635c6d7fb7ed66",
+          "label": "rest",
+          "quality_error": null
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_validation01/trial_010_left.npz",
+          "sha256": "08943037efa14e2413f2f9a2dda5e05b3a61f29d9601ff1c630bf8a22745f1d5",
+          "label": "left",
+          "quality_error": null
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_validation01/trial_011_right.npz",
+          "sha256": "602de36b1cad5c0b7593c7da8f9d335c715066fecff2cb6fc011005e68524e7d",
+          "label": "right",
+          "quality_error": null
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_validation01/trial_012_rest.npz",
+          "sha256": "6e3cc9a0940f964fba685e1df8fe0989e18e3236b84dcf659a29a58e02f282d3",
+          "label": "rest",
+          "quality_error": null
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_validation01/trial_013_left.npz",
+          "sha256": "2bf78c191e78f4fcbabc68b5488c007b2658748feb43cbef271a20835951f76f",
+          "label": "left",
+          "quality_error": null
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_validation01/trial_014_right.npz",
+          "sha256": "5734a09a2f1397f141355a3cb86ddee5768d710cb7b48e38d5d78bb26041ab7d",
+          "label": "right",
+          "quality_error": null
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_validation01/trial_015_rest.npz",
+          "sha256": "7a483ca339a239c140a5a5375f5e4b34b795166660d5f93a4a8b67e80fb5ca18",
+          "label": "rest",
+          "quality_error": null
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_validation01/trial_016_right.npz",
+          "sha256": "3d47af60ebf61eb09896f5a51030e0e6cd59ecb680446d41f630d80dbfbcefa1",
+          "label": "right",
+          "quality_error": null
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_validation01/trial_017_left.npz",
+          "sha256": "01dafbc1c9b4e3e40bfb35f47299aec69554e3690ee53de5309dfcef45fcc099",
+          "label": "left",
+          "quality_error": "large input amplitude / possible artifact or electrical interference"
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_validation01/trial_018_left.npz",
+          "sha256": "4ccfff53dd609011b565cca705fa286f911c6c5fb24d47bbb85028531b0dd50f",
+          "label": "left",
+          "quality_error": null
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_validation01/trial_019_rest.npz",
+          "sha256": "18a3f27877a52066b05e0a89644c1c7ef6bebfb5f388d977f9c81e16ea5d85b0",
+          "label": "rest",
+          "quality_error": null
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_validation01/trial_020_right.npz",
+          "sha256": "b7f3da03c998d3136a02ebf4247234716b1d4bbda7ee42d9bd63cf99ec2b3668",
+          "label": "right",
+          "quality_error": null
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_validation01/trial_021_left.npz",
+          "sha256": "6c2808dca959e8d986d3a88aa935c59b5bb96a7c1147e9fd72fe67ebec22f274",
+          "label": "left",
+          "quality_error": null
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_validation01/trial_022_rest.npz",
+          "sha256": "ce38eb1251a59e735e86f96321f2e537b2162b35bf6cdef9ba6b1f1337c5c993",
+          "label": "rest",
+          "quality_error": null
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_validation01/trial_023_right.npz",
+          "sha256": "9885e307579752df58bb2ba70adf7c620584efcc2a60579d9822de86960dc57e",
+          "label": "right",
+          "quality_error": null
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_validation01/trial_024_right.npz",
+          "sha256": "a6abbb8810479c4d68ddbe7cb4e03767538a8ec9d0cfaf04aef2caa81547f361",
+          "label": "right",
+          "quality_error": "large input amplitude / possible artifact or electrical interference"
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_validation01/trial_025_rest.npz",
+          "sha256": "1dfdff83d1cc99b0001300d72c7371bf4a061ec2d4bf049f13ac5a4c19ff2f55",
+          "label": "rest",
+          "quality_error": "large input amplitude / possible artifact or electrical interference"
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_validation01/trial_026_left.npz",
+          "sha256": "3aac097b03d06dc162c82f8d719a4de26547d7c8fea897cf4b5528b1f6d55407",
+          "label": "left",
+          "quality_error": null
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_validation01/trial_027_right.npz",
+          "sha256": "d5e3822dc94ead782996df0ded6ea27e81e418ac7128278ce8dd6cebec2fbb2a",
+          "label": "right",
+          "quality_error": null
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_validation01/trial_028_left.npz",
+          "sha256": "3cd829ae48575c4f67a4a44912760a0fde133d5a8fc68ba2478f965736252823",
+          "label": "left",
+          "quality_error": null
+        },
+        {
+          "file": "data/eeg/motor_C3_C4_validation01/trial_029_rest.npz",
+          "sha256": "bd74d4976f838b41606e335f7b530f6137a39d56b7d1b453b0ddf69de09fef50",
+          "label": "rest",
+          "quality_error": null
+        }
+      ]
+    }
+  },
+  "model_result": {
+    "correct": 8,
+    "direction_trials": 17,
+    "accuracy": 0.47058823529411764,
+    "balanced_accuracy": 0.5,
+    "confusion_matrix": [
+      [
+        8,
+        0
+      ],
+      [
+        9,
+        0
+      ]
+    ],
+    "validation_rest_trials": 8,
+    "rest_false_candidate_window_rate": 0.0
+  },
+  "limitations": [
+    "Validation is a separate back-to-back recording, not a different-day test.",
+    "Default CSP settings were fixed before validation evaluation.",
+    "Saved/accepted trials do not by themselves establish useful motor-imagery decoding."
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "recording": "data/eeg/motor_session02",
+  "model": "models/eeg/participant01_csp_session02.pkl",
+  "recorded_by_class": {
+    "right": 30,
+    "rest": 30,
+    "left": 30
+  },
+  "accepted_by_class": {
+    "rest": 14,
+    "right": 16,
+    "left": 13
+  },
+  "rejected_by_reason": {
+    "large input amplitude / possible artifact or electrical interference": 47
+  },
+  "large_amplitude_trials_by_channel": {
+    "Cz": 45,
+    "C4": 24,
+    "P3": 35,
+    "O2": 4,
+    "O1": 10,
+    "C3": 1,
+    "Pz": 1,
+    "P4": 1
+  },
+  "median_motor_band_std_uv": [
+    1.8426712436073107,
+    7.185716492894411,
+    4.132672805154582,
+    6.47093207628978,
+    0.8733524772815694,
+    0.8418588141099501,
+    1.4401660597599355,
+    5.127469009333721
+  ],
+  "C3_C4_motor_band_correlation": {
+    "min": -0.05938411132241494,
+    "median": 0.3040310710214622,
+    "max": 0.6372768960727808
+  },
+  "heldout_direction_trials": {
+    "correct": 3,
+    "total": 7,
+    "accuracy": 0.42857142857142855,
+    "balanced_accuracy": 0.41666666666666663
+  },
+  "heldout_rest_trials": 4,
+  "rest_false_candidate_window_rate": 0.5,
+  "frozen_session01_on_session02_report": "models/eeg/participant01_session01_on_session02.json",
+  "exploratory_C3_C4_training_only_report": "models/eeg/participant01_session02_C3_C4_training_cv.json",
+  "status": "No reliable left/right decoding established; both models remain offline baselines.",
+  "limitations": [
+    "Only 7 held-out direction trials for the session02 baseline.",
+    "Acquisition conditions and imagery instructions changed between sessions; improvements cannot be attributed to imagery strategy alone.",
+    "43/90 trials passed the existing all-channel amplitude/timing checks; these checks do not prove clean motor-imagery EEG.",
+    "C3/C4 exploratory cross-validation is a training-data diagnostic, not independent validation."
+  ]
+}

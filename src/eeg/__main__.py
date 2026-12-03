@@ -8,7 +8,7 @@ from pathlib import Path
 
 import numpy as np
 
-from .model import load_model, train_model
+from .model import MODEL_METHODS, load_model, train_model
 from .signal import DecisionGate, LABELS, quality_error, spectral_diagnostics, timing_error
 from .stream import EEGStream, EEGTimingError, diagnose_timing, list_streams
 
@@ -38,6 +38,9 @@ def check(args, stream):
 def collect(args, stream):
     if not args.channel_names or len(args.channel_names) != len(stream.channels):
         raise ValueError("Supply --channel-names for every selected channel, in actual electrode wiring order")
+    baseline_seconds = getattr(args, "baseline_seconds", 0.0)
+    if baseline_seconds and (baseline_seconds > args.rest_seconds or round(baseline_seconds * stream.fs) < 32):
+        raise ValueError("--baseline-seconds must fit within --rest-seconds and contain at least 32 samples")
     output = Path(args.output)
     output.mkdir(parents=True, exist_ok=True)
     if any(output.iterdir()):
@@ -52,6 +55,8 @@ def collect(args, stream):
     if any(name.upper() == f"CH{ch}" for name, ch in zip(args.channel_names, stream.channels)):
         print("CH labels identify wires, not scalp positions. Verify C3/C4 coverage and record your wiring.")
     print("LEFT = left hand; RIGHT = right hand; REST = relax without imagery.")
+    if baseline_seconds:
+        print(f"Saving {baseline_seconds:g}s of pre-cue rest per trial for baseline diagnostics.")
     print("Starting in 3 seconds. Ctrl+C preserves completed trials.")
     stream.wait(3)
     rejected_attempts = 0
@@ -59,7 +64,23 @@ def collect(args, stream):
         for attempt in range(1, 4):
             print(f"\n{index + 1}/{len(schedule)}: RELAX for {args.rest_seconds:g}s (attempt {attempt}/3)", flush=True)
             try:
-                stream.wait(args.rest_seconds)
+                baseline = {}
+                if baseline_seconds:
+                    if args.rest_seconds > baseline_seconds:
+                        stream.wait(args.rest_seconds - baseline_seconds)
+                    bx, bts = stream.read_window(baseline_seconds)
+                    # Let an allowed, slightly future-dated LSL sample elapse
+                    # before showing the cue; keep draining the inlet meanwhile.
+                    ahead = bts[-1] - stream.lsl.local_clock()
+                    if ahead >= 0:
+                        stream.wait(ahead + 1 / stream.fs)
+                    if bts[-1] >= stream.lsl.local_clock():
+                        raise EEGTimingError("Pre-cue baseline timestamps extend beyond cue presentation time")
+                    baseline = dict(baseline_samples_uv=bx, baseline_timestamps=bts,
+                                    baseline_seconds_requested=baseline_seconds,
+                                    baseline_quality_error=quality_error(bx, args.max_ptp_uv) or "")
+                else:
+                    stream.wait(args.rest_seconds)
                 instruction = ("Relax both hands; no imagery." if label == "rest" else
                                f"FEEL your {label.upper()} fingers curl and release; keep the hand still.")
                 print(f"TASK: {label.upper()} - {instruction} Keep this task until DONE.", flush=True)
@@ -88,8 +109,11 @@ def collect(args, stream):
                 channel_names=np.asarray(args.channel_names), channels=np.asarray(stream.channels),
                 cue_lsl_time=cue_time, cue_delay_seconds=args.cue_delay, stream_name=stream.name,
                 input_filtering=args.input_filtering, acquisition_attempt=attempt,
+                trial_index=index, block_index=index // len(LABELS), **baseline,
             )
         print(f"DONE. Saved {path.name}; {quality_error(x, args.max_ptp_uv) or 'basic checks passed'}", flush=True)
+        if baseline.get("baseline_quality_error"):
+            print(f"  Baseline flagged: {baseline['baseline_quality_error']}; imagery trial retained.", flush=True)
     print(f"Recording finished: {len(schedule)} trials saved to {output}; {rejected_attempts} timing attempts rejected.")
 
 
@@ -209,6 +233,8 @@ def main():
     p.add_argument("--rest-seconds", type=positive_float, default=2.0)
     p.add_argument("--cue-delay", type=positive_float, default=0.5,
                    help="Seconds from imagery cue to start of recorded epoch (default: 0.5)")
+    p.add_argument("--baseline-seconds", type=positive_float, default=0.0,
+                   help="Save this duration of pre-cue rest within --rest-seconds (default: off)")
     p.add_argument("--seed", type=int, default=None)
     p = sub.add_parser("train")
     p.add_argument("--data", required=True)
@@ -216,8 +242,8 @@ def main():
     p.add_argument("--output", required=True, help="New .pkl model path")
     p.add_argument("--max-ptp-uv", type=positive_float, default=250.0)
     p.add_argument("--threshold", type=positive_float, default=0.8)
-    p.add_argument("--method", choices=("csp", "bandpower"), default="csp",
-                   help="csp: binary CSP + logistic regression; bandpower: 3-class LDA")
+    p.add_argument("--method", choices=MODEL_METHODS, default="csp",
+                   help="csp: binary CSP/logistic; csp-lda and bandpower-binary: binary LDA; bandpower: 3-class LDA")
     p.add_argument("--csp-components", type=positive_int, default=2)
     p = sub.choices["predict"]
     p.add_argument("--model", required=True, help="A trusted, locally trained .pkl model")
@@ -226,6 +252,16 @@ def main():
     p.add_argument("--timeout-seconds", type=positive_float, default=30.0,
                    help="Stop the selection attempt after this duration, without a candidate")
     p.add_argument("--ros", action="store_true", help="Publish one candidate to /bci/destination_candidate")
+    p = sub.add_parser("analyze", help="Offline signal report and grouped three-model comparison")
+    p.add_argument("--data", required=True, help="Calibration recording directory")
+    p.add_argument("--output", required=True, help="New report directory")
+    p.add_argument("--audit-session", help="Previously inspected recording; audited after model selection, never used to select")
+    p.add_argument("--folds", type=positive_int, default=5)
+    p.add_argument("--permutations", type=positive_int, default=99,
+                   help="Block-wise label permutations, including selection across all three models")
+    p.add_argument("--seed", type=int, default=149)
+    p.add_argument("--max-ptp-uv", type=positive_float, default=250.0)
+    p.add_argument("--threshold", type=positive_float, default=0.8)
     args = parser.parse_args()
     stream = None
     try:
@@ -245,6 +281,14 @@ def main():
             report = train_model(args.data, args.output, args.test_session, args.max_ptp_uv,
                                  args.threshold, args.method, args.csp_components)
             print(json.dumps(report, indent=2))
+            return
+        if args.command == "analyze":
+            from .analysis import analyze_recording
+            report = analyze_recording(args.data, args.output, args.audit_session, args.folds,
+                                       args.permutations, args.seed, args.max_ptp_uv, args.threshold)
+            print(json.dumps(dict(selected_method=report["selected_method"],
+                                  selection_adjusted_p=report["permutation_test"]["p_value"],
+                                  report=str(Path(args.output) / "report.md")), indent=2))
             return
         model = load_model(args.model) if args.command == "predict" else None
         channels = args.channels or (model["metadata"]["channels"] if model else None)

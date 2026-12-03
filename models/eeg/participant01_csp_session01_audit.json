@@ -1,0 +1,60 @@
+{
+  "recording": "data/eeg/motor_session01",
+  "model": "models/eeg/participant01_csp_session01.pkl",
+  "recorded_by_class": {
+    "right": 30,
+    "left": 30,
+    "rest": 30
+  },
+  "accepted_by_class": {
+    "left": 23,
+    "rest": 23,
+    "right": 19
+  },
+  "rejected_by_reason": {
+    "large input amplitude / possible artifact or electrical interference": 25
+  },
+  "input_quality_limits": {
+    "max_peak_to_peak_uv": 250,
+    "min_std_uv": 0.1
+  },
+  "channel_names": [
+    "C3",
+    "Cz",
+    "C4",
+    "P3",
+    "Pz",
+    "P4",
+    "O1",
+    "O2"
+  ],
+  "median_motor_band_std_uv": [
+    0.8203164270745797,
+    2.5475858329234526,
+    0.8196296138164855,
+    6.899922467062972,
+    4.133682346974899,
+    4.183083107787209,
+    5.265962399957178,
+    0.8196731909039613
+  ],
+  "C3_C4_motor_band_correlation": {
+    "min": 0.97467979678441,
+    "median": 0.993258062852593,
+    "max": 0.9980576707778683
+  },
+  "median_C3_minus_C4_motor_band_std_uv": 0.09430713947953306,
+  "heldout_left_right": {
+    "correct": 3,
+    "total": 11,
+    "accuracy": 0.2727272727272727,
+    "balanced_accuracy": 0.2833333333333333
+  },
+  "status": "Exploratory baseline; poor held-out performance. No robot use. Check signal acquisition before another calibration.",
+  "limitations": [
+    "Only 11 held-out direction trials from the same session.",
+    "Amplitude/timestamp checks do not establish usable motor-imagery EEG.",
+    "Strong C3/C4 similarity is an acquisition concern, not proof of its cause.",
+    "No independent-session or live decision validation."
+  ]
+}

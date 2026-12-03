@@ -1,0 +1,2 @@
+-r requirements-eeg.txt
+matplotlib>=3.9

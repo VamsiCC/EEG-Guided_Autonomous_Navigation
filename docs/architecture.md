@@ -6,6 +6,11 @@ This document describes the code in this checkout and the November 19, 2026
 recordings. For setup, GUI controls, and copyable terminal commands, use the
 [data collection guide](eeg_data_collection.md).
 
+December 3 update: grouped three-model offline analysis and optional pre-cue
+baseline recording are now implemented. See the [new results](eeg_results_2026-12-03.md)
+and [December 17 work plan](demo_plan.md). Navigation is reported complete on
+the deployed robot; its connection to EEG must be checked against that deployment.
+
 ## 1. Goal and scope
 
 The user imagines movement of the left or right hand. A participant-specific
@@ -122,7 +127,8 @@ the model.
 | OpenBCI GUI | Owns serial connection, displays signals, applies GUI filters, publishes LSL |
 | pylsl / liblsl | Discovers the outlet and transports samples/timestamps |
 | [`stream.py`](../src/eeg/stream.py) | Stream selection, channel selection, clock processing, warm-up, freshness and window timing |
-| [`__main__.py`](../src/eeg/__main__.py) | `streams`, `timing`, `check`, `collect`, `train`, `predict`; cue presentation and optional ROS publishing |
+| [`__main__.py`](../src/eeg/__main__.py) | `streams`, `timing`, `check`, `collect`, `train`, `predict`, `analyze`; cue presentation and optional ROS publishing |
+| [`analysis.py`](../src/eeg/analysis.py) | Signal plots/CSV measurements, identical-fold binary comparisons, block-wise selection-adjusted permutation test, retrospective recording audit |
 | [`signal.py`](../src/eeg/signal.py) | Quality checks, spectral diagnostics, model-band filtering, CSP, band power, decision gate |
 | [`model.py`](../src/eeg/model.py) | Trial loading, metadata checks, train/test separation, fitting, evaluation, serialization |
 | [`cone_publisher.py`](../src/navigation/perception/perception/cone_publisher.py) | Camera-based YOLO segmentation, cone position estimates, annotated images |
@@ -194,9 +200,16 @@ therefore different quantities.
 | `stream_name` | Source LSL outlet name |
 | `input_filtering` | Declared upstream filtering, e.g. `gui-5-50-notch60` |
 | `acquisition_attempt` | Attempt number that produced the saved trial |
+| `trial_index`, `block_index` | Original schedule indices in new recordings; preserve cue-block membership after rejection |
+| `baseline_samples_uv`, `baseline_timestamps` | Optional separate pre-cue rest window, enabled with `--baseline-seconds` |
+| `baseline_seconds_requested`, `baseline_quality_error` | Optional requested baseline duration and its separate quality flag |
 
 LSL timestamps are not wall-clock timestamps. `input_filtering` records the
 operator's declaration; it does not read or change the GUI's actual settings.
+Baseline timestamps must precede cue presentation. A baseline quality flag
+does not automatically reject the imagery epoch. Baseline fields are currently
+for diagnostics; imagery-only model input shapes and old model compatibility
+are preserved.
 
 The basic amplitude check rejects any selected channel with peak-to-peak
 amplitude above 250 µV or standard deviation below 0.1 µV, along with non-finite
@@ -264,8 +277,14 @@ binary model fit.
 `--method bandpower` computes log Welch power in 8–12, 12–16, 16–22, and
 22–30 Hz bands for each channel, then uses scaling and shrinkage LDA. This CLI
 alternative trains three classes, including REST. A separate exploratory
-training-data analysis also tested binary band-power LDA; it is not the
-three-class CLI configuration or a replacement for independent validation.
+training-data analysis also tested binary band-power LDA. Binary alternatives
+are now available as `--method csp-lda` and `--method bandpower-binary`; they
+use equal direction priors and do not learn REST. The `analyze` command compares
+them with CSP/logistic regression using original cue-block groups, fitting all
+learned transformations inside folds. It selects by pooled training CV and
+includes the maximum across three pipelines in its block-wise permutation
+test. An optional historical audit recording is read only after the winning
+method and fitted weights are fixed. This does not replace fresh validation.
 
 The Sentdex repository was an initial reference, but its 16-channel FFT input
 representation differs from the raw TimeSeries windows used here. Its weights

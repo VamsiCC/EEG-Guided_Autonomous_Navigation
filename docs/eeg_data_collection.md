@@ -6,6 +6,10 @@ commands from the repository root. For the system design, see
 [architecture.md](architecture.md); for additional implementation detail, see
 [eeg_pipeline.md](eeg_pipeline.md).
 
+For the December 17 deadline, start with the [current work plan](demo_plan.md).
+It includes today's short recording check, baseline-enabled collection, and
+the new offline model-comparison command.
+
 The current experiment uses **left-hand versus right-hand motor imagery**.
 Imagine the sensation of opening and closing the cued hand while the actual
 hand stays relaxed and still. REST means relaxing without hand imagery.
@@ -268,6 +272,8 @@ python -m src.eeg collect \
   --channels 1 3 \
   --channel-names C3 C4 \
   --warmup-seconds 20 \
+  --rest-seconds 3 \
+  --baseline-seconds 2 \
   --trials-per-class 30
 ```
 
@@ -284,15 +290,25 @@ python -m src.eeg collect \
   --channels 1 3 \
   --channel-names C3 C4 \
   --warmup-seconds 20 \
+  --rest-seconds 3 \
+  --baseline-seconds 2 \
   --trials-per-class 10
 ```
 
 The collector randomizes one LEFT, RIGHT, and REST task within each block.
 Defaults are two seconds RELAX, a 0.5-second settling interval after the cue,
-and three seconds of recorded imagery. Delayed chunks can shift the actual
-epoch start slightly; cue and sample timestamps are saved. Allow roughly
-8–10 minutes for 90 trials and another 3–4 minutes for 30 trials, with extra
-time for retries.
+and three seconds of recorded imagery. The commands above use three seconds
+RELAX and retain its final two seconds as a separate pre-cue baseline. Allow
+roughly 10–12 minutes for 90 trials and another 4 minutes for 30 trials, with
+extra time for retries. Delayed chunks can shift the actual epoch start
+slightly; cue, baseline, and imagery sample timestamps are saved.
+
+`--baseline-seconds` defaults to off for compatibility with earlier runs. It
+must fit inside `--rest-seconds`. Saved baselines contain `baseline_samples_uv`,
+`baseline_timestamps`, `baseline_seconds_requested`, and
+`baseline_quality_error`. They support diagnostics; the current classifiers
+still use the imagery window alone. Flagged baselines are reported separately
+and do not automatically reject otherwise acceptable imagery windows.
 
 Python continues consuming samples during the warm-up, rest, and cue intervals.
 A timing failure rejects that attempt and retries the same task, up to three
@@ -376,7 +392,11 @@ cross-validation and reserve another prospective recording for final evaluation.
 
 The default CSP model learns **LEFT versus RIGHT**. REST is excluded from its
 fit and used to assess false activations. The alternative `--method bandpower`
-uses band-power features and a three-class shrinkage-LDA classifier.
+uses band-power features and a three-class shrinkage-LDA classifier. The new
+`--method csp-lda` and `--method bandpower-binary` options learn binary directions
+with shrinkage LDA. Use `analyze` to compare the three binary methods on the
+same grouped training folds before evaluating a frozen choice on fresh data;
+see [the current work plan](demo_plan.md).
 
 ### Existing focused data snapshot
 

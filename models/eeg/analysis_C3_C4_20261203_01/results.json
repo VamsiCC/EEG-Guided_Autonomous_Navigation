@@ -1,0 +1,2361 @@
+{
+  "data": "data/eeg/motor_C3_C4_session01",
+  "metadata": {
+    "fs": 250.0,
+    "channel_names": [
+      "C3",
+      "C4"
+    ],
+    "channels": [
+      1,
+      3
+    ],
+    "subject": "participant01",
+    "n_samples": 750,
+    "input_filtering": "gui-5-50-notch60",
+    "cue_delay_seconds": 0.5
+  },
+  "selected_method": "csp",
+  "evaluation": "grouped training-only model comparison; any supplied audit is retrospective",
+  "score_threshold": 0.8,
+  "seed": 149,
+  "recordings": {
+    "training": {
+      "recorded": 90,
+      "accepted": 59,
+      "rejected": 31,
+      "recorded_by_class": {
+        "right": 30,
+        "left": 30,
+        "rest": 30
+      },
+      "by_class": {
+        "left": {
+          "accepted": 21,
+          "median_band_std_uv": [
+            0.8459775597529294,
+            8.30283278590597
+          ]
+        },
+        "right": {
+          "accepted": 21,
+          "median_band_std_uv": [
+            0.8321765678673768,
+            7.158265701949585
+          ]
+        },
+        "rest": {
+          "accepted": 17,
+          "median_band_std_uv": [
+            0.8667011789749666,
+            7.295868121552858
+          ]
+        }
+      },
+      "usable_precue_baselines_by_class": {}
+    },
+    "historical_audit": {
+      "recorded": 30,
+      "accepted": 25,
+      "rejected": 5,
+      "recorded_by_class": {
+        "left": 10,
+        "right": 10,
+        "rest": 10
+      },
+      "by_class": {
+        "left": {
+          "accepted": 8,
+          "median_band_std_uv": [
+            0.9322165480617142,
+            12.809841230684786
+          ]
+        },
+        "right": {
+          "accepted": 9,
+          "median_band_std_uv": [
+            1.035810469074296,
+            13.632009207895692
+          ]
+        },
+        "rest": {
+          "accepted": 8,
+          "median_band_std_uv": [
+            0.9738530151252438,
+            14.955951990947497
+          ]
+        }
+      },
+      "usable_precue_baselines_by_class": {}
+    }
+  },
+  "cross_validation": {
+    "csp": {
+      "direction_trials": 42,
+      "rest_trials": 17,
+      "accuracy": 0.5714285714285714,
+      "balanced_accuracy": 0.5714285714285714,
+      "confusion_matrix": [
+        [
+          10,
+          11
+        ],
+        [
+          7,
+          14
+        ]
+      ],
+      "direction_recall": {
+        "left": 0.47619047619047616,
+        "right": 0.6666666666666666
+      },
+      "direction_candidate_window_coverage": 0.0,
+      "candidate_direction_window_accuracy": null,
+      "rest_false_candidate_window_rate": 0.0,
+      "fold_balanced_accuracy": [
+        0.5,
+        0.6,
+        0.5,
+        0.75,
+        0.5833333333333333
+      ],
+      "oof_probabilities": [
+        [
+          0.3124935247329569,
+          0.6875064752670431
+        ],
+        [
+          0.3455405857491206,
+          0.6544594142508794
+        ],
+        [
+          0.763467927028413,
+          0.236532072971587
+        ],
+        [
+          0.6863707136494368,
+          0.31362928635056325
+        ],
+        [
+          0.5115066650997209,
+          0.4884933349002792
+        ],
+        [
+          0.4400623581230292,
+          0.5599376418769708
+        ],
+        [
+          0.5123920098895975,
+          0.4876079901104025
+        ],
+        [
+          0.48159241614416914,
+          0.5184075838558309
+        ],
+        [
+          0.5741012487537855,
+          0.42589875124621446
+        ],
+        [
+          0.6016948010486121,
+          0.3983051989513879
+        ],
+        [
+          0.5922448354758025,
+          0.40775516452419747
+        ],
+        [
+          0.5241152246616407,
+          0.47588477533835927
+        ],
+        [
+          0.5697423853741006,
+          0.43025761462589945
+        ],
+        [
+          0.5501440679443839,
+          0.4498559320556162
+        ],
+        [
+          0.5234556044218754,
+          0.4765443955781245
+        ],
+        [
+          0.4841845143668888,
+          0.5158154856331112
+        ],
+        [
+          0.5157733399506272,
+          0.48422666004937276
+        ],
+        [
+          0.5023986995142131,
+          0.49760130048578693
+        ],
+        [
+          0.5442296893002745,
+          0.45577031069972546
+        ],
+        [
+          0.5600023994919815,
+          0.4399976005080185
+        ],
+        [
+          0.5148950012930327,
+          0.4851049987069674
+        ],
+        [
+          0.5362604996310318,
+          0.4637395003689682
+        ],
+        [
+          0.43817263381522054,
+          0.5618273661847795
+        ],
+        [
+          0.4473786991907539,
+          0.5526213008092461
+        ],
+        [
+          0.4091181144158048,
+          0.5908818855841952
+        ],
+        [
+          0.438349782766437,
+          0.561650217233563
+        ],
+        [
+          0.4253529183092404,
+          0.5746470816907596
+        ],
+        [
+          0.44208889764453474,
+          0.5579111023554653
+        ],
+        [
+          0.47482052229027205,
+          0.525179477709728
+        ],
+        [
+          0.4878558462838345,
+          0.5121441537161655
+        ],
+        [
+          0.48408379351290476,
+          0.5159162064870952
+        ],
+        [
+          0.4791186853046553,
+          0.5208813146953447
+        ],
+        [
+          0.47816164283593443,
+          0.5218383571640656
+        ],
+        [
+          0.4750956377427161,
+          0.5249043622572839
+        ],
+        [
+          0.4033274548918967,
+          0.5966725451081033
+        ],
+        [
+          0.5008350356648681,
+          0.4991649643351319
+        ],
+        [
+          0.34522246954002334,
+          0.6547775304599767
+        ],
+        [
+          0.4082775424188967,
+          0.5917224575811033
+        ],
+        [
+          0.4920440111648242,
+          0.5079559888351758
+        ],
+        [
+          0.440257714275763,
+          0.559742285724237
+        ],
+        [
+          0.509545233021865,
+          0.49045476697813495
+        ],
+        [
+          0.5027342625300718,
+          0.4972657374699282
+        ],
+        [
+          0.4574396080195804,
+          0.5425603919804196
+        ],
+        [
+          0.4471682209688689,
+          0.5528317790311311
+        ],
+        [
+          0.467478671820721,
+          0.532521328179279
+        ],
+        [
+          0.42928814190351683,
+          0.5707118580964832
+        ],
+        [
+          0.3731255820713647,
+          0.6268744179286353
+        ],
+        [
+          0.4400304237842597,
+          0.5599695762157403
+        ],
+        [
+          0.5101956201525105,
+          0.4898043798474895
+        ],
+        [
+          0.47901175806078455,
+          0.5209882419392154
+        ],
+        [
+          0.5422158731552686,
+          0.4577841268447313
+        ],
+        [
+          0.5487206121948784,
+          0.4512793878051215
+        ],
+        [
+          0.4415053434756441,
+          0.5584946565243559
+        ],
+        [
+          0.5119006937222588,
+          0.4880993062777412
+        ],
+        [
+          0.46184079371330244,
+          0.5381592062866976
+        ],
+        [
+          0.5027301854576852,
+          0.4972698145423148
+        ],
+        [
+          0.4501913905648254,
+          0.5498086094351746
+        ],
+        [
+          0.4633516512155038,
+          0.5366483487844962
+        ],
+        [
+          0.4539773258978105,
+          0.5460226741021895
+        ]
+      ]
+    },
+    "csp-lda": {
+      "direction_trials": 42,
+      "rest_trials": 17,
+      "accuracy": 0.5714285714285714,
+      "balanced_accuracy": 0.5714285714285714,
+      "confusion_matrix": [
+        [
+          10,
+          11
+        ],
+        [
+          7,
+          14
+        ]
+      ],
+      "direction_recall": {
+        "left": 0.47619047619047616,
+        "right": 0.6666666666666666
+      },
+      "direction_candidate_window_coverage": 0.0,
+      "candidate_direction_window_accuracy": null,
+      "rest_false_candidate_window_rate": 0.0,
+      "fold_balanced_accuracy": [
+        0.5,
+        0.475,
+        0.5,
+        0.75,
+        0.75
+      ],
+      "oof_probabilities": [
+        [
+          0.43698499200569474,
+          0.5630150079943053
+        ],
+        [
+          0.45935546606901934,
+          0.5406445339309807
+        ],
+        [
+          0.7980026109736158,
+          0.20199738902638426
+        ],
+        [
+          0.7210005226529373,
+          0.27899947734706265
+        ],
+        [
+          0.5294712753514405,
+          0.47052872464855955
+        ],
+        [
+          0.5204490738428355,
+          0.47955092615716455
+        ],
+        [
+          0.5774688525828607,
+          0.42253114741713926
+        ],
+        [
+          0.5198454315785705,
+          0.4801545684214294
+        ],
+        [
+          0.5862974319795651,
+          0.41370256802043487
+        ],
+        [
+          0.6219409551611434,
+          0.3780590448388565
+        ],
+        [
+          0.6039054840299705,
+          0.3960945159700295
+        ],
+        [
+          0.5304014720758206,
+          0.4695985279241794
+        ],
+        [
+          0.5815791217933386,
+          0.41842087820666146
+        ],
+        [
+          0.5574843854121145,
+          0.44251561458788546
+        ],
+        [
+          0.5280345615447202,
+          0.4719654384552798
+        ],
+        [
+          0.4951262752830258,
+          0.5048737247169742
+        ],
+        [
+          0.5284358612998225,
+          0.47156413870017755
+        ],
+        [
+          0.51118068073343,
+          0.4888193192665699
+        ],
+        [
+          0.6005112673444792,
+          0.39948873265552076
+        ],
+        [
+          0.6121069043810683,
+          0.38789309561893176
+        ],
+        [
+          0.5446862930018748,
+          0.4553137069981252
+        ],
+        [
+          0.5448840289139658,
+          0.45511597108603424
+        ],
+        [
+          0.4168620445942267,
+          0.5831379554057733
+        ],
+        [
+          0.4396124555942008,
+          0.5603875444057992
+        ],
+        [
+          0.3907667777536692,
+          0.6092332222463308
+        ],
+        [
+          0.43511853300866055,
+          0.5648814669913395
+        ],
+        [
+          0.42361213711274104,
+          0.576387862887259
+        ],
+        [
+          0.43464495507854695,
+          0.565355044921453
+        ],
+        [
+          0.4682576567438881,
+          0.5317423432561119
+        ],
+        [
+          0.4812234278853239,
+          0.5187765721146761
+        ],
+        [
+          0.48198206994170545,
+          0.5180179300582946
+        ],
+        [
+          0.4725212663848086,
+          0.5274787336151914
+        ],
+        [
+          0.47158063140100537,
+          0.5284193685989946
+        ],
+        [
+          0.4678353964984103,
+          0.5321646035015897
+        ],
+        [
+          0.3902316411827904,
+          0.6097683588172096
+        ],
+        [
+          0.4990837851907516,
+          0.5009162148092484
+        ],
+        [
+          0.31764858889038916,
+          0.6823514111096108
+        ],
+        [
+          0.4005572179981828,
+          0.5994427820018172
+        ],
+        [
+          0.4866508747466657,
+          0.5133491252533343
+        ],
+        [
+          0.43901085380697735,
+          0.5609891461930226
+        ],
+        [
+          0.5243325177456377,
+          0.47566748225436223
+        ],
+        [
+          0.5061903876098094,
+          0.4938096123901906
+        ],
+        [
+          0.4358212926904267,
+          0.5641787073095733
+        ],
+        [
+          0.41761208004052497,
+          0.582387919959475
+        ],
+        [
+          0.42316723983028626,
+          0.5768327601697137
+        ],
+        [
+          0.4159828730148297,
+          0.5840171269851703
+        ],
+        [
+          0.36607343838412576,
+          0.6339265616158742
+        ],
+        [
+          0.42620361395670536,
+          0.5737963860432946
+        ],
+        [
+          0.5029370524363725,
+          0.49706294756362746
+        ],
+        [
+          0.47456193766606114,
+          0.5254380623339389
+        ],
+        [
+          0.5308103975996841,
+          0.469189602400316
+        ],
+        [
+          0.5441987028875964,
+          0.4558012971124036
+        ],
+        [
+          0.4470805183181128,
+          0.5529194816818872
+        ],
+        [
+          0.5100844793859767,
+          0.48991552061402327
+        ],
+        [
+          0.46721900759919854,
+          0.5327809924008015
+        ],
+        [
+          0.49194137522097947,
+          0.5080586247790205
+        ],
+        [
+          0.4428307177494377,
+          0.5571692822505623
+        ],
+        [
+          0.4586744049882012,
+          0.5413255950117988
+        ],
+        [
+          0.44597062875336324,
+          0.5540293712466368
+        ]
+      ]
+    },
+    "bandpower-binary": {
+      "direction_trials": 42,
+      "rest_trials": 17,
+      "accuracy": 0.42857142857142855,
+      "balanced_accuracy": 0.42857142857142855,
+      "confusion_matrix": [
+        [
+          10,
+          11
+        ],
+        [
+          13,
+          8
+        ]
+      ],
+      "direction_recall": {
+        "left": 0.47619047619047616,
+        "right": 0.38095238095238093
+      },
+      "direction_candidate_window_coverage": 0.047619047619047616,
+      "candidate_direction_window_accuracy": 0.0,
+      "rest_false_candidate_window_rate": 0.0,
+      "fold_balanced_accuracy": [
+        0.5833333333333333,
+        0.225,
+        0.375,
+        0.375,
+        0.5416666666666666
+      ],
+      "oof_probabilities": [
+        [
+          0.1863798106428004,
+          0.8136201893571996
+        ],
+        [
+          0.4325524786520877,
+          0.5674475213479123
+        ],
+        [
+          0.9102730279339492,
+          0.08972697206605085
+        ],
+        [
+          0.7177758423605207,
+          0.28222415763947933
+        ],
+        [
+          0.3875171727827511,
+          0.6124828272172489
+        ],
+        [
+          0.28182556027074934,
+          0.7181744397292507
+        ],
+        [
+          0.6335864824265545,
+          0.36641351757344554
+        ],
+        [
+          0.36082629955808176,
+          0.6391737004419182
+        ],
+        [
+          0.5525701461848045,
+          0.44742985381519557
+        ],
+        [
+          0.5591136394425058,
+          0.44088636055749425
+        ],
+        [
+          0.5016434738714293,
+          0.49835652612857073
+        ],
+        [
+          0.5032081543403568,
+          0.49679184565964324
+        ],
+        [
+          0.4753396214710466,
+          0.5246603785289534
+        ],
+        [
+          0.6240454203284382,
+          0.3759545796715617
+        ],
+        [
+          0.3600969297727413,
+          0.6399030702272587
+        ],
+        [
+          0.5055006693132145,
+          0.4944993306867855
+        ],
+        [
+          0.46230937868612143,
+          0.5376906213138786
+        ],
+        [
+          0.5382595073636561,
+          0.46174049263634387
+        ],
+        [
+          0.5112805171750319,
+          0.4887194828249682
+        ],
+        [
+          0.5427500570981904,
+          0.45724994290180965
+        ],
+        [
+          0.3629392762423208,
+          0.6370607237576792
+        ],
+        [
+          0.5297063483163129,
+          0.47029365168368714
+        ],
+        [
+          0.461507353797205,
+          0.538492646202795
+        ],
+        [
+          0.5831140803421239,
+          0.41688591965787614
+        ],
+        [
+          0.48196014743920335,
+          0.5180398525607967
+        ],
+        [
+          0.592283747752663,
+          0.407716252247337
+        ],
+        [
+          0.2683767985778073,
+          0.7316232014221927
+        ],
+        [
+          0.21327608728690794,
+          0.786723912713092
+        ],
+        [
+          0.5036297846591858,
+          0.49637021534081416
+        ],
+        [
+          0.5557533119435358,
+          0.4442466880564642
+        ],
+        [
+          0.6377679560668319,
+          0.36223204393316816
+        ],
+        [
+          0.6120061075977608,
+          0.3879938924022393
+        ],
+        [
+          0.42460501749633606,
+          0.5753949825036639
+        ],
+        [
+          0.43221528814278365,
+          0.5677847118572164
+        ],
+        [
+          0.307690814196668,
+          0.692309185803332
+        ],
+        [
+          0.4408464575869002,
+          0.5591535424130998
+        ],
+        [
+          0.38070963629198196,
+          0.619290363708018
+        ],
+        [
+          0.357279493183289,
+          0.642720506816711
+        ],
+        [
+          0.4517115251887679,
+          0.5482884748112321
+        ],
+        [
+          0.6890179805112209,
+          0.31098201948877907
+        ],
+        [
+          0.3789380371088672,
+          0.6210619628911328
+        ],
+        [
+          0.5141159862995306,
+          0.48588401370046946
+        ],
+        [
+          0.406918093362976,
+          0.593081906637024
+        ],
+        [
+          0.3261791325523906,
+          0.6738208674476094
+        ],
+        [
+          0.3795447724839258,
+          0.6204552275160742
+        ],
+        [
+          0.4621263947065858,
+          0.5378736052934142
+        ],
+        [
+          0.23031802185139927,
+          0.7696819781486007
+        ],
+        [
+          0.5190058357703038,
+          0.48099416422969615
+        ],
+        [
+          0.5717128919015472,
+          0.42828710809845283
+        ],
+        [
+          0.5315983123310579,
+          0.468401687668942
+        ],
+        [
+          0.568778688715537,
+          0.431221311284463
+        ],
+        [
+          0.6364315448292852,
+          0.36356845517071484
+        ],
+        [
+          0.5416629793729759,
+          0.458337020627024
+        ],
+        [
+          0.48635588028607757,
+          0.5136441197139224
+        ],
+        [
+          0.526875772474578,
+          0.47312422752542205
+        ],
+        [
+          0.32993965651329604,
+          0.670060343486704
+        ],
+        [
+          0.5268519173701709,
+          0.47314808262982905
+        ],
+        [
+          0.6988750850939686,
+          0.30112491490603144
+        ],
+        [
+          0.3948381600495642,
+          0.6051618399504358
+        ]
+      ]
+    }
+  },
+  "permutation_test": {
+    "permutations": 199,
+    "exchangeable_blocks": 15,
+    "statistic": "maximum pooled out-of-fold balanced accuracy across three models",
+    "scheme": "shuffle accepted direction labels within original cue blocks; keep rest fixed",
+    "observed_best_balanced_accuracy": 0.5714285714285714,
+    "p_value": 0.38,
+    "null_mean": 0.5418760469011724,
+    "null_95th_percentile": 0.6190476190476191,
+    "null_best_scores": [
+      0.47619047619047616,
+      0.5714285714285714,
+      0.4285714285714286,
+      0.5952380952380952,
+      0.5,
+      0.47619047619047616,
+      0.47619047619047616,
+      0.5238095238095238,
+      0.5,
+      0.5238095238095238,
+      0.5952380952380952,
+      0.5952380952380952,
+      0.5476190476190477,
+      0.5952380952380952,
+      0.5952380952380952,
+      0.5,
+      0.5714285714285714,
+      0.5238095238095237,
+      0.5714285714285714,
+      0.5714285714285714,
+      0.5238095238095238,
+      0.47619047619047616,
+      0.6428571428571428,
+      0.5476190476190477,
+      0.5714285714285714,
+      0.5952380952380952,
+      0.5714285714285714,
+      0.5476190476190476,
+      0.5714285714285714,
+      0.5714285714285714,
+      0.47619047619047616,
+      0.5714285714285714,
+      0.47619047619047616,
+      0.5,
+      0.6190476190476191,
+      0.5238095238095237,
+      0.5238095238095238,
+      0.47619047619047616,
+      0.5,
+      0.5238095238095237,
+      0.5476190476190476,
+      0.42857142857142855,
+      0.5952380952380952,
+      0.45238095238095233,
+      0.5,
+      0.5238095238095238,
+      0.5476190476190476,
+      0.5714285714285714,
+      0.47619047619047616,
+      0.5952380952380952,
+      0.5714285714285714,
+      0.45238095238095233,
+      0.5476190476190477,
+      0.5,
+      0.5238095238095238,
+      0.5,
+      0.5476190476190476,
+      0.5476190476190477,
+      0.5,
+      0.6190476190476191,
+      0.5952380952380952,
+      0.5476190476190477,
+      0.5952380952380952,
+      0.5714285714285714,
+      0.5476190476190476,
+      0.5,
+      0.5476190476190476,
+      0.5952380952380952,
+      0.5714285714285714,
+      0.5238095238095238,
+      0.45238095238095233,
+      0.5476190476190477,
+      0.47619047619047616,
+      0.5,
+      0.5,
+      0.5,
+      0.5238095238095237,
+      0.42857142857142855,
+      0.5476190476190477,
+      0.5238095238095237,
+      0.6428571428571428,
+      0.6190476190476191,
+      0.5476190476190477,
+      0.5238095238095237,
+      0.5714285714285714,
+      0.5714285714285714,
+      0.5,
+      0.5476190476190477,
+      0.42857142857142855,
+      0.5714285714285714,
+      0.5714285714285714,
+      0.5714285714285714,
+      0.5238095238095237,
+      0.5476190476190476,
+      0.5714285714285714,
+      0.5238095238095237,
+      0.5476190476190477,
+      0.6428571428571428,
+      0.47619047619047616,
+      0.5714285714285714,
+      0.6190476190476191,
+      0.5,
+      0.5238095238095238,
+      0.5714285714285714,
+      0.5,
+      0.5476190476190477,
+      0.5714285714285714,
+      0.5238095238095238,
+      0.5714285714285714,
+      0.5238095238095238,
+      0.5,
+      0.5476190476190476,
+      0.5952380952380952,
+      0.5952380952380952,
+      0.5714285714285714,
+      0.5476190476190476,
+      0.5714285714285714,
+      0.5952380952380952,
+      0.4523809523809524,
+      0.5714285714285714,
+      0.6190476190476191,
+      0.5952380952380952,
+      0.5238095238095238,
+      0.5238095238095238,
+      0.5952380952380952,
+      0.5952380952380952,
+      0.5,
+      0.5238095238095238,
+      0.5952380952380952,
+      0.5476190476190477,
+      0.5,
+      0.6666666666666666,
+      0.5952380952380952,
+      0.5952380952380952,
+      0.45238095238095233,
+      0.5238095238095237,
+      0.47619047619047616,
+      0.5476190476190476,
+      0.5714285714285714,
+      0.5476190476190476,
+      0.5476190476190476,
+      0.5238095238095238,
+      0.5238095238095238,
+      0.6190476190476191,
+      0.5714285714285714,
+      0.5476190476190477,
+      0.5952380952380952,
+      0.5476190476190477,
+      0.5476190476190476,
+      0.47619047619047616,
+      0.5714285714285714,
+      0.5238095238095238,
+      0.5,
+      0.5952380952380952,
+      0.5476190476190476,
+      0.5714285714285714,
+      0.5,
+      0.5,
+      0.5,
+      0.5238095238095238,
+      0.5238095238095237,
+      0.5238095238095238,
+      0.5238095238095237,
+      0.5,
+      0.45238095238095233,
+      0.5952380952380952,
+      0.5952380952380952,
+      0.5476190476190477,
+      0.5238095238095238,
+      0.5476190476190476,
+      0.5714285714285714,
+      0.5238095238095238,
+      0.6666666666666667,
+      0.5238095238095237,
+      0.6190476190476191,
+      0.5952380952380952,
+      0.5476190476190477,
+      0.5,
+      0.5476190476190477,
+      0.5476190476190477,
+      0.47619047619047616,
+      0.5952380952380952,
+      0.5714285714285714,
+      0.5952380952380952,
+      0.5476190476190477,
+      0.5714285714285714,
+      0.5714285714285714,
+      0.5714285714285714,
+      0.45238095238095233,
+      0.5476190476190476,
+      0.4523809523809524,
+      0.5,
+      0.6666666666666667,
+      0.5,
+      0.5238095238095237,
+      0.45238095238095233,
+      0.5238095238095237,
+      0.5476190476190477,
+      0.5
+    ]
+  },
+  "rejected_training_trials": [
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_000_right.npz",
+      "reason": "large input amplitude / possible artifact or electrical interference"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_005_left.npz",
+      "reason": "large input amplitude / possible artifact or electrical interference"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_006_right.npz",
+      "reason": "large input amplitude / possible artifact or electrical interference"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_007_rest.npz",
+      "reason": "large input amplitude / possible artifact or electrical interference"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_014_rest.npz",
+      "reason": "large input amplitude / possible artifact or electrical interference"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_017_right.npz",
+      "reason": "large input amplitude / possible artifact or electrical interference"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_028_left.npz",
+      "reason": "large input amplitude / possible artifact or electrical interference"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_029_rest.npz",
+      "reason": "large input amplitude / possible artifact or electrical interference"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_037_left.npz",
+      "reason": "large input amplitude / possible artifact or electrical interference"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_045_left.npz",
+      "reason": "large input amplitude / possible artifact or electrical interference"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_047_rest.npz",
+      "reason": "large input amplitude / possible artifact or electrical interference"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_048_left.npz",
+      "reason": "large input amplitude / possible artifact or electrical interference"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_049_rest.npz",
+      "reason": "large input amplitude / possible artifact or electrical interference"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_050_right.npz",
+      "reason": "large input amplitude / possible artifact or electrical interference"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_051_rest.npz",
+      "reason": "large input amplitude / possible artifact or electrical interference"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_053_right.npz",
+      "reason": "large input amplitude / possible artifact or electrical interference"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_054_left.npz",
+      "reason": "large input amplitude / possible artifact or electrical interference"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_055_rest.npz",
+      "reason": "large input amplitude / possible artifact or electrical interference"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_056_right.npz",
+      "reason": "large input amplitude / possible artifact or electrical interference"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_058_left.npz",
+      "reason": "large input amplitude / possible artifact or electrical interference"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_059_rest.npz",
+      "reason": "large input amplitude / possible artifact or electrical interference"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_061_left.npz",
+      "reason": "large input amplitude / possible artifact or electrical interference"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_062_rest.npz",
+      "reason": "large input amplitude / possible artifact or electrical interference"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_063_right.npz",
+      "reason": "large input amplitude / possible artifact or electrical interference"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_064_left.npz",
+      "reason": "large input amplitude / possible artifact or electrical interference"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_065_rest.npz",
+      "reason": "large input amplitude / possible artifact or electrical interference"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_066_rest.npz",
+      "reason": "large input amplitude / possible artifact or electrical interference"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_079_right.npz",
+      "reason": "large input amplitude / possible artifact or electrical interference"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_081_rest.npz",
+      "reason": "large input amplitude / possible artifact or electrical interference"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_082_right.npz",
+      "reason": "large input amplitude / possible artifact or electrical interference"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_085_rest.npz",
+      "reason": "large input amplitude / possible artifact or electrical interference"
+    }
+  ],
+  "folds": [
+    {
+      "train_files": [
+        "data/eeg/motor_C3_C4_session01/trial_001_left.npz",
+        "data/eeg/motor_C3_C4_session01/trial_002_rest.npz",
+        "data/eeg/motor_C3_C4_session01/trial_008_left.npz",
+        "data/eeg/motor_C3_C4_session01/trial_009_right.npz",
+        "data/eeg/motor_C3_C4_session01/trial_010_left.npz",
+        "data/eeg/motor_C3_C4_session01/trial_011_rest.npz",
+        "data/eeg/motor_C3_C4_session01/trial_012_right.npz",
+        "data/eeg/motor_C3_C4_session01/trial_013_left.npz",
+        "data/eeg/motor_C3_C4_session01/trial_015_rest.npz",
+        "data/eeg/motor_C3_C4_session01/trial_016_left.npz",
+        "data/eeg/motor_C3_C4_session01/trial_018_rest.npz",
+        "data/eeg/motor_C3_C4_session01/trial_019_right.npz",
+        "data/eeg/motor_C3_C4_session01/trial_020_left.npz",
+        "data/eeg/motor_C3_C4_session01/trial_021_right.npz",
+        "data/eeg/motor_C3_C4_session01/trial_022_left.npz",
+        "data/eeg/motor_C3_C4_session01/trial_023_rest.npz",
+        "data/eeg/motor_C3_C4_session01/trial_027_right.npz",
+        "data/eeg/motor_C3_C4_session01/trial_033_right.npz",
+        "data/eeg/motor_C3_C4_session01/trial_034_left.npz",
+        "data/eeg/motor_C3_C4_session01/trial_035_rest.npz",
+        "data/eeg/motor_C3_C4_session01/trial_036_rest.npz",
+        "data/eeg/motor_C3_C4_session01/trial_038_right.npz",
+        "data/eeg/motor_C3_C4_session01/trial_039_right.npz",
+        "data/eeg/motor_C3_C4_session01/trial_040_left.npz",
+        "data/eeg/motor_C3_C4_session01/trial_041_rest.npz",
+        "data/eeg/motor_C3_C4_session01/trial_042_right.npz",
+        "data/eeg/motor_C3_C4_session01/trial_043_left.npz",
+        "data/eeg/motor_C3_C4_session01/trial_044_rest.npz",
+        "data/eeg/motor_C3_C4_session01/trial_052_left.npz",
+        "data/eeg/motor_C3_C4_session01/trial_057_right.npz",
+        "data/eeg/motor_C3_C4_session01/trial_060_right.npz",
+        "data/eeg/motor_C3_C4_session01/trial_072_rest.npz",
+        "data/eeg/motor_C3_C4_session01/trial_073_left.npz",
+        "data/eeg/motor_C3_C4_session01/trial_074_right.npz",
+        "data/eeg/motor_C3_C4_session01/trial_075_left.npz",
+        "data/eeg/motor_C3_C4_session01/trial_076_right.npz",
+        "data/eeg/motor_C3_C4_session01/trial_077_rest.npz",
+        "data/eeg/motor_C3_C4_session01/trial_078_rest.npz",
+        "data/eeg/motor_C3_C4_session01/trial_080_left.npz",
+        "data/eeg/motor_C3_C4_session01/trial_083_left.npz",
+        "data/eeg/motor_C3_C4_session01/trial_084_left.npz",
+        "data/eeg/motor_C3_C4_session01/trial_086_right.npz",
+        "data/eeg/motor_C3_C4_session01/trial_087_right.npz",
+        "data/eeg/motor_C3_C4_session01/trial_088_left.npz",
+        "data/eeg/motor_C3_C4_session01/trial_089_rest.npz"
+      ],
+      "validation_files": [
+        "data/eeg/motor_C3_C4_session01/trial_003_right.npz",
+        "data/eeg/motor_C3_C4_session01/trial_004_rest.npz",
+        "data/eeg/motor_C3_C4_session01/trial_024_rest.npz",
+        "data/eeg/motor_C3_C4_session01/trial_025_left.npz",
+        "data/eeg/motor_C3_C4_session01/trial_026_right.npz",
+        "data/eeg/motor_C3_C4_session01/trial_030_rest.npz",
+        "data/eeg/motor_C3_C4_session01/trial_031_right.npz",
+        "data/eeg/motor_C3_C4_session01/trial_032_left.npz",
+        "data/eeg/motor_C3_C4_session01/trial_046_right.npz",
+        "data/eeg/motor_C3_C4_session01/trial_067_right.npz",
+        "data/eeg/motor_C3_C4_session01/trial_068_left.npz",
+        "data/eeg/motor_C3_C4_session01/trial_069_left.npz",
+        "data/eeg/motor_C3_C4_session01/trial_070_right.npz",
+        "data/eeg/motor_C3_C4_session01/trial_071_rest.npz"
+      ],
+      "train_groups": [
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:0",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:11",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:12",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:13",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:14",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:17",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:19",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:2",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:20",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:24",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:25",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:26",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:27",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:28",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:29",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:3",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:4",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:5",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:6",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:7",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:9"
+      ],
+      "validation_groups": [
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:1",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:10",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:15",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:22",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:23",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:8"
+      ]
+    },
+    {
+      "train_files": [
+        "data/eeg/motor_C3_C4_session01/trial_003_right.npz",
+        "data/eeg/motor_C3_C4_session01/trial_004_rest.npz",
+        "data/eeg/motor_C3_C4_session01/trial_008_left.npz",
+        "data/eeg/motor_C3_C4_session01/trial_012_right.npz",
+        "data/eeg/motor_C3_C4_session01/trial_013_left.npz",
+        "data/eeg/motor_C3_C4_session01/trial_015_rest.npz",
+        "data/eeg/motor_C3_C4_session01/trial_016_left.npz",
+        "data/eeg/motor_C3_C4_session01/trial_018_rest.npz",
+        "data/eeg/motor_C3_C4_session01/trial_019_right.npz",
+        "data/eeg/motor_C3_C4_session01/trial_020_left.npz",
+        "data/eeg/motor_C3_C4_session01/trial_021_right.npz",
+        "data/eeg/motor_C3_C4_session01/trial_022_left.npz",
+        "data/eeg/motor_C3_C4_session01/trial_023_rest.npz",
+        "data/eeg/motor_C3_C4_session01/trial_024_rest.npz",
+        "data/eeg/motor_C3_C4_session01/trial_025_left.npz",
+        "data/eeg/motor_C3_C4_session01/trial_026_right.npz",
+        "data/eeg/motor_C3_C4_session01/trial_027_right.npz",
+        "data/eeg/motor_C3_C4_session01/trial_030_rest.npz",
+        "data/eeg/motor_C3_C4_session01/trial_031_right.npz",
+        "data/eeg/motor_C3_C4_session01/trial_032_left.npz",
+        "data/eeg/motor_C3_C4_session01/trial_036_rest.npz",
+        "data/eeg/motor_C3_C4_session01/trial_038_right.npz",
+        "data/eeg/motor_C3_C4_session01/trial_039_right.npz",
+        "data/eeg/motor_C3_C4_session01/trial_040_left.npz",
+        "data/eeg/motor_C3_C4_session01/trial_041_rest.npz",
+        "data/eeg/motor_C3_C4_session01/trial_042_right.npz",
+        "data/eeg/motor_C3_C4_session01/trial_043_left.npz",
+        "data/eeg/motor_C3_C4_session01/trial_044_rest.npz",
+        "data/eeg/motor_C3_C4_session01/trial_046_right.npz",
+        "data/eeg/motor_C3_C4_session01/trial_057_right.npz",
+        "data/eeg/motor_C3_C4_session01/trial_067_right.npz",
+        "data/eeg/motor_C3_C4_session01/trial_068_left.npz",
+        "data/eeg/motor_C3_C4_session01/trial_069_left.npz",
+        "data/eeg/motor_C3_C4_session01/trial_070_right.npz",
+        "data/eeg/motor_C3_C4_session01/trial_071_rest.npz",
+        "data/eeg/motor_C3_C4_session01/trial_075_left.npz",
+        "data/eeg/motor_C3_C4_session01/trial_076_right.npz",
+        "data/eeg/motor_C3_C4_session01/trial_077_rest.npz",
+        "data/eeg/motor_C3_C4_session01/trial_078_rest.npz",
+        "data/eeg/motor_C3_C4_session01/trial_080_left.npz",
+        "data/eeg/motor_C3_C4_session01/trial_083_left.npz",
+        "data/eeg/motor_C3_C4_session01/trial_084_left.npz",
+        "data/eeg/motor_C3_C4_session01/trial_086_right.npz",
+        "data/eeg/motor_C3_C4_session01/trial_087_right.npz",
+        "data/eeg/motor_C3_C4_session01/trial_088_left.npz",
+        "data/eeg/motor_C3_C4_session01/trial_089_rest.npz"
+      ],
+      "validation_files": [
+        "data/eeg/motor_C3_C4_session01/trial_001_left.npz",
+        "data/eeg/motor_C3_C4_session01/trial_002_rest.npz",
+        "data/eeg/motor_C3_C4_session01/trial_009_right.npz",
+        "data/eeg/motor_C3_C4_session01/trial_010_left.npz",
+        "data/eeg/motor_C3_C4_session01/trial_011_rest.npz",
+        "data/eeg/motor_C3_C4_session01/trial_033_right.npz",
+        "data/eeg/motor_C3_C4_session01/trial_034_left.npz",
+        "data/eeg/motor_C3_C4_session01/trial_035_rest.npz",
+        "data/eeg/motor_C3_C4_session01/trial_052_left.npz",
+        "data/eeg/motor_C3_C4_session01/trial_060_right.npz",
+        "data/eeg/motor_C3_C4_session01/trial_072_rest.npz",
+        "data/eeg/motor_C3_C4_session01/trial_073_left.npz",
+        "data/eeg/motor_C3_C4_session01/trial_074_right.npz"
+      ],
+      "train_groups": [
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:1",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:10",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:12",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:13",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:14",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:15",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:19",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:2",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:22",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:23",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:25",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:26",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:27",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:28",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:29",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:4",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:5",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:6",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:7",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:8",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:9"
+      ],
+      "validation_groups": [
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:0",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:11",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:17",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:20",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:24",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:3"
+      ]
+    },
+    {
+      "train_files": [
+        "data/eeg/motor_C3_C4_session01/trial_001_left.npz",
+        "data/eeg/motor_C3_C4_session01/trial_002_rest.npz",
+        "data/eeg/motor_C3_C4_session01/trial_003_right.npz",
+        "data/eeg/motor_C3_C4_session01/trial_004_rest.npz",
+        "data/eeg/motor_C3_C4_session01/trial_008_left.npz",
+        "data/eeg/motor_C3_C4_session01/trial_009_right.npz",
+        "data/eeg/motor_C3_C4_session01/trial_010_left.npz",
+        "data/eeg/motor_C3_C4_session01/trial_011_rest.npz",
+        "data/eeg/motor_C3_C4_session01/trial_021_right.npz",
+        "data/eeg/motor_C3_C4_session01/trial_022_left.npz",
+        "data/eeg/motor_C3_C4_session01/trial_023_rest.npz",
+        "data/eeg/motor_C3_C4_session01/trial_024_rest.npz",
+        "data/eeg/motor_C3_C4_session01/trial_025_left.npz",
+        "data/eeg/motor_C3_C4_session01/trial_026_right.npz",
+        "data/eeg/motor_C3_C4_session01/trial_030_rest.npz",
+        "data/eeg/motor_C3_C4_session01/trial_031_right.npz",
+        "data/eeg/motor_C3_C4_session01/trial_032_left.npz",
+        "data/eeg/motor_C3_C4_session01/trial_033_right.npz",
+        "data/eeg/motor_C3_C4_session01/trial_034_left.npz",
+        "data/eeg/motor_C3_C4_session01/trial_035_rest.npz",
+        "data/eeg/motor_C3_C4_session01/trial_036_rest.npz",
+        "data/eeg/motor_C3_C4_session01/trial_038_right.npz",
+        "data/eeg/motor_C3_C4_session01/trial_039_right.npz",
+        "data/eeg/motor_C3_C4_session01/trial_040_left.npz",
+        "data/eeg/motor_C3_C4_session01/trial_041_rest.npz",
+        "data/eeg/motor_C3_C4_session01/trial_046_right.npz",
+        "data/eeg/motor_C3_C4_session01/trial_052_left.npz",
+        "data/eeg/motor_C3_C4_session01/trial_057_right.npz",
+        "data/eeg/motor_C3_C4_session01/trial_060_right.npz",
+        "data/eeg/motor_C3_C4_session01/trial_067_right.npz",
+        "data/eeg/motor_C3_C4_session01/trial_068_left.npz",
+        "data/eeg/motor_C3_C4_session01/trial_069_left.npz",
+        "data/eeg/motor_C3_C4_session01/trial_070_right.npz",
+        "data/eeg/motor_C3_C4_session01/trial_071_rest.npz",
+        "data/eeg/motor_C3_C4_session01/trial_072_rest.npz",
+        "data/eeg/motor_C3_C4_session01/trial_073_left.npz",
+        "data/eeg/motor_C3_C4_session01/trial_074_right.npz",
+        "data/eeg/motor_C3_C4_session01/trial_075_left.npz",
+        "data/eeg/motor_C3_C4_session01/trial_076_right.npz",
+        "data/eeg/motor_C3_C4_session01/trial_077_rest.npz",
+        "data/eeg/motor_C3_C4_session01/trial_078_rest.npz",
+        "data/eeg/motor_C3_C4_session01/trial_080_left.npz",
+        "data/eeg/motor_C3_C4_session01/trial_083_left.npz",
+        "data/eeg/motor_C3_C4_session01/trial_084_left.npz",
+        "data/eeg/motor_C3_C4_session01/trial_086_right.npz",
+        "data/eeg/motor_C3_C4_session01/trial_087_right.npz",
+        "data/eeg/motor_C3_C4_session01/trial_088_left.npz",
+        "data/eeg/motor_C3_C4_session01/trial_089_rest.npz"
+      ],
+      "validation_files": [
+        "data/eeg/motor_C3_C4_session01/trial_012_right.npz",
+        "data/eeg/motor_C3_C4_session01/trial_013_left.npz",
+        "data/eeg/motor_C3_C4_session01/trial_015_rest.npz",
+        "data/eeg/motor_C3_C4_session01/trial_016_left.npz",
+        "data/eeg/motor_C3_C4_session01/trial_018_rest.npz",
+        "data/eeg/motor_C3_C4_session01/trial_019_right.npz",
+        "data/eeg/motor_C3_C4_session01/trial_020_left.npz",
+        "data/eeg/motor_C3_C4_session01/trial_027_right.npz",
+        "data/eeg/motor_C3_C4_session01/trial_042_right.npz",
+        "data/eeg/motor_C3_C4_session01/trial_043_left.npz",
+        "data/eeg/motor_C3_C4_session01/trial_044_rest.npz"
+      ],
+      "train_groups": [
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:0",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:1",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:10",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:11",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:12",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:13",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:15",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:17",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:19",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:2",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:20",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:22",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:23",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:24",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:25",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:26",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:27",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:28",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:29",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:3",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:7",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:8"
+      ],
+      "validation_groups": [
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:14",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:4",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:5",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:6",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:9"
+      ]
+    },
+    {
+      "train_files": [
+        "data/eeg/motor_C3_C4_session01/trial_001_left.npz",
+        "data/eeg/motor_C3_C4_session01/trial_002_rest.npz",
+        "data/eeg/motor_C3_C4_session01/trial_003_right.npz",
+        "data/eeg/motor_C3_C4_session01/trial_004_rest.npz",
+        "data/eeg/motor_C3_C4_session01/trial_009_right.npz",
+        "data/eeg/motor_C3_C4_session01/trial_010_left.npz",
+        "data/eeg/motor_C3_C4_session01/trial_011_rest.npz",
+        "data/eeg/motor_C3_C4_session01/trial_012_right.npz",
+        "data/eeg/motor_C3_C4_session01/trial_013_left.npz",
+        "data/eeg/motor_C3_C4_session01/trial_015_rest.npz",
+        "data/eeg/motor_C3_C4_session01/trial_016_left.npz",
+        "data/eeg/motor_C3_C4_session01/trial_018_rest.npz",
+        "data/eeg/motor_C3_C4_session01/trial_019_right.npz",
+        "data/eeg/motor_C3_C4_session01/trial_020_left.npz",
+        "data/eeg/motor_C3_C4_session01/trial_021_right.npz",
+        "data/eeg/motor_C3_C4_session01/trial_022_left.npz",
+        "data/eeg/motor_C3_C4_session01/trial_023_rest.npz",
+        "data/eeg/motor_C3_C4_session01/trial_024_rest.npz",
+        "data/eeg/motor_C3_C4_session01/trial_025_left.npz",
+        "data/eeg/motor_C3_C4_session01/trial_026_right.npz",
+        "data/eeg/motor_C3_C4_session01/trial_027_right.npz",
+        "data/eeg/motor_C3_C4_session01/trial_030_rest.npz",
+        "data/eeg/motor_C3_C4_session01/trial_031_right.npz",
+        "data/eeg/motor_C3_C4_session01/trial_032_left.npz",
+        "data/eeg/motor_C3_C4_session01/trial_033_right.npz",
+        "data/eeg/motor_C3_C4_session01/trial_034_left.npz",
+        "data/eeg/motor_C3_C4_session01/trial_035_rest.npz",
+        "data/eeg/motor_C3_C4_session01/trial_042_right.npz",
+        "data/eeg/motor_C3_C4_session01/trial_043_left.npz",
+        "data/eeg/motor_C3_C4_session01/trial_044_rest.npz",
+        "data/eeg/motor_C3_C4_session01/trial_046_right.npz",
+        "data/eeg/motor_C3_C4_session01/trial_052_left.npz",
+        "data/eeg/motor_C3_C4_session01/trial_060_right.npz",
+        "data/eeg/motor_C3_C4_session01/trial_067_right.npz",
+        "data/eeg/motor_C3_C4_session01/trial_068_left.npz",
+        "data/eeg/motor_C3_C4_session01/trial_069_left.npz",
+        "data/eeg/motor_C3_C4_session01/trial_070_right.npz",
+        "data/eeg/motor_C3_C4_session01/trial_071_rest.npz",
+        "data/eeg/motor_C3_C4_session01/trial_072_rest.npz",
+        "data/eeg/motor_C3_C4_session01/trial_073_left.npz",
+        "data/eeg/motor_C3_C4_session01/trial_074_right.npz",
+        "data/eeg/motor_C3_C4_session01/trial_075_left.npz",
+        "data/eeg/motor_C3_C4_session01/trial_076_right.npz",
+        "data/eeg/motor_C3_C4_session01/trial_077_rest.npz",
+        "data/eeg/motor_C3_C4_session01/trial_078_rest.npz",
+        "data/eeg/motor_C3_C4_session01/trial_080_left.npz",
+        "data/eeg/motor_C3_C4_session01/trial_084_left.npz",
+        "data/eeg/motor_C3_C4_session01/trial_086_right.npz"
+      ],
+      "validation_files": [
+        "data/eeg/motor_C3_C4_session01/trial_008_left.npz",
+        "data/eeg/motor_C3_C4_session01/trial_036_rest.npz",
+        "data/eeg/motor_C3_C4_session01/trial_038_right.npz",
+        "data/eeg/motor_C3_C4_session01/trial_039_right.npz",
+        "data/eeg/motor_C3_C4_session01/trial_040_left.npz",
+        "data/eeg/motor_C3_C4_session01/trial_041_rest.npz",
+        "data/eeg/motor_C3_C4_session01/trial_057_right.npz",
+        "data/eeg/motor_C3_C4_session01/trial_083_left.npz",
+        "data/eeg/motor_C3_C4_session01/trial_087_right.npz",
+        "data/eeg/motor_C3_C4_session01/trial_088_left.npz",
+        "data/eeg/motor_C3_C4_session01/trial_089_rest.npz"
+      ],
+      "train_groups": [
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:0",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:1",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:10",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:11",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:14",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:15",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:17",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:20",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:22",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:23",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:24",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:25",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:26",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:28",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:3",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:4",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:5",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:6",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:7",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:8",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:9"
+      ],
+      "validation_groups": [
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:12",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:13",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:19",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:2",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:27",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:29"
+      ]
+    },
+    {
+      "train_files": [
+        "data/eeg/motor_C3_C4_session01/trial_001_left.npz",
+        "data/eeg/motor_C3_C4_session01/trial_002_rest.npz",
+        "data/eeg/motor_C3_C4_session01/trial_003_right.npz",
+        "data/eeg/motor_C3_C4_session01/trial_004_rest.npz",
+        "data/eeg/motor_C3_C4_session01/trial_008_left.npz",
+        "data/eeg/motor_C3_C4_session01/trial_009_right.npz",
+        "data/eeg/motor_C3_C4_session01/trial_010_left.npz",
+        "data/eeg/motor_C3_C4_session01/trial_011_rest.npz",
+        "data/eeg/motor_C3_C4_session01/trial_012_right.npz",
+        "data/eeg/motor_C3_C4_session01/trial_013_left.npz",
+        "data/eeg/motor_C3_C4_session01/trial_015_rest.npz",
+        "data/eeg/motor_C3_C4_session01/trial_016_left.npz",
+        "data/eeg/motor_C3_C4_session01/trial_018_rest.npz",
+        "data/eeg/motor_C3_C4_session01/trial_019_right.npz",
+        "data/eeg/motor_C3_C4_session01/trial_020_left.npz",
+        "data/eeg/motor_C3_C4_session01/trial_024_rest.npz",
+        "data/eeg/motor_C3_C4_session01/trial_025_left.npz",
+        "data/eeg/motor_C3_C4_session01/trial_026_right.npz",
+        "data/eeg/motor_C3_C4_session01/trial_027_right.npz",
+        "data/eeg/motor_C3_C4_session01/trial_030_rest.npz",
+        "data/eeg/motor_C3_C4_session01/trial_031_right.npz",
+        "data/eeg/motor_C3_C4_session01/trial_032_left.npz",
+        "data/eeg/motor_C3_C4_session01/trial_033_right.npz",
+        "data/eeg/motor_C3_C4_session01/trial_034_left.npz",
+        "data/eeg/motor_C3_C4_session01/trial_035_rest.npz",
+        "data/eeg/motor_C3_C4_session01/trial_036_rest.npz",
+        "data/eeg/motor_C3_C4_session01/trial_038_right.npz",
+        "data/eeg/motor_C3_C4_session01/trial_039_right.npz",
+        "data/eeg/motor_C3_C4_session01/trial_040_left.npz",
+        "data/eeg/motor_C3_C4_session01/trial_041_rest.npz",
+        "data/eeg/motor_C3_C4_session01/trial_042_right.npz",
+        "data/eeg/motor_C3_C4_session01/trial_043_left.npz",
+        "data/eeg/motor_C3_C4_session01/trial_044_rest.npz",
+        "data/eeg/motor_C3_C4_session01/trial_046_right.npz",
+        "data/eeg/motor_C3_C4_session01/trial_052_left.npz",
+        "data/eeg/motor_C3_C4_session01/trial_057_right.npz",
+        "data/eeg/motor_C3_C4_session01/trial_060_right.npz",
+        "data/eeg/motor_C3_C4_session01/trial_067_right.npz",
+        "data/eeg/motor_C3_C4_session01/trial_068_left.npz",
+        "data/eeg/motor_C3_C4_session01/trial_069_left.npz",
+        "data/eeg/motor_C3_C4_session01/trial_070_right.npz",
+        "data/eeg/motor_C3_C4_session01/trial_071_rest.npz",
+        "data/eeg/motor_C3_C4_session01/trial_072_rest.npz",
+        "data/eeg/motor_C3_C4_session01/trial_073_left.npz",
+        "data/eeg/motor_C3_C4_session01/trial_074_right.npz",
+        "data/eeg/motor_C3_C4_session01/trial_083_left.npz",
+        "data/eeg/motor_C3_C4_session01/trial_087_right.npz",
+        "data/eeg/motor_C3_C4_session01/trial_088_left.npz",
+        "data/eeg/motor_C3_C4_session01/trial_089_rest.npz"
+      ],
+      "validation_files": [
+        "data/eeg/motor_C3_C4_session01/trial_021_right.npz",
+        "data/eeg/motor_C3_C4_session01/trial_022_left.npz",
+        "data/eeg/motor_C3_C4_session01/trial_023_rest.npz",
+        "data/eeg/motor_C3_C4_session01/trial_075_left.npz",
+        "data/eeg/motor_C3_C4_session01/trial_076_right.npz",
+        "data/eeg/motor_C3_C4_session01/trial_077_rest.npz",
+        "data/eeg/motor_C3_C4_session01/trial_078_rest.npz",
+        "data/eeg/motor_C3_C4_session01/trial_080_left.npz",
+        "data/eeg/motor_C3_C4_session01/trial_084_left.npz",
+        "data/eeg/motor_C3_C4_session01/trial_086_right.npz"
+      ],
+      "train_groups": [
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:0",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:1",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:10",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:11",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:12",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:13",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:14",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:15",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:17",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:19",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:2",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:20",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:22",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:23",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:24",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:27",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:29",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:3",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:4",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:5",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:6",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:8",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:9"
+      ],
+      "validation_groups": [
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:25",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:26",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:28",
+        "9c67e757-7d96-49df-b12d-2995c8f2d947:7"
+      ]
+    }
+  ],
+  "input_files": [
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_000_right.npz",
+      "sha256": "7893e0f9531e1895bb535c4992054fbc5acb3541f4ce422942f1310df2f720c3"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_001_left.npz",
+      "sha256": "6dbf7169ab71d352140c0dcc75ee7780d9ff96969bc9702d30d488ecd695161f"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_002_rest.npz",
+      "sha256": "7f36830762c537d8f3bf937ba38357cff0643aacd74511aa18e32d30ef7ce172"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_003_right.npz",
+      "sha256": "75df6ff1176397db7983275eaef89e9266c54dd9b1e3a3d5bc083d44ec4fa798"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_004_rest.npz",
+      "sha256": "4870f7da69938e4830fcaf1dc1d2ad70ff8f8b7d3b9525dc8d96adc078c7c6dd"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_005_left.npz",
+      "sha256": "6a195e70bd90482f307a5bba8ee78725fa99279cd01eed38bb855b48bffd7a78"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_006_right.npz",
+      "sha256": "4cb106725f2e3d075864fb81fbdc6003dcaaefd0c803253c6098b594d5aae188"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_007_rest.npz",
+      "sha256": "3e944683fde2fa5e3bc3694df978521da19448ada27264ee65e24be83f6e0777"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_008_left.npz",
+      "sha256": "d773815c8fb538a811ffebffff1479714470fdfecb967b946530e1624928423a"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_009_right.npz",
+      "sha256": "461deacaa9fe0b1077a044c5450da5a9505076205bc8c5f3077c9970cc68f8bd"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_010_left.npz",
+      "sha256": "329f8c2464bb8257eea18ea01f0f1edf210b1130dd6c5ac31c5af6bcb169b327"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_011_rest.npz",
+      "sha256": "a78496c00d57f76621f50cf263105684dc9a04c33757dab853616a9911cc9898"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_012_right.npz",
+      "sha256": "0045245f064750d4afd33da6c0660074808e29ea6bb7a68c4245e1c895a7e7e7"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_013_left.npz",
+      "sha256": "5b29166f0120cba5eb96070bae2a15575f823cf283bb662ab298c88e7dba9bd5"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_014_rest.npz",
+      "sha256": "2b3f2dbb76d939511fd5f0996cf95d64beffe09df3fc821b1e5f0eb3e544c5ad"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_015_rest.npz",
+      "sha256": "8902cd85263d9befdc76475d65f8a1f4051588a1660503f91a80c5f04b8fa4e3"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_016_left.npz",
+      "sha256": "1b10e654d9ddd96f1e4a73786093aae7de13806260f3ed92f6b3e364e067a8a2"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_017_right.npz",
+      "sha256": "a7664743df5661485d992240dfb6af054fcb2c6c7ade130cdc484b0adac98ffb"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_018_rest.npz",
+      "sha256": "f17f203c245a319cc393c7289b3737e53d56b5d274ae50024f37384660c2d84e"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_019_right.npz",
+      "sha256": "3e674c15476db79399be54af4bded7d0742de6791d987f2ea548fcfdec5615db"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_020_left.npz",
+      "sha256": "e29401e0a0e37af8867f7c68a321c5598470049b5b225836e814d3253741b27f"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_021_right.npz",
+      "sha256": "d89a9de8584d4adfa9fd0e1c7b11e5c120822ceae03658c665d3d5681a94208c"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_022_left.npz",
+      "sha256": "813880500532a213070b96025bc4f43012bb0431d207968322a8238e0c2e9e30"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_023_rest.npz",
+      "sha256": "1ecd0e72a54760ca30a9c914df187c6664d84efdbabe834ad8a0f6e9e07e3007"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_024_rest.npz",
+      "sha256": "ea4c609da495dad1611532e9a58c06eb49902d101deea137cd7b0ecc91899688"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_025_left.npz",
+      "sha256": "acae6f212f7753b20c4013d62c84107bbbcc40bdd5f9d7a7a0b3d186e08a9613"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_026_right.npz",
+      "sha256": "fad28c80b5dafd636c78c5e90ddbe4f624391b6c7736b899344d75673915812f"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_027_right.npz",
+      "sha256": "52c0b545decc2a7d7e5f976fb9b12d225e6e7d70465261d2bf2d0e820d24800b"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_028_left.npz",
+      "sha256": "547ceaa25df21dcf7d0c26232fbe5e523b582f005ad60a29aab07a368e35a915"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_029_rest.npz",
+      "sha256": "aa55b981276e3800746ea40101b927d238d4120aee20d3b79dfc2c066532d1fa"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_030_rest.npz",
+      "sha256": "f3219873c5b8dcc2d6126cda93aa2bef0db56e41d347d83722484b6c70957c3e"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_031_right.npz",
+      "sha256": "e57eefdb9e317776bf11bef967d519906f1b19f6f3bce5f114e311d0b3c3db26"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_032_left.npz",
+      "sha256": "33ccfd0fe3b2e5d5952bea75ae571cb01bf974a396bdc7793fa39c7bf39e7975"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_033_right.npz",
+      "sha256": "6bc04db936a918fdab24e543ed31eb45b738225b20ca099cf0b04070fca751bb"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_034_left.npz",
+      "sha256": "0f5220da47acfa8f002b59f6286bd0ab4fdc6dc3a97413addb21813a6cb817e4"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_035_rest.npz",
+      "sha256": "bc713fee93d5bdb7d6a5bee8b4cfbf13eb1e276cd8be0ca565f57420573ccabd"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_036_rest.npz",
+      "sha256": "103803f17bad8b202b6d4ab0aa0bb5fab444f1c7a8b2c3faa69b8f2396b6dc6d"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_037_left.npz",
+      "sha256": "84fc9e7398c552ca1e3aae23ba11f918356c5160df8703260e5226022f18ab09"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_038_right.npz",
+      "sha256": "0c0437a5c8645350fa8c13ee437ddc695e7dcca1e4a4bdf864ca49c1b451bce3"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_039_right.npz",
+      "sha256": "f3cf46a2fea0b0667b02eec33b141a12040a1b92ba52cd6443e620e47600432e"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_040_left.npz",
+      "sha256": "fb268e39bfc242188df6727833e3d547ee5b389d6c8fd494b4eb4cfe74cb93d6"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_041_rest.npz",
+      "sha256": "7255e990610db5d633a170118ac68c19f7cadeb46cb65181053ed5fdb26944eb"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_042_right.npz",
+      "sha256": "1959de74a1cdedde3a3538dc30e29acaf08e41f7e72d4e4507fde000cd5039a6"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_043_left.npz",
+      "sha256": "41ffb9be940e09f86509527d6369699a73ec6f3ea822b592b94e69bd0b5154a0"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_044_rest.npz",
+      "sha256": "0d112631bfbe23e87c4c66f6b687ba5fe3e130bc015eddc8f4f92fed6ea48a06"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_045_left.npz",
+      "sha256": "8377c8809d1c9557688c57d964697a2bacdeb58f2e1f68c2d49f00a9ff1d76d1"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_046_right.npz",
+      "sha256": "c5d56f0180dd7507608036ee427637dbbe01042cb8a0300f4f0a31b992796521"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_047_rest.npz",
+      "sha256": "fcbcae73f48232811d84be1ff460eff4f7b91d9f2a6da96f074546fd8c7a724f"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_048_left.npz",
+      "sha256": "8fe6074c8c0d8596811382f4d8d1ca529615bae5f8b953df24c8fd1ccff96ad6"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_049_rest.npz",
+      "sha256": "553c479cc647f9c212abb69619b309087d0cbe56805fb70b8947ea64583bac4e"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_050_right.npz",
+      "sha256": "e5a96c400874dc2483b67e482fca1480ec9b4ccdab9157ed958bc58c1549db8a"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_051_rest.npz",
+      "sha256": "287b056e92a44391f1a7ddbd78b9d6547699c483b2eecb718b209ec08c9bb19d"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_052_left.npz",
+      "sha256": "44c8eea5b7d7270a2b364b8fa6ea29012458d47071b4138195b99828487b50c6"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_053_right.npz",
+      "sha256": "d7eac7f8905b8678e12ef7b467ac947f82df763df67faef706fee31647bd35b2"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_054_left.npz",
+      "sha256": "2864577a5af28edc28871e9bc178dfcb70ad13ff21d7f1d4ff8b2fb69a77284b"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_055_rest.npz",
+      "sha256": "b7f507bc20e7535e315255c8391179f2c97ff0c97afcaa05abb25447238cb8ae"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_056_right.npz",
+      "sha256": "a83342f4222363bf8c584bc89a0d307f0a48527eca69e7c29a2b60c56b1a9675"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_057_right.npz",
+      "sha256": "8bfe8beb6d6ea18a610d941088b73f4b2959c9295cec3316f7077c25b1e4357c"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_058_left.npz",
+      "sha256": "519819d65d6da2ad5057bd5d3bd6fc816aac56e857df15df6d4fabd5e0cc80b3"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_059_rest.npz",
+      "sha256": "654add07977b4da93781a0fd2968d02d30faa8015f457858228299c1f1592af9"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_060_right.npz",
+      "sha256": "a16fc59afe43dcdc00cdba1c6a537fe46711b765555dbe5aa9e5ff94f8bd11b7"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_061_left.npz",
+      "sha256": "51423bf11496b02b0f1e687b467e7b1fce5032fe9d5f40f0f615ce92457f872f"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_062_rest.npz",
+      "sha256": "1f07841e8fc2634f153e28c45cddf8d9a6267b8aaaf4e4eafb426fc3ba12c558"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_063_right.npz",
+      "sha256": "d01cad5dfed322ea87b2502f99ddf1fd885a1a8ed416349be08f9048b6705071"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_064_left.npz",
+      "sha256": "b91268b287bae1a5031cc9f8afb27c954fb00f2d54edfb6b4022d5b40d76c463"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_065_rest.npz",
+      "sha256": "8555270a22782f2529351764bdc5db716293c50092887b0558b0757300ed831b"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_066_rest.npz",
+      "sha256": "b53e25a02fbba214713b0b83d2b3062116a7095c62dfea05a29a71198b12699e"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_067_right.npz",
+      "sha256": "f8b8c5f920d9b393030e15565b74addcdec4b5e46403d83d7d5b961aa93d5921"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_068_left.npz",
+      "sha256": "2f1e740a51bab53a2ecc970cb129765a3ce4ef3553ce7d102f6b2eec9d60f957"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_069_left.npz",
+      "sha256": "b944a9599f8202ef93e3e62967944cff7d0587838591790369bb04da14468483"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_070_right.npz",
+      "sha256": "34cc39895d3564055d5d3bb4ed0b65a394a632d9acbc16ec1dafcaaaa1c9ff19"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_071_rest.npz",
+      "sha256": "9e9b4c4e8ffd413c282af954c8fb70ae556800b8137eb5f1b8aea21621b79feb"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_072_rest.npz",
+      "sha256": "d4dc59aee3b3e6cfa496982b7694da1e7ee6c53b61842f511d754087265eb7cc"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_073_left.npz",
+      "sha256": "b0523dc41c4f01b6d0c918be3f1c327d304b73cac2f66da515d692d629347c6e"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_074_right.npz",
+      "sha256": "13d45e090ca5cabf0cea511ab2c5d510834ec125d30379d10444b67230d53d5c"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_075_left.npz",
+      "sha256": "9ee41b8d91f4697de14b34817609fceb17f73b07d686d8e934df9c9f7393b504"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_076_right.npz",
+      "sha256": "a516e30c65d7201163e571e1e6db4436b5add22d2525ab377582f79cdb5b6e83"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_077_rest.npz",
+      "sha256": "93625bdf57c81bdddd868c7368e2c2bde1f760c3972cac132e06ca442cb3ee88"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_078_rest.npz",
+      "sha256": "21457b22d4f13da7801fee5384c5ae8589d4682e2c8ac5f6da75130c5f89e729"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_079_right.npz",
+      "sha256": "ab65386ef0efe6409d8cc04cb9ee21390267b452efd192c58adc44e6c557449d"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_080_left.npz",
+      "sha256": "3bfdd2268bfb708801bae3365cb5d0cde9182d583a4936a808cd6fe3295c40ff"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_081_rest.npz",
+      "sha256": "2c4b4c0737b9999ffe506b78bdd4b160479c4170fb63a28ba4d54c098f20fbe7"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_082_right.npz",
+      "sha256": "39105b2bc904376a05090133e2bc63308aef5dbbef9c8eb3d4c1e3617e639cd7"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_083_left.npz",
+      "sha256": "466e8eaa39db7f87da51d3922b7d4638692aed07585bcc21c3fd21bbfdfe18da"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_084_left.npz",
+      "sha256": "e39e69698aa118b6c4be18ecf384827e240482f54643b884bfc4270de77cbd73"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_085_rest.npz",
+      "sha256": "aa814309a0ce6e171e8655864ae78234479616f94a0dedb6ea24e78632318596"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_086_right.npz",
+      "sha256": "ae1a2f335bb3c1c602258bf56f5550b6ae3d988c330475322d0adba145056fbe"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_087_right.npz",
+      "sha256": "2944a8d9aaf32b0a077584c0f5855db8a3536a2a18cc41b8a37ea607a8803f02"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_088_left.npz",
+      "sha256": "a4d13c40d71a20bac6535b563f9aa2509252fab1ed532f8a234af2e768c3da9e"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_089_rest.npz",
+      "sha256": "1c130710e2a3925eb3a5a07b97f411c9dcbd85f761bcff5441e2ee891abe5993"
+    }
+  ],
+  "versions": {
+    "python": "3.13.0",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "matplotlib": "3.11.2",
+    "pylsl": "1.18.7"
+  },
+  "audit": {
+    "directory": "data/eeg/motor_C3_C4_validation01",
+    "metrics": {
+      "direction_trials": 17,
+      "rest_trials": 8,
+      "accuracy": 0.47058823529411764,
+      "balanced_accuracy": 0.5,
+      "confusion_matrix": [
+        [
+          8,
+          0
+        ],
+        [
+          9,
+          0
+        ]
+      ],
+      "direction_recall": {
+        "left": 1.0,
+        "right": 0.0
+      },
+      "direction_candidate_window_coverage": 0.0,
+      "candidate_direction_window_accuracy": null,
+      "rest_false_candidate_window_rate": 0.0
+    },
+    "rejected_trials": [
+      {
+        "file": "data/eeg/motor_C3_C4_validation01/trial_004_rest.npz",
+        "reason": "large input amplitude / possible artifact or electrical interference"
+      },
+      {
+        "file": "data/eeg/motor_C3_C4_validation01/trial_005_left.npz",
+        "reason": "large input amplitude / possible artifact or electrical interference"
+      },
+      {
+        "file": "data/eeg/motor_C3_C4_validation01/trial_017_left.npz",
+        "reason": "large input amplitude / possible artifact or electrical interference"
+      },
+      {
+        "file": "data/eeg/motor_C3_C4_validation01/trial_024_right.npz",
+        "reason": "large input amplitude / possible artifact or electrical interference"
+      },
+      {
+        "file": "data/eeg/motor_C3_C4_validation01/trial_025_rest.npz",
+        "reason": "large input amplitude / possible artifact or electrical interference"
+      }
+    ],
+    "note": "Previously inspected recording; no pipeline selection or tuning uses these scores.",
+    "input_files": [
+      {
+        "file": "data/eeg/motor_C3_C4_validation01/trial_000_left.npz",
+        "sha256": "12a3143cf473cb946da80d7171b2757b09a745f680570b32951f6d6fdcc921a4"
+      },
+      {
+        "file": "data/eeg/motor_C3_C4_validation01/trial_001_right.npz",
+        "sha256": "6eeffe83e3031aefd3880badb494d4480a6501c80b52f83526b969f3a590f56f"
+      },
+      {
+        "file": "data/eeg/motor_C3_C4_validation01/trial_002_rest.npz",
+        "sha256": "f06197e8f457a514844eb5c84d5ae99c758a385256089c9881a2bb52718df98d"
+      },
+      {
+        "file": "data/eeg/motor_C3_C4_validation01/trial_003_right.npz",
+        "sha256": "740b31f48bf177d77b4094126acdcdf3a8bda686232165fae215a665ed065864"
+      },
+      {
+        "file": "data/eeg/motor_C3_C4_validation01/trial_004_rest.npz",
+        "sha256": "3f01c71ca92c0a2a996e7c236a748c904adf6523e041dd9af22c5d000ebc808b"
+      },
+      {
+        "file": "data/eeg/motor_C3_C4_validation01/trial_005_left.npz",
+        "sha256": "715e85309337ab48bf75ea6a2374b31121bea91426441f8ccf203ef87f5a0216"
+      },
+      {
+        "file": "data/eeg/motor_C3_C4_validation01/trial_006_left.npz",
+        "sha256": "cb62fb6b47204dcda642eb3d5ddd13d2d67964b1c86a5f2d558be80eac8429df"
+      },
+      {
+        "file": "data/eeg/motor_C3_C4_validation01/trial_007_right.npz",
+        "sha256": "188bd439158202c3a418a94f6b69e1eb0327c610416e1bd49db3821920eb83db"
+      },
+      {
+        "file": "data/eeg/motor_C3_C4_validation01/trial_008_rest.npz",
+        "sha256": "4c688ff67b41fffa6811fe61d7f77d6ef71bf9fa5f72729706eec9c108f8f329"
+      },
+      {
+        "file": "data/eeg/motor_C3_C4_validation01/trial_009_rest.npz",
+        "sha256": "b90a2865ff8ea8dca5f26f33d5e3f8d1a4356c3b0be9fc76d0635c6d7fb7ed66"
+      },
+      {
+        "file": "data/eeg/motor_C3_C4_validation01/trial_010_left.npz",
+        "sha256": "08943037efa14e2413f2f9a2dda5e05b3a61f29d9601ff1c630bf8a22745f1d5"
+      },
+      {
+        "file": "data/eeg/motor_C3_C4_validation01/trial_011_right.npz",
+        "sha256": "602de36b1cad5c0b7593c7da8f9d335c715066fecff2cb6fc011005e68524e7d"
+      },
+      {
+        "file": "data/eeg/motor_C3_C4_validation01/trial_012_rest.npz",
+        "sha256": "6e3cc9a0940f964fba685e1df8fe0989e18e3236b84dcf659a29a58e02f282d3"
+      },
+      {
+        "file": "data/eeg/motor_C3_C4_validation01/trial_013_left.npz",
+        "sha256": "2bf78c191e78f4fcbabc68b5488c007b2658748feb43cbef271a20835951f76f"
+      },
+      {
+        "file": "data/eeg/motor_C3_C4_validation01/trial_014_right.npz",
+        "sha256": "5734a09a2f1397f141355a3cb86ddee5768d710cb7b48e38d5d78bb26041ab7d"
+      },
+      {
+        "file": "data/eeg/motor_C3_C4_validation01/trial_015_rest.npz",
+        "sha256": "7a483ca339a239c140a5a5375f5e4b34b795166660d5f93a4a8b67e80fb5ca18"
+      },
+      {
+        "file": "data/eeg/motor_C3_C4_validation01/trial_016_right.npz",
+        "sha256": "3d47af60ebf61eb09896f5a51030e0e6cd59ecb680446d41f630d80dbfbcefa1"
+      },
+      {
+        "file": "data/eeg/motor_C3_C4_validation01/trial_017_left.npz",
+        "sha256": "01dafbc1c9b4e3e40bfb35f47299aec69554e3690ee53de5309dfcef45fcc099"
+      },
+      {
+        "file": "data/eeg/motor_C3_C4_validation01/trial_018_left.npz",
+        "sha256": "4ccfff53dd609011b565cca705fa286f911c6c5fb24d47bbb85028531b0dd50f"
+      },
+      {
+        "file": "data/eeg/motor_C3_C4_validation01/trial_019_rest.npz",
+        "sha256": "18a3f27877a52066b05e0a89644c1c7ef6bebfb5f388d977f9c81e16ea5d85b0"
+      },
+      {
+        "file": "data/eeg/motor_C3_C4_validation01/trial_020_right.npz",
+        "sha256": "b7f3da03c998d3136a02ebf4247234716b1d4bbda7ee42d9bd63cf99ec2b3668"
+      },
+      {
+        "file": "data/eeg/motor_C3_C4_validation01/trial_021_left.npz",
+        "sha256": "6c2808dca959e8d986d3a88aa935c59b5bb96a7c1147e9fd72fe67ebec22f274"
+      },
+      {
+        "file": "data/eeg/motor_C3_C4_validation01/trial_022_rest.npz",
+        "sha256": "ce38eb1251a59e735e86f96321f2e537b2162b35bf6cdef9ba6b1f1337c5c993"
+      },
+      {
+        "file": "data/eeg/motor_C3_C4_validation01/trial_023_right.npz",
+        "sha256": "9885e307579752df58bb2ba70adf7c620584efcc2a60579d9822de86960dc57e"
+      },
+      {
+        "file": "data/eeg/motor_C3_C4_validation01/trial_024_right.npz",
+        "sha256": "a6abbb8810479c4d68ddbe7cb4e03767538a8ec9d0cfaf04aef2caa81547f361"
+      },
+      {
+        "file": "data/eeg/motor_C3_C4_validation01/trial_025_rest.npz",
+        "sha256": "1dfdff83d1cc99b0001300d72c7371bf4a061ec2d4bf049f13ac5a4c19ff2f55"
+      },
+      {
+        "file": "data/eeg/motor_C3_C4_validation01/trial_026_left.npz",
+        "sha256": "3aac097b03d06dc162c82f8d719a4de26547d7c8fea897cf4b5528b1f6d55407"
+      },
+      {
+        "file": "data/eeg/motor_C3_C4_validation01/trial_027_right.npz",
+        "sha256": "d5e3822dc94ead782996df0ded6ea27e81e418ac7128278ce8dd6cebec2fbb2a"
+      },
+      {
+        "file": "data/eeg/motor_C3_C4_validation01/trial_028_left.npz",
+        "sha256": "3cd829ae48575c4f67a4a44912760a0fde133d5a8fc68ba2478f965736252823"
+      },
+      {
+        "file": "data/eeg/motor_C3_C4_validation01/trial_029_rest.npz",
+        "sha256": "bd74d4976f838b41606e335f7b530f6137a39d56b7d1b453b0ddf69de09fef50"
+      }
+    ]
+  },
+  "pipeline_parameters": {
+    "csp": [
+      {
+        "estimator": "CSPLogPower",
+        "parameters": {
+          "fs": 250.0,
+          "n_components": 2,
+          "reg": 0.1
+        }
+      },
+      {
+        "estimator": "StandardScaler",
+        "parameters": {
+          "copy": true,
+          "with_mean": true,
+          "with_std": true
+        }
+      },
+      {
+        "estimator": "LogisticRegression",
+        "parameters": {
+          "C": 1.0,
+          "class_weight": "balanced",
+          "dual": false,
+          "fit_intercept": true,
+          "intercept_scaling": 1,
+          "l1_ratio": 0.0,
+          "max_iter": 1000,
+          "n_jobs": null,
+          "penalty": "deprecated",
+          "random_state": null,
+          "solver": "lbfgs",
+          "tol": 0.0001,
+          "verbose": 0,
+          "warm_start": false
+        }
+      }
+    ],
+    "csp-lda": [
+      {
+        "estimator": "CSPLogPower",
+        "parameters": {
+          "fs": 250.0,
+          "n_components": 2,
+          "reg": 0.1
+        }
+      },
+      {
+        "estimator": "StandardScaler",
+        "parameters": {
+          "copy": true,
+          "with_mean": true,
+          "with_std": true
+        }
+      },
+      {
+        "estimator": "LinearDiscriminantAnalysis",
+        "parameters": {
+          "covariance_estimator": null,
+          "n_components": null,
+          "priors": [
+            0.5,
+            0.5
+          ],
+          "shrinkage": "auto",
+          "solver": "lsqr",
+          "store_covariance": false,
+          "tol": 0.0001
+        }
+      }
+    ],
+    "bandpower-binary": [
+      {
+        "estimator": "LogBandPower",
+        "parameters": {
+          "fs": 250.0
+        }
+      },
+      {
+        "estimator": "StandardScaler",
+        "parameters": {
+          "copy": true,
+          "with_mean": true,
+          "with_std": true
+        }
+      },
+      {
+        "estimator": "LinearDiscriminantAnalysis",
+        "parameters": {
+          "covariance_estimator": null,
+          "n_components": null,
+          "priors": [
+            0.5,
+            0.5
+          ],
+          "shrinkage": "auto",
+          "solver": "lsqr",
+          "store_covariance": false,
+          "tol": 0.0001
+        }
+      }
+    ]
+  }
+}

@@ -15,6 +15,22 @@ from sklearn.preprocessing import StandardScaler
 
 from .signal import CSPLogPower, DIRECTION_LABELS, LABELS, LogBandPower, quality_error, timing_error
 
+BINARY_METHODS = ("csp", "csp-lda", "bandpower-binary")
+MODEL_METHODS = (*BINARY_METHODS, "bandpower")
+
+
+def make_classifier(method, fs, csp_components=2):
+    """Create an unfitted pipeline; all learned transforms stay inside CV."""
+    if method not in MODEL_METHODS:
+        raise ValueError(f"Choose method from {', '.join(MODEL_METHODS)}")
+    features = (CSPLogPower(fs=fs, n_components=csp_components)
+                if method.startswith("csp") else LogBandPower(fs=fs))
+    classifier = (LogisticRegression(C=1.0, solver="lbfgs", class_weight="balanced", max_iter=1000)
+                  if method == "csp" else
+                  LinearDiscriminantAnalysis(solver="lsqr", shrinkage="auto",
+                                             priors=[0.5, 0.5] if method in BINARY_METHODS else [1/3] * 3))
+    return make_pipeline(features, StandardScaler(), classifier)
+
 
 def load_trials(directory, max_ptp_uv=250.0):
     files = sorted(Path(directory).rglob("*.npz"))
@@ -99,22 +115,12 @@ def train_model(directory, output, test_session=None, max_ptp_uv=250.0, threshol
         if metadata != other_metadata:
             raise ValueError("Test session must have the same subject, channels, rate, input filtering, cue delay and window size")
         rejected.extend(other_rejected)
-    if method not in ("csp", "bandpower"):
-        raise ValueError("Choose method csp or bandpower")
-    labels = DIRECTION_LABELS if method == "csp" else LABELS
+    if method not in MODEL_METHODS:
+        raise ValueError(f"Choose method from {', '.join(MODEL_METHODS)}")
+    labels = DIRECTION_LABELS if method in BINARY_METHODS else LABELS
     train, test, kind = split_trials(rows, test_rows, labels)
     fit_rows = [r for r in train if r[1] in labels]
-    if method == "csp":
-        classifier = make_pipeline(
-            CSPLogPower(fs=metadata["fs"], n_components=csp_components),
-            StandardScaler(),
-            LogisticRegression(C=1.0, solver="lbfgs", class_weight="balanced", max_iter=1000),
-        )
-    else:
-        classifier = make_pipeline(
-            LogBandPower(fs=metadata["fs"]), StandardScaler(),
-            LinearDiscriminantAnalysis(solver="lsqr", shrinkage="auto", priors=[1/3] * 3),
-        )
+    classifier = make_classifier(method, metadata["fs"], csp_components)
     classifier.fit(np.stack([r[0] for r in fit_rows]), [r[1] for r in fit_rows])
     probabilities = classifier.predict_proba(np.stack([r[0] for r in test]))
     predictions = classifier.classes_[probabilities.argmax(axis=1)]
@@ -138,8 +144,8 @@ def train_model(directory, output, test_session=None, max_ptp_uv=250.0, threshol
         test_files=[r[4] for r in test],
         note="Window scores are uncalibrated. Validate latched decisions and idle false activations live. "
              "Trial holdout alone does not establish generalization to another session. "
-             + ("Binary CSP always predicts left or right; rest is NOT a learned class. "
-                "Run only during a deliberate selection attempt." if method == "csp" else "Rest is a learned class."),
+             + ("Binary classifier always predicts left or right; rest is NOT a learned class. "
+                "Run only during a deliberate selection attempt." if method in BINARY_METHODS else "Rest is a learned class."),
     )
     output.parent.mkdir(parents=True, exist_ok=True)
     with output.open("xb") as f:

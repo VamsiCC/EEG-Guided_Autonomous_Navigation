@@ -1,0 +1,2423 @@
+{
+  "evaluation": "exploratory architecture comparison; historical audits are not blind tests",
+  "warning": "Different channel pools/recordings cannot be ranked as one benchmark. Expanded model search has no new selection-adjusted significance claim.",
+  "versions": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "pyriemann": "0.12",
+    "torch": "2.15.0",
+    "braindecode": "0.7"
+  },
+  "focused": {
+    "directory": "data/eeg/motor_C3_C4_session01",
+    "metadata": {
+      "fs": 250.0,
+      "channel_names": [
+        "C3",
+        "C4"
+      ],
+      "channels": [
+        1,
+        3
+      ],
+      "subject": "participant01",
+      "n_samples": 750,
+      "input_filtering": "gui-5-50-notch60",
+      "cue_delay_seconds": 0.5
+    },
+    "accepted_by_class": {
+      "left": 21,
+      "rest": 17,
+      "right": 21
+    },
+    "rejected": [
+      {
+        "file": "data/eeg/motor_C3_C4_session01/trial_000_right.npz",
+        "reason": "large input amplitude / possible artifact or electrical interference"
+      },
+      {
+        "file": "data/eeg/motor_C3_C4_session01/trial_005_left.npz",
+        "reason": "large input amplitude / possible artifact or electrical interference"
+      },
+      {
+        "file": "data/eeg/motor_C3_C4_session01/trial_006_right.npz",
+        "reason": "large input amplitude / possible artifact or electrical interference"
+      },
+      {
+        "file": "data/eeg/motor_C3_C4_session01/trial_007_rest.npz",
+        "reason": "large input amplitude / possible artifact or electrical interference"
+      },
+      {
+        "file": "data/eeg/motor_C3_C4_session01/trial_014_rest.npz",
+        "reason": "large input amplitude / possible artifact or electrical interference"
+      },
+      {
+        "file": "data/eeg/motor_C3_C4_session01/trial_017_right.npz",
+        "reason": "large input amplitude / possible artifact or electrical interference"
+      },
+      {
+        "file": "data/eeg/motor_C3_C4_session01/trial_028_left.npz",
+        "reason": "large input amplitude / possible artifact or electrical interference"
+      },
+      {
+        "file": "data/eeg/motor_C3_C4_session01/trial_029_rest.npz",
+        "reason": "large input amplitude / possible artifact or electrical interference"
+      },
+      {
+        "file": "data/eeg/motor_C3_C4_session01/trial_037_left.npz",
+        "reason": "large input amplitude / possible artifact or electrical interference"
+      },
+      {
+        "file": "data/eeg/motor_C3_C4_session01/trial_045_left.npz",
+        "reason": "large input amplitude / possible artifact or electrical interference"
+      },
+      {
+        "file": "data/eeg/motor_C3_C4_session01/trial_047_rest.npz",
+        "reason": "large input amplitude / possible artifact or electrical interference"
+      },
+      {
+        "file": "data/eeg/motor_C3_C4_session01/trial_048_left.npz",
+        "reason": "large input amplitude / possible artifact or electrical interference"
+      },
+      {
+        "file": "data/eeg/motor_C3_C4_session01/trial_049_rest.npz",
+        "reason": "large input amplitude / possible artifact or electrical interference"
+      },
+      {
+        "file": "data/eeg/motor_C3_C4_session01/trial_050_right.npz",
+        "reason": "large input amplitude / possible artifact or electrical interference"
+      },
+      {
+        "file": "data/eeg/motor_C3_C4_session01/trial_051_rest.npz",
+        "reason": "large input amplitude / possible artifact or electrical interference"
+      },
+      {
+        "file": "data/eeg/motor_C3_C4_session01/trial_053_right.npz",
+        "reason": "large input amplitude / possible artifact or electrical interference"
+      },
+      {
+        "file": "data/eeg/motor_C3_C4_session01/trial_054_left.npz",
+        "reason": "large input amplitude / possible artifact or electrical interference"
+      },
+      {
+        "file": "data/eeg/motor_C3_C4_session01/trial_055_rest.npz",
+        "reason": "large input amplitude / possible artifact or electrical interference"
+      },
+      {
+        "file": "data/eeg/motor_C3_C4_session01/trial_056_right.npz",
+        "reason": "large input amplitude / possible artifact or electrical interference"
+      },
+      {
+        "file": "data/eeg/motor_C3_C4_session01/trial_058_left.npz",
+        "reason": "large input amplitude / possible artifact or electrical interference"
+      },
+      {
+        "file": "data/eeg/motor_C3_C4_session01/trial_059_rest.npz",
+        "reason": "large input amplitude / possible artifact or electrical interference"
+      },
+      {
+        "file": "data/eeg/motor_C3_C4_session01/trial_061_left.npz",
+        "reason": "large input amplitude / possible artifact or electrical interference"
+      },
+      {
+        "file": "data/eeg/motor_C3_C4_session01/trial_062_rest.npz",
+        "reason": "large input amplitude / possible artifact or electrical interference"
+      },
+      {
+        "file": "data/eeg/motor_C3_C4_session01/trial_063_right.npz",
+        "reason": "large input amplitude / possible artifact or electrical interference"
+      },
+      {
+        "file": "data/eeg/motor_C3_C4_session01/trial_064_left.npz",
+        "reason": "large input amplitude / possible artifact or electrical interference"
+      },
+      {
+        "file": "data/eeg/motor_C3_C4_session01/trial_065_rest.npz",
+        "reason": "large input amplitude / possible artifact or electrical interference"
+      },
+      {
+        "file": "data/eeg/motor_C3_C4_session01/trial_066_rest.npz",
+        "reason": "large input amplitude / possible artifact or electrical interference"
+      },
+      {
+        "file": "data/eeg/motor_C3_C4_session01/trial_079_right.npz",
+        "reason": "large input amplitude / possible artifact or electrical interference"
+      },
+      {
+        "file": "data/eeg/motor_C3_C4_session01/trial_081_rest.npz",
+        "reason": "large input amplitude / possible artifact or electrical interference"
+      },
+      {
+        "file": "data/eeg/motor_C3_C4_session01/trial_082_right.npz",
+        "reason": "large input amplitude / possible artifact or electrical interference"
+      },
+      {
+        "file": "data/eeg/motor_C3_C4_session01/trial_085_rest.npz",
+        "reason": "large input amplitude / possible artifact or electrical interference"
+      }
+    ],
+    "folds": [
+      {
+        "train": [
+          "data/eeg/motor_C3_C4_session01/trial_001_left.npz",
+          "data/eeg/motor_C3_C4_session01/trial_002_rest.npz",
+          "data/eeg/motor_C3_C4_session01/trial_008_left.npz",
+          "data/eeg/motor_C3_C4_session01/trial_009_right.npz",
+          "data/eeg/motor_C3_C4_session01/trial_010_left.npz",
+          "data/eeg/motor_C3_C4_session01/trial_011_rest.npz",
+          "data/eeg/motor_C3_C4_session01/trial_012_right.npz",
+          "data/eeg/motor_C3_C4_session01/trial_013_left.npz",
+          "data/eeg/motor_C3_C4_session01/trial_015_rest.npz",
+          "data/eeg/motor_C3_C4_session01/trial_016_left.npz",
+          "data/eeg/motor_C3_C4_session01/trial_018_rest.npz",
+          "data/eeg/motor_C3_C4_session01/trial_019_right.npz",
+          "data/eeg/motor_C3_C4_session01/trial_020_left.npz",
+          "data/eeg/motor_C3_C4_session01/trial_021_right.npz",
+          "data/eeg/motor_C3_C4_session01/trial_022_left.npz",
+          "data/eeg/motor_C3_C4_session01/trial_023_rest.npz",
+          "data/eeg/motor_C3_C4_session01/trial_027_right.npz",
+          "data/eeg/motor_C3_C4_session01/trial_033_right.npz",
+          "data/eeg/motor_C3_C4_session01/trial_034_left.npz",
+          "data/eeg/motor_C3_C4_session01/trial_035_rest.npz",
+          "data/eeg/motor_C3_C4_session01/trial_036_rest.npz",
+          "data/eeg/motor_C3_C4_session01/trial_038_right.npz",
+          "data/eeg/motor_C3_C4_session01/trial_039_right.npz",
+          "data/eeg/motor_C3_C4_session01/trial_040_left.npz",
+          "data/eeg/motor_C3_C4_session01/trial_041_rest.npz",
+          "data/eeg/motor_C3_C4_session01/trial_042_right.npz",
+          "data/eeg/motor_C3_C4_session01/trial_043_left.npz",
+          "data/eeg/motor_C3_C4_session01/trial_044_rest.npz",
+          "data/eeg/motor_C3_C4_session01/trial_052_left.npz",
+          "data/eeg/motor_C3_C4_session01/trial_057_right.npz",
+          "data/eeg/motor_C3_C4_session01/trial_060_right.npz",
+          "data/eeg/motor_C3_C4_session01/trial_072_rest.npz",
+          "data/eeg/motor_C3_C4_session01/trial_073_left.npz",
+          "data/eeg/motor_C3_C4_session01/trial_074_right.npz",
+          "data/eeg/motor_C3_C4_session01/trial_075_left.npz",
+          "data/eeg/motor_C3_C4_session01/trial_076_right.npz",
+          "data/eeg/motor_C3_C4_session01/trial_077_rest.npz",
+          "data/eeg/motor_C3_C4_session01/trial_078_rest.npz",
+          "data/eeg/motor_C3_C4_session01/trial_080_left.npz",
+          "data/eeg/motor_C3_C4_session01/trial_083_left.npz",
+          "data/eeg/motor_C3_C4_session01/trial_084_left.npz",
+          "data/eeg/motor_C3_C4_session01/trial_086_right.npz",
+          "data/eeg/motor_C3_C4_session01/trial_087_right.npz",
+          "data/eeg/motor_C3_C4_session01/trial_088_left.npz",
+          "data/eeg/motor_C3_C4_session01/trial_089_rest.npz"
+        ],
+        "validation": [
+          "data/eeg/motor_C3_C4_session01/trial_003_right.npz",
+          "data/eeg/motor_C3_C4_session01/trial_004_rest.npz",
+          "data/eeg/motor_C3_C4_session01/trial_024_rest.npz",
+          "data/eeg/motor_C3_C4_session01/trial_025_left.npz",
+          "data/eeg/motor_C3_C4_session01/trial_026_right.npz",
+          "data/eeg/motor_C3_C4_session01/trial_030_rest.npz",
+          "data/eeg/motor_C3_C4_session01/trial_031_right.npz",
+          "data/eeg/motor_C3_C4_session01/trial_032_left.npz",
+          "data/eeg/motor_C3_C4_session01/trial_046_right.npz",
+          "data/eeg/motor_C3_C4_session01/trial_067_right.npz",
+          "data/eeg/motor_C3_C4_session01/trial_068_left.npz",
+          "data/eeg/motor_C3_C4_session01/trial_069_left.npz",
+          "data/eeg/motor_C3_C4_session01/trial_070_right.npz",
+          "data/eeg/motor_C3_C4_session01/trial_071_rest.npz"
+        ]
+      },
+      {
+        "train": [
+          "data/eeg/motor_C3_C4_session01/trial_003_right.npz",
+          "data/eeg/motor_C3_C4_session01/trial_004_rest.npz",
+          "data/eeg/motor_C3_C4_session01/trial_008_left.npz",
+          "data/eeg/motor_C3_C4_session01/trial_012_right.npz",
+          "data/eeg/motor_C3_C4_session01/trial_013_left.npz",
+          "data/eeg/motor_C3_C4_session01/trial_015_rest.npz",
+          "data/eeg/motor_C3_C4_session01/trial_016_left.npz",
+          "data/eeg/motor_C3_C4_session01/trial_018_rest.npz",
+          "data/eeg/motor_C3_C4_session01/trial_019_right.npz",
+          "data/eeg/motor_C3_C4_session01/trial_020_left.npz",
+          "data/eeg/motor_C3_C4_session01/trial_021_right.npz",
+          "data/eeg/motor_C3_C4_session01/trial_022_left.npz",
+          "data/eeg/motor_C3_C4_session01/trial_023_rest.npz",
+          "data/eeg/motor_C3_C4_session01/trial_024_rest.npz",
+          "data/eeg/motor_C3_C4_session01/trial_025_left.npz",
+          "data/eeg/motor_C3_C4_session01/trial_026_right.npz",
+          "data/eeg/motor_C3_C4_session01/trial_027_right.npz",
+          "data/eeg/motor_C3_C4_session01/trial_030_rest.npz",
+          "data/eeg/motor_C3_C4_session01/trial_031_right.npz",
+          "data/eeg/motor_C3_C4_session01/trial_032_left.npz",
+          "data/eeg/motor_C3_C4_session01/trial_036_rest.npz",
+          "data/eeg/motor_C3_C4_session01/trial_038_right.npz",
+          "data/eeg/motor_C3_C4_session01/trial_039_right.npz",
+          "data/eeg/motor_C3_C4_session01/trial_040_left.npz",
+          "data/eeg/motor_C3_C4_session01/trial_041_rest.npz",
+          "data/eeg/motor_C3_C4_session01/trial_042_right.npz",
+          "data/eeg/motor_C3_C4_session01/trial_043_left.npz",
+          "data/eeg/motor_C3_C4_session01/trial_044_rest.npz",
+          "data/eeg/motor_C3_C4_session01/trial_046_right.npz",
+          "data/eeg/motor_C3_C4_session01/trial_057_right.npz",
+          "data/eeg/motor_C3_C4_session01/trial_067_right.npz",
+          "data/eeg/motor_C3_C4_session01/trial_068_left.npz",
+          "data/eeg/motor_C3_C4_session01/trial_069_left.npz",
+          "data/eeg/motor_C3_C4_session01/trial_070_right.npz",
+          "data/eeg/motor_C3_C4_session01/trial_071_rest.npz",
+          "data/eeg/motor_C3_C4_session01/trial_075_left.npz",
+          "data/eeg/motor_C3_C4_session01/trial_076_right.npz",
+          "data/eeg/motor_C3_C4_session01/trial_077_rest.npz",
+          "data/eeg/motor_C3_C4_session01/trial_078_rest.npz",
+          "data/eeg/motor_C3_C4_session01/trial_080_left.npz",
+          "data/eeg/motor_C3_C4_session01/trial_083_left.npz",
+          "data/eeg/motor_C3_C4_session01/trial_084_left.npz",
+          "data/eeg/motor_C3_C4_session01/trial_086_right.npz",
+          "data/eeg/motor_C3_C4_session01/trial_087_right.npz",
+          "data/eeg/motor_C3_C4_session01/trial_088_left.npz",
+          "data/eeg/motor_C3_C4_session01/trial_089_rest.npz"
+        ],
+        "validation": [
+          "data/eeg/motor_C3_C4_session01/trial_001_left.npz",
+          "data/eeg/motor_C3_C4_session01/trial_002_rest.npz",
+          "data/eeg/motor_C3_C4_session01/trial_009_right.npz",
+          "data/eeg/motor_C3_C4_session01/trial_010_left.npz",
+          "data/eeg/motor_C3_C4_session01/trial_011_rest.npz",
+          "data/eeg/motor_C3_C4_session01/trial_033_right.npz",
+          "data/eeg/motor_C3_C4_session01/trial_034_left.npz",
+          "data/eeg/motor_C3_C4_session01/trial_035_rest.npz",
+          "data/eeg/motor_C3_C4_session01/trial_052_left.npz",
+          "data/eeg/motor_C3_C4_session01/trial_060_right.npz",
+          "data/eeg/motor_C3_C4_session01/trial_072_rest.npz",
+          "data/eeg/motor_C3_C4_session01/trial_073_left.npz",
+          "data/eeg/motor_C3_C4_session01/trial_074_right.npz"
+        ]
+      },
+      {
+        "train": [
+          "data/eeg/motor_C3_C4_session01/trial_001_left.npz",
+          "data/eeg/motor_C3_C4_session01/trial_002_rest.npz",
+          "data/eeg/motor_C3_C4_session01/trial_003_right.npz",
+          "data/eeg/motor_C3_C4_session01/trial_004_rest.npz",
+          "data/eeg/motor_C3_C4_session01/trial_008_left.npz",
+          "data/eeg/motor_C3_C4_session01/trial_009_right.npz",
+          "data/eeg/motor_C3_C4_session01/trial_010_left.npz",
+          "data/eeg/motor_C3_C4_session01/trial_011_rest.npz",
+          "data/eeg/motor_C3_C4_session01/trial_021_right.npz",
+          "data/eeg/motor_C3_C4_session01/trial_022_left.npz",
+          "data/eeg/motor_C3_C4_session01/trial_023_rest.npz",
+          "data/eeg/motor_C3_C4_session01/trial_024_rest.npz",
+          "data/eeg/motor_C3_C4_session01/trial_025_left.npz",
+          "data/eeg/motor_C3_C4_session01/trial_026_right.npz",
+          "data/eeg/motor_C3_C4_session01/trial_030_rest.npz",
+          "data/eeg/motor_C3_C4_session01/trial_031_right.npz",
+          "data/eeg/motor_C3_C4_session01/trial_032_left.npz",
+          "data/eeg/motor_C3_C4_session01/trial_033_right.npz",
+          "data/eeg/motor_C3_C4_session01/trial_034_left.npz",
+          "data/eeg/motor_C3_C4_session01/trial_035_rest.npz",
+          "data/eeg/motor_C3_C4_session01/trial_036_rest.npz",
+          "data/eeg/motor_C3_C4_session01/trial_038_right.npz",
+          "data/eeg/motor_C3_C4_session01/trial_039_right.npz",
+          "data/eeg/motor_C3_C4_session01/trial_040_left.npz",
+          "data/eeg/motor_C3_C4_session01/trial_041_rest.npz",
+          "data/eeg/motor_C3_C4_session01/trial_046_right.npz",
+          "data/eeg/motor_C3_C4_session01/trial_052_left.npz",
+          "data/eeg/motor_C3_C4_session01/trial_057_right.npz",
+          "data/eeg/motor_C3_C4_session01/trial_060_right.npz",
+          "data/eeg/motor_C3_C4_session01/trial_067_right.npz",
+          "data/eeg/motor_C3_C4_session01/trial_068_left.npz",
+          "data/eeg/motor_C3_C4_session01/trial_069_left.npz",
+          "data/eeg/motor_C3_C4_session01/trial_070_right.npz",
+          "data/eeg/motor_C3_C4_session01/trial_071_rest.npz",
+          "data/eeg/motor_C3_C4_session01/trial_072_rest.npz",
+          "data/eeg/motor_C3_C4_session01/trial_073_left.npz",
+          "data/eeg/motor_C3_C4_session01/trial_074_right.npz",
+          "data/eeg/motor_C3_C4_session01/trial_075_left.npz",
+          "data/eeg/motor_C3_C4_session01/trial_076_right.npz",
+          "data/eeg/motor_C3_C4_session01/trial_077_rest.npz",
+          "data/eeg/motor_C3_C4_session01/trial_078_rest.npz",
+          "data/eeg/motor_C3_C4_session01/trial_080_left.npz",
+          "data/eeg/motor_C3_C4_session01/trial_083_left.npz",
+          "data/eeg/motor_C3_C4_session01/trial_084_left.npz",
+          "data/eeg/motor_C3_C4_session01/trial_086_right.npz",
+          "data/eeg/motor_C3_C4_session01/trial_087_right.npz",
+          "data/eeg/motor_C3_C4_session01/trial_088_left.npz",
+          "data/eeg/motor_C3_C4_session01/trial_089_rest.npz"
+        ],
+        "validation": [
+          "data/eeg/motor_C3_C4_session01/trial_012_right.npz",
+          "data/eeg/motor_C3_C4_session01/trial_013_left.npz",
+          "data/eeg/motor_C3_C4_session01/trial_015_rest.npz",
+          "data/eeg/motor_C3_C4_session01/trial_016_left.npz",
+          "data/eeg/motor_C3_C4_session01/trial_018_rest.npz",
+          "data/eeg/motor_C3_C4_session01/trial_019_right.npz",
+          "data/eeg/motor_C3_C4_session01/trial_020_left.npz",
+          "data/eeg/motor_C3_C4_session01/trial_027_right.npz",
+          "data/eeg/motor_C3_C4_session01/trial_042_right.npz",
+          "data/eeg/motor_C3_C4_session01/trial_043_left.npz",
+          "data/eeg/motor_C3_C4_session01/trial_044_rest.npz"
+        ]
+      },
+      {
+        "train": [
+          "data/eeg/motor_C3_C4_session01/trial_001_left.npz",
+          "data/eeg/motor_C3_C4_session01/trial_002_rest.npz",
+          "data/eeg/motor_C3_C4_session01/trial_003_right.npz",
+          "data/eeg/motor_C3_C4_session01/trial_004_rest.npz",
+          "data/eeg/motor_C3_C4_session01/trial_009_right.npz",
+          "data/eeg/motor_C3_C4_session01/trial_010_left.npz",
+          "data/eeg/motor_C3_C4_session01/trial_011_rest.npz",
+          "data/eeg/motor_C3_C4_session01/trial_012_right.npz",
+          "data/eeg/motor_C3_C4_session01/trial_013_left.npz",
+          "data/eeg/motor_C3_C4_session01/trial_015_rest.npz",
+          "data/eeg/motor_C3_C4_session01/trial_016_left.npz",
+          "data/eeg/motor_C3_C4_session01/trial_018_rest.npz",
+          "data/eeg/motor_C3_C4_session01/trial_019_right.npz",
+          "data/eeg/motor_C3_C4_session01/trial_020_left.npz",
+          "data/eeg/motor_C3_C4_session01/trial_021_right.npz",
+          "data/eeg/motor_C3_C4_session01/trial_022_left.npz",
+          "data/eeg/motor_C3_C4_session01/trial_023_rest.npz",
+          "data/eeg/motor_C3_C4_session01/trial_024_rest.npz",
+          "data/eeg/motor_C3_C4_session01/trial_025_left.npz",
+          "data/eeg/motor_C3_C4_session01/trial_026_right.npz",
+          "data/eeg/motor_C3_C4_session01/trial_027_right.npz",
+          "data/eeg/motor_C3_C4_session01/trial_030_rest.npz",
+          "data/eeg/motor_C3_C4_session01/trial_031_right.npz",
+          "data/eeg/motor_C3_C4_session01/trial_032_left.npz",
+          "data/eeg/motor_C3_C4_session01/trial_033_right.npz",
+          "data/eeg/motor_C3_C4_session01/trial_034_left.npz",
+          "data/eeg/motor_C3_C4_session01/trial_035_rest.npz",
+          "data/eeg/motor_C3_C4_session01/trial_042_right.npz",
+          "data/eeg/motor_C3_C4_session01/trial_043_left.npz",
+          "data/eeg/motor_C3_C4_session01/trial_044_rest.npz",
+          "data/eeg/motor_C3_C4_session01/trial_046_right.npz",
+          "data/eeg/motor_C3_C4_session01/trial_052_left.npz",
+          "data/eeg/motor_C3_C4_session01/trial_060_right.npz",
+          "data/eeg/motor_C3_C4_session01/trial_067_right.npz",
+          "data/eeg/motor_C3_C4_session01/trial_068_left.npz",
+          "data/eeg/motor_C3_C4_session01/trial_069_left.npz",
+          "data/eeg/motor_C3_C4_session01/trial_070_right.npz",
+          "data/eeg/motor_C3_C4_session01/trial_071_rest.npz",
+          "data/eeg/motor_C3_C4_session01/trial_072_rest.npz",
+          "data/eeg/motor_C3_C4_session01/trial_073_left.npz",
+          "data/eeg/motor_C3_C4_session01/trial_074_right.npz",
+          "data/eeg/motor_C3_C4_session01/trial_075_left.npz",
+          "data/eeg/motor_C3_C4_session01/trial_076_right.npz",
+          "data/eeg/motor_C3_C4_session01/trial_077_rest.npz",
+          "data/eeg/motor_C3_C4_session01/trial_078_rest.npz",
+          "data/eeg/motor_C3_C4_session01/trial_080_left.npz",
+          "data/eeg/motor_C3_C4_session01/trial_084_left.npz",
+          "data/eeg/motor_C3_C4_session01/trial_086_right.npz"
+        ],
+        "validation": [
+          "data/eeg/motor_C3_C4_session01/trial_008_left.npz",
+          "data/eeg/motor_C3_C4_session01/trial_036_rest.npz",
+          "data/eeg/motor_C3_C4_session01/trial_038_right.npz",
+          "data/eeg/motor_C3_C4_session01/trial_039_right.npz",
+          "data/eeg/motor_C3_C4_session01/trial_040_left.npz",
+          "data/eeg/motor_C3_C4_session01/trial_041_rest.npz",
+          "data/eeg/motor_C3_C4_session01/trial_057_right.npz",
+          "data/eeg/motor_C3_C4_session01/trial_083_left.npz",
+          "data/eeg/motor_C3_C4_session01/trial_087_right.npz",
+          "data/eeg/motor_C3_C4_session01/trial_088_left.npz",
+          "data/eeg/motor_C3_C4_session01/trial_089_rest.npz"
+        ]
+      },
+      {
+        "train": [
+          "data/eeg/motor_C3_C4_session01/trial_001_left.npz",
+          "data/eeg/motor_C3_C4_session01/trial_002_rest.npz",
+          "data/eeg/motor_C3_C4_session01/trial_003_right.npz",
+          "data/eeg/motor_C3_C4_session01/trial_004_rest.npz",
+          "data/eeg/motor_C3_C4_session01/trial_008_left.npz",
+          "data/eeg/motor_C3_C4_session01/trial_009_right.npz",
+          "data/eeg/motor_C3_C4_session01/trial_010_left.npz",
+          "data/eeg/motor_C3_C4_session01/trial_011_rest.npz",
+          "data/eeg/motor_C3_C4_session01/trial_012_right.npz",
+          "data/eeg/motor_C3_C4_session01/trial_013_left.npz",
+          "data/eeg/motor_C3_C4_session01/trial_015_rest.npz",
+          "data/eeg/motor_C3_C4_session01/trial_016_left.npz",
+          "data/eeg/motor_C3_C4_session01/trial_018_rest.npz",
+          "data/eeg/motor_C3_C4_session01/trial_019_right.npz",
+          "data/eeg/motor_C3_C4_session01/trial_020_left.npz",
+          "data/eeg/motor_C3_C4_session01/trial_024_rest.npz",
+          "data/eeg/motor_C3_C4_session01/trial_025_left.npz",
+          "data/eeg/motor_C3_C4_session01/trial_026_right.npz",
+          "data/eeg/motor_C3_C4_session01/trial_027_right.npz",
+          "data/eeg/motor_C3_C4_session01/trial_030_rest.npz",
+          "data/eeg/motor_C3_C4_session01/trial_031_right.npz",
+          "data/eeg/motor_C3_C4_session01/trial_032_left.npz",
+          "data/eeg/motor_C3_C4_session01/trial_033_right.npz",
+          "data/eeg/motor_C3_C4_session01/trial_034_left.npz",
+          "data/eeg/motor_C3_C4_session01/trial_035_rest.npz",
+          "data/eeg/motor_C3_C4_session01/trial_036_rest.npz",
+          "data/eeg/motor_C3_C4_session01/trial_038_right.npz",
+          "data/eeg/motor_C3_C4_session01/trial_039_right.npz",
+          "data/eeg/motor_C3_C4_session01/trial_040_left.npz",
+          "data/eeg/motor_C3_C4_session01/trial_041_rest.npz",
+          "data/eeg/motor_C3_C4_session01/trial_042_right.npz",
+          "data/eeg/motor_C3_C4_session01/trial_043_left.npz",
+          "data/eeg/motor_C3_C4_session01/trial_044_rest.npz",
+          "data/eeg/motor_C3_C4_session01/trial_046_right.npz",
+          "data/eeg/motor_C3_C4_session01/trial_052_left.npz",
+          "data/eeg/motor_C3_C4_session01/trial_057_right.npz",
+          "data/eeg/motor_C3_C4_session01/trial_060_right.npz",
+          "data/eeg/motor_C3_C4_session01/trial_067_right.npz",
+          "data/eeg/motor_C3_C4_session01/trial_068_left.npz",
+          "data/eeg/motor_C3_C4_session01/trial_069_left.npz",
+          "data/eeg/motor_C3_C4_session01/trial_070_right.npz",
+          "data/eeg/motor_C3_C4_session01/trial_071_rest.npz",
+          "data/eeg/motor_C3_C4_session01/trial_072_rest.npz",
+          "data/eeg/motor_C3_C4_session01/trial_073_left.npz",
+          "data/eeg/motor_C3_C4_session01/trial_074_right.npz",
+          "data/eeg/motor_C3_C4_session01/trial_083_left.npz",
+          "data/eeg/motor_C3_C4_session01/trial_087_right.npz",
+          "data/eeg/motor_C3_C4_session01/trial_088_left.npz",
+          "data/eeg/motor_C3_C4_session01/trial_089_rest.npz"
+        ],
+        "validation": [
+          "data/eeg/motor_C3_C4_session01/trial_021_right.npz",
+          "data/eeg/motor_C3_C4_session01/trial_022_left.npz",
+          "data/eeg/motor_C3_C4_session01/trial_023_rest.npz",
+          "data/eeg/motor_C3_C4_session01/trial_075_left.npz",
+          "data/eeg/motor_C3_C4_session01/trial_076_right.npz",
+          "data/eeg/motor_C3_C4_session01/trial_077_rest.npz",
+          "data/eeg/motor_C3_C4_session01/trial_078_rest.npz",
+          "data/eeg/motor_C3_C4_session01/trial_080_left.npz",
+          "data/eeg/motor_C3_C4_session01/trial_084_left.npz",
+          "data/eeg/motor_C3_C4_session01/trial_086_right.npz"
+        ]
+      }
+    ],
+    "results": {
+      "existing_csp_logistic": {
+        "direction_trials": 42,
+        "rest_trials": 17,
+        "accuracy": 0.5714285714285714,
+        "balanced_accuracy": 0.5714285714285714,
+        "confusion_matrix": [
+          [
+            10,
+            11
+          ],
+          [
+            7,
+            14
+          ]
+        ],
+        "direction_recall": {
+          "left": 0.47619047619047616,
+          "right": 0.6666666666666666
+        },
+        "direction_candidate_window_coverage": 0.0,
+        "candidate_direction_window_accuracy": null,
+        "rest_false_candidate_window_rate": 0.0
+      },
+      "neuromotion_style_mdm": {
+        "direction_trials": 42,
+        "rest_trials": 17,
+        "accuracy": 0.5714285714285714,
+        "balanced_accuracy": 0.5714285714285714,
+        "confusion_matrix": [
+          [
+            10,
+            11
+          ],
+          [
+            7,
+            14
+          ]
+        ],
+        "direction_recall": {
+          "left": 0.47619047619047616,
+          "right": 0.6666666666666666
+        },
+        "direction_candidate_window_coverage": 0.023809523809523808,
+        "candidate_direction_window_accuracy": 0.0,
+        "rest_false_candidate_window_rate": 0.0
+      },
+      "neuromotion_style_tangent_lr": {
+        "direction_trials": 42,
+        "rest_trials": 17,
+        "accuracy": 0.6190476190476191,
+        "balanced_accuracy": 0.6190476190476191,
+        "confusion_matrix": [
+          [
+            9,
+            12
+          ],
+          [
+            4,
+            17
+          ]
+        ],
+        "direction_recall": {
+          "left": 0.42857142857142855,
+          "right": 0.8095238095238095
+        },
+        "direction_candidate_window_coverage": 0.023809523809523808,
+        "candidate_direction_window_accuracy": 0.0,
+        "rest_false_candidate_window_rate": 0.0
+      },
+      "arm_style_csp_lda": {
+        "direction_trials": 42,
+        "rest_trials": 17,
+        "accuracy": 0.4523809523809524,
+        "balanced_accuracy": 0.4523809523809524,
+        "confusion_matrix": [
+          [
+            4,
+            17
+          ],
+          [
+            6,
+            15
+          ]
+        ],
+        "direction_recall": {
+          "left": 0.19047619047619047,
+          "right": 0.7142857142857143
+        },
+        "direction_candidate_window_coverage": 0.0,
+        "candidate_direction_window_accuracy": null,
+        "rest_false_candidate_window_rate": 0.0
+      }
+    }
+  },
+  "central_three": {
+    "directory": "data/eeg/motor_session01",
+    "metadata": {
+      "fs": 250.0,
+      "channel_names": [
+        "C3",
+        "Cz",
+        "C4"
+      ],
+      "channels": [
+        1,
+        2,
+        3
+      ],
+      "subject": "participant01",
+      "n_samples": 750,
+      "input_filtering": "gui-5-50-notch60",
+      "cue_delay_seconds": 0.5
+    },
+    "accepted_by_class": {
+      "right": 22,
+      "left": 23,
+      "rest": 23
+    },
+    "rejected": [
+      {
+        "file": "data/eeg/motor_session01/trial_003_right.npz",
+        "reason": "large input amplitude / possible artifact or electrical interference"
+      },
+      {
+        "file": "data/eeg/motor_session01/trial_011_rest.npz",
+        "reason": "large input amplitude / possible artifact or electrical interference"
+      },
+      {
+        "file": "data/eeg/motor_session01/trial_014_right.npz",
+        "reason": "large input amplitude / possible artifact or electrical interference"
+      },
+      {
+        "file": "data/eeg/motor_session01/trial_016_right.npz",
+        "reason": "large input amplitude / possible artifact or electrical interference"
+      },
+      {
+        "file": "data/eeg/motor_session01/trial_020_rest.npz",
+        "reason": "large input amplitude / possible artifact or electrical interference"
+      },
+      {
+        "file": "data/eeg/motor_session01/trial_022_rest.npz",
+        "reason": "large input amplitude / possible artifact or electrical interference"
+      },
+      {
+        "file": "data/eeg/motor_session01/trial_026_left.npz",
+        "reason": "large input amplitude / possible artifact or electrical interference"
+      },
+      {
+        "file": "data/eeg/motor_session01/trial_028_rest.npz",
+        "reason": "large input amplitude / possible artifact or electrical interference"
+      },
+      {
+        "file": "data/eeg/motor_session01/trial_029_right.npz",
+        "reason": "large input amplitude / possible artifact or electrical interference"
+      },
+      {
+        "file": "data/eeg/motor_session01/trial_031_left.npz",
+        "reason": "large input amplitude / possible artifact or electrical interference"
+      },
+      {
+        "file": "data/eeg/motor_session01/trial_036_left.npz",
+        "reason": "large input amplitude / possible artifact or electrical interference"
+      },
+      {
+        "file": "data/eeg/motor_session01/trial_043_rest.npz",
+        "reason": "large input amplitude / possible artifact or electrical interference"
+      },
+      {
+        "file": "data/eeg/motor_session01/trial_048_rest.npz",
+        "reason": "large input amplitude / possible artifact or electrical interference"
+      },
+      {
+        "file": "data/eeg/motor_session01/trial_049_right.npz",
+        "reason": "large input amplitude / possible artifact or electrical interference"
+      },
+      {
+        "file": "data/eeg/motor_session01/trial_050_left.npz",
+        "reason": "large input amplitude / possible artifact or electrical interference"
+      },
+      {
+        "file": "data/eeg/motor_session01/trial_051_left.npz",
+        "reason": "large input amplitude / possible artifact or electrical interference"
+      },
+      {
+        "file": "data/eeg/motor_session01/trial_052_right.npz",
+        "reason": "large input amplitude / possible artifact or electrical interference"
+      },
+      {
+        "file": "data/eeg/motor_session01/trial_054_left.npz",
+        "reason": "large input amplitude / possible artifact or electrical interference"
+      },
+      {
+        "file": "data/eeg/motor_session01/trial_055_rest.npz",
+        "reason": "large input amplitude / possible artifact or electrical interference"
+      },
+      {
+        "file": "data/eeg/motor_session01/trial_058_left.npz",
+        "reason": "large input amplitude / possible artifact or electrical interference"
+      },
+      {
+        "file": "data/eeg/motor_session01/trial_075_right.npz",
+        "reason": "large input amplitude / possible artifact or electrical interference"
+      },
+      {
+        "file": "data/eeg/motor_session01/trial_083_right.npz",
+        "reason": "large input amplitude / possible artifact or electrical interference"
+      }
+    ],
+    "folds": [
+      {
+        "train": [
+          "data/eeg/motor_session01/trial_004_rest.npz",
+          "data/eeg/motor_session01/trial_005_left.npz",
+          "data/eeg/motor_session01/trial_006_right.npz",
+          "data/eeg/motor_session01/trial_007_left.npz",
+          "data/eeg/motor_session01/trial_008_rest.npz",
+          "data/eeg/motor_session01/trial_009_left.npz",
+          "data/eeg/motor_session01/trial_010_right.npz",
+          "data/eeg/motor_session01/trial_012_rest.npz",
+          "data/eeg/motor_session01/trial_013_left.npz",
+          "data/eeg/motor_session01/trial_015_rest.npz",
+          "data/eeg/motor_session01/trial_017_left.npz",
+          "data/eeg/motor_session01/trial_021_left.npz",
+          "data/eeg/motor_session01/trial_023_right.npz",
+          "data/eeg/motor_session01/trial_030_right.npz",
+          "data/eeg/motor_session01/trial_032_rest.npz",
+          "data/eeg/motor_session01/trial_033_right.npz",
+          "data/eeg/motor_session01/trial_034_rest.npz",
+          "data/eeg/motor_session01/trial_035_left.npz",
+          "data/eeg/motor_session01/trial_037_right.npz",
+          "data/eeg/motor_session01/trial_038_rest.npz",
+          "data/eeg/motor_session01/trial_042_right.npz",
+          "data/eeg/motor_session01/trial_044_left.npz",
+          "data/eeg/motor_session01/trial_045_left.npz",
+          "data/eeg/motor_session01/trial_046_right.npz",
+          "data/eeg/motor_session01/trial_047_rest.npz",
+          "data/eeg/motor_session01/trial_053_rest.npz",
+          "data/eeg/motor_session01/trial_056_right.npz",
+          "data/eeg/motor_session01/trial_057_right.npz",
+          "data/eeg/motor_session01/trial_059_rest.npz",
+          "data/eeg/motor_session01/trial_060_rest.npz",
+          "data/eeg/motor_session01/trial_061_left.npz",
+          "data/eeg/motor_session01/trial_062_right.npz",
+          "data/eeg/motor_session01/trial_063_left.npz",
+          "data/eeg/motor_session01/trial_064_right.npz",
+          "data/eeg/motor_session01/trial_065_rest.npz",
+          "data/eeg/motor_session01/trial_066_right.npz",
+          "data/eeg/motor_session01/trial_067_left.npz",
+          "data/eeg/motor_session01/trial_068_rest.npz",
+          "data/eeg/motor_session01/trial_069_right.npz",
+          "data/eeg/motor_session01/trial_070_rest.npz",
+          "data/eeg/motor_session01/trial_071_left.npz",
+          "data/eeg/motor_session01/trial_072_rest.npz",
+          "data/eeg/motor_session01/trial_073_left.npz",
+          "data/eeg/motor_session01/trial_074_right.npz",
+          "data/eeg/motor_session01/trial_078_left.npz",
+          "data/eeg/motor_session01/trial_079_rest.npz",
+          "data/eeg/motor_session01/trial_080_right.npz",
+          "data/eeg/motor_session01/trial_081_rest.npz",
+          "data/eeg/motor_session01/trial_082_left.npz",
+          "data/eeg/motor_session01/trial_084_right.npz",
+          "data/eeg/motor_session01/trial_085_left.npz",
+          "data/eeg/motor_session01/trial_086_rest.npz",
+          "data/eeg/motor_session01/trial_087_rest.npz",
+          "data/eeg/motor_session01/trial_088_left.npz",
+          "data/eeg/motor_session01/trial_089_right.npz"
+        ],
+        "validation": [
+          "data/eeg/motor_session01/trial_000_right.npz",
+          "data/eeg/motor_session01/trial_001_left.npz",
+          "data/eeg/motor_session01/trial_002_rest.npz",
+          "data/eeg/motor_session01/trial_018_left.npz",
+          "data/eeg/motor_session01/trial_019_right.npz",
+          "data/eeg/motor_session01/trial_024_right.npz",
+          "data/eeg/motor_session01/trial_025_rest.npz",
+          "data/eeg/motor_session01/trial_027_left.npz",
+          "data/eeg/motor_session01/trial_039_left.npz",
+          "data/eeg/motor_session01/trial_040_rest.npz",
+          "data/eeg/motor_session01/trial_041_right.npz",
+          "data/eeg/motor_session01/trial_076_left.npz",
+          "data/eeg/motor_session01/trial_077_rest.npz"
+        ]
+      },
+      {
+        "train": [
+          "data/eeg/motor_session01/trial_000_right.npz",
+          "data/eeg/motor_session01/trial_001_left.npz",
+          "data/eeg/motor_session01/trial_002_rest.npz",
+          "data/eeg/motor_session01/trial_004_rest.npz",
+          "data/eeg/motor_session01/trial_005_left.npz",
+          "data/eeg/motor_session01/trial_006_right.npz",
+          "data/eeg/motor_session01/trial_007_left.npz",
+          "data/eeg/motor_session01/trial_008_rest.npz",
+          "data/eeg/motor_session01/trial_012_rest.npz",
+          "data/eeg/motor_session01/trial_013_left.npz",
+          "data/eeg/motor_session01/trial_018_left.npz",
+          "data/eeg/motor_session01/trial_019_right.npz",
+          "data/eeg/motor_session01/trial_021_left.npz",
+          "data/eeg/motor_session01/trial_023_right.npz",
+          "data/eeg/motor_session01/trial_024_right.npz",
+          "data/eeg/motor_session01/trial_025_rest.npz",
+          "data/eeg/motor_session01/trial_027_left.npz",
+          "data/eeg/motor_session01/trial_037_right.npz",
+          "data/eeg/motor_session01/trial_038_rest.npz",
+          "data/eeg/motor_session01/trial_039_left.npz",
+          "data/eeg/motor_session01/trial_040_rest.npz",
+          "data/eeg/motor_session01/trial_041_right.npz",
+          "data/eeg/motor_session01/trial_042_right.npz",
+          "data/eeg/motor_session01/trial_044_left.npz",
+          "data/eeg/motor_session01/trial_045_left.npz",
+          "data/eeg/motor_session01/trial_046_right.npz",
+          "data/eeg/motor_session01/trial_047_rest.npz",
+          "data/eeg/motor_session01/trial_053_rest.npz",
+          "data/eeg/motor_session01/trial_056_right.npz",
+          "data/eeg/motor_session01/trial_057_right.npz",
+          "data/eeg/motor_session01/trial_059_rest.npz",
+          "data/eeg/motor_session01/trial_060_rest.npz",
+          "data/eeg/motor_session01/trial_061_left.npz",
+          "data/eeg/motor_session01/trial_062_right.npz",
+          "data/eeg/motor_session01/trial_063_left.npz",
+          "data/eeg/motor_session01/trial_064_right.npz",
+          "data/eeg/motor_session01/trial_065_rest.npz",
+          "data/eeg/motor_session01/trial_066_right.npz",
+          "data/eeg/motor_session01/trial_067_left.npz",
+          "data/eeg/motor_session01/trial_068_rest.npz",
+          "data/eeg/motor_session01/trial_069_right.npz",
+          "data/eeg/motor_session01/trial_070_rest.npz",
+          "data/eeg/motor_session01/trial_071_left.npz",
+          "data/eeg/motor_session01/trial_072_rest.npz",
+          "data/eeg/motor_session01/trial_073_left.npz",
+          "data/eeg/motor_session01/trial_074_right.npz",
+          "data/eeg/motor_session01/trial_076_left.npz",
+          "data/eeg/motor_session01/trial_077_rest.npz",
+          "data/eeg/motor_session01/trial_081_rest.npz",
+          "data/eeg/motor_session01/trial_082_left.npz",
+          "data/eeg/motor_session01/trial_084_right.npz",
+          "data/eeg/motor_session01/trial_085_left.npz",
+          "data/eeg/motor_session01/trial_086_rest.npz",
+          "data/eeg/motor_session01/trial_087_rest.npz",
+          "data/eeg/motor_session01/trial_088_left.npz",
+          "data/eeg/motor_session01/trial_089_right.npz"
+        ],
+        "validation": [
+          "data/eeg/motor_session01/trial_009_left.npz",
+          "data/eeg/motor_session01/trial_010_right.npz",
+          "data/eeg/motor_session01/trial_015_rest.npz",
+          "data/eeg/motor_session01/trial_017_left.npz",
+          "data/eeg/motor_session01/trial_030_right.npz",
+          "data/eeg/motor_session01/trial_032_rest.npz",
+          "data/eeg/motor_session01/trial_033_right.npz",
+          "data/eeg/motor_session01/trial_034_rest.npz",
+          "data/eeg/motor_session01/trial_035_left.npz",
+          "data/eeg/motor_session01/trial_078_left.npz",
+          "data/eeg/motor_session01/trial_079_rest.npz",
+          "data/eeg/motor_session01/trial_080_right.npz"
+        ]
+      },
+      {
+        "train": [
+          "data/eeg/motor_session01/trial_000_right.npz",
+          "data/eeg/motor_session01/trial_001_left.npz",
+          "data/eeg/motor_session01/trial_002_rest.npz",
+          "data/eeg/motor_session01/trial_004_rest.npz",
+          "data/eeg/motor_session01/trial_005_left.npz",
+          "data/eeg/motor_session01/trial_009_left.npz",
+          "data/eeg/motor_session01/trial_010_right.npz",
+          "data/eeg/motor_session01/trial_015_rest.npz",
+          "data/eeg/motor_session01/trial_017_left.npz",
+          "data/eeg/motor_session01/trial_018_left.npz",
+          "data/eeg/motor_session01/trial_019_right.npz",
+          "data/eeg/motor_session01/trial_021_left.npz",
+          "data/eeg/motor_session01/trial_023_right.npz",
+          "data/eeg/motor_session01/trial_024_right.npz",
+          "data/eeg/motor_session01/trial_025_rest.npz",
+          "data/eeg/motor_session01/trial_027_left.npz",
+          "data/eeg/motor_session01/trial_030_right.npz",
+          "data/eeg/motor_session01/trial_032_rest.npz",
+          "data/eeg/motor_session01/trial_033_right.npz",
+          "data/eeg/motor_session01/trial_034_rest.npz",
+          "data/eeg/motor_session01/trial_035_left.npz",
+          "data/eeg/motor_session01/trial_037_right.npz",
+          "data/eeg/motor_session01/trial_038_rest.npz",
+          "data/eeg/motor_session01/trial_039_left.npz",
+          "data/eeg/motor_session01/trial_040_rest.npz",
+          "data/eeg/motor_session01/trial_041_right.npz",
+          "data/eeg/motor_session01/trial_042_right.npz",
+          "data/eeg/motor_session01/trial_044_left.npz",
+          "data/eeg/motor_session01/trial_045_left.npz",
+          "data/eeg/motor_session01/trial_046_right.npz",
+          "data/eeg/motor_session01/trial_047_rest.npz",
+          "data/eeg/motor_session01/trial_053_rest.npz",
+          "data/eeg/motor_session01/trial_063_left.npz",
+          "data/eeg/motor_session01/trial_064_right.npz",
+          "data/eeg/motor_session01/trial_065_rest.npz",
+          "data/eeg/motor_session01/trial_066_right.npz",
+          "data/eeg/motor_session01/trial_067_left.npz",
+          "data/eeg/motor_session01/trial_068_rest.npz",
+          "data/eeg/motor_session01/trial_072_rest.npz",
+          "data/eeg/motor_session01/trial_073_left.npz",
+          "data/eeg/motor_session01/trial_074_right.npz",
+          "data/eeg/motor_session01/trial_076_left.npz",
+          "data/eeg/motor_session01/trial_077_rest.npz",
+          "data/eeg/motor_session01/trial_078_left.npz",
+          "data/eeg/motor_session01/trial_079_rest.npz",
+          "data/eeg/motor_session01/trial_080_right.npz",
+          "data/eeg/motor_session01/trial_081_rest.npz",
+          "data/eeg/motor_session01/trial_082_left.npz",
+          "data/eeg/motor_session01/trial_084_right.npz",
+          "data/eeg/motor_session01/trial_085_left.npz",
+          "data/eeg/motor_session01/trial_086_rest.npz",
+          "data/eeg/motor_session01/trial_087_rest.npz",
+          "data/eeg/motor_session01/trial_088_left.npz",
+          "data/eeg/motor_session01/trial_089_right.npz"
+        ],
+        "validation": [
+          "data/eeg/motor_session01/trial_006_right.npz",
+          "data/eeg/motor_session01/trial_007_left.npz",
+          "data/eeg/motor_session01/trial_008_rest.npz",
+          "data/eeg/motor_session01/trial_012_rest.npz",
+          "data/eeg/motor_session01/trial_013_left.npz",
+          "data/eeg/motor_session01/trial_056_right.npz",
+          "data/eeg/motor_session01/trial_057_right.npz",
+          "data/eeg/motor_session01/trial_059_rest.npz",
+          "data/eeg/motor_session01/trial_060_rest.npz",
+          "data/eeg/motor_session01/trial_061_left.npz",
+          "data/eeg/motor_session01/trial_062_right.npz",
+          "data/eeg/motor_session01/trial_069_right.npz",
+          "data/eeg/motor_session01/trial_070_rest.npz",
+          "data/eeg/motor_session01/trial_071_left.npz"
+        ]
+      },
+      {
+        "train": [
+          "data/eeg/motor_session01/trial_000_right.npz",
+          "data/eeg/motor_session01/trial_001_left.npz",
+          "data/eeg/motor_session01/trial_002_rest.npz",
+          "data/eeg/motor_session01/trial_006_right.npz",
+          "data/eeg/motor_session01/trial_007_left.npz",
+          "data/eeg/motor_session01/trial_008_rest.npz",
+          "data/eeg/motor_session01/trial_009_left.npz",
+          "data/eeg/motor_session01/trial_010_right.npz",
+          "data/eeg/motor_session01/trial_012_rest.npz",
+          "data/eeg/motor_session01/trial_013_left.npz",
+          "data/eeg/motor_session01/trial_015_rest.npz",
+          "data/eeg/motor_session01/trial_017_left.npz",
+          "data/eeg/motor_session01/trial_018_left.npz",
+          "data/eeg/motor_session01/trial_019_right.npz",
+          "data/eeg/motor_session01/trial_021_left.npz",
+          "data/eeg/motor_session01/trial_023_right.npz",
+          "data/eeg/motor_session01/trial_024_right.npz",
+          "data/eeg/motor_session01/trial_025_rest.npz",
+          "data/eeg/motor_session01/trial_027_left.npz",
+          "data/eeg/motor_session01/trial_030_right.npz",
+          "data/eeg/motor_session01/trial_032_rest.npz",
+          "data/eeg/motor_session01/trial_033_right.npz",
+          "data/eeg/motor_session01/trial_034_rest.npz",
+          "data/eeg/motor_session01/trial_035_left.npz",
+          "data/eeg/motor_session01/trial_037_right.npz",
+          "data/eeg/motor_session01/trial_038_rest.npz",
+          "data/eeg/motor_session01/trial_039_left.npz",
+          "data/eeg/motor_session01/trial_040_rest.npz",
+          "data/eeg/motor_session01/trial_041_right.npz",
+          "data/eeg/motor_session01/trial_045_left.npz",
+          "data/eeg/motor_session01/trial_046_right.npz",
+          "data/eeg/motor_session01/trial_047_rest.npz",
+          "data/eeg/motor_session01/trial_053_rest.npz",
+          "data/eeg/motor_session01/trial_056_right.npz",
+          "data/eeg/motor_session01/trial_057_right.npz",
+          "data/eeg/motor_session01/trial_059_rest.npz",
+          "data/eeg/motor_session01/trial_060_rest.npz",
+          "data/eeg/motor_session01/trial_061_left.npz",
+          "data/eeg/motor_session01/trial_062_right.npz",
+          "data/eeg/motor_session01/trial_063_left.npz",
+          "data/eeg/motor_session01/trial_064_right.npz",
+          "data/eeg/motor_session01/trial_065_rest.npz",
+          "data/eeg/motor_session01/trial_069_right.npz",
+          "data/eeg/motor_session01/trial_070_rest.npz",
+          "data/eeg/motor_session01/trial_071_left.npz",
+          "data/eeg/motor_session01/trial_076_left.npz",
+          "data/eeg/motor_session01/trial_077_rest.npz",
+          "data/eeg/motor_session01/trial_078_left.npz",
+          "data/eeg/motor_session01/trial_079_rest.npz",
+          "data/eeg/motor_session01/trial_080_right.npz",
+          "data/eeg/motor_session01/trial_087_rest.npz",
+          "data/eeg/motor_session01/trial_088_left.npz",
+          "data/eeg/motor_session01/trial_089_right.npz"
+        ],
+        "validation": [
+          "data/eeg/motor_session01/trial_004_rest.npz",
+          "data/eeg/motor_session01/trial_005_left.npz",
+          "data/eeg/motor_session01/trial_042_right.npz",
+          "data/eeg/motor_session01/trial_044_left.npz",
+          "data/eeg/motor_session01/trial_066_right.npz",
+          "data/eeg/motor_session01/trial_067_left.npz",
+          "data/eeg/motor_session01/trial_068_rest.npz",
+          "data/eeg/motor_session01/trial_072_rest.npz",
+          "data/eeg/motor_session01/trial_073_left.npz",
+          "data/eeg/motor_session01/trial_074_right.npz",
+          "data/eeg/motor_session01/trial_081_rest.npz",
+          "data/eeg/motor_session01/trial_082_left.npz",
+          "data/eeg/motor_session01/trial_084_right.npz",
+          "data/eeg/motor_session01/trial_085_left.npz",
+          "data/eeg/motor_session01/trial_086_rest.npz"
+        ]
+      },
+      {
+        "train": [
+          "data/eeg/motor_session01/trial_000_right.npz",
+          "data/eeg/motor_session01/trial_001_left.npz",
+          "data/eeg/motor_session01/trial_002_rest.npz",
+          "data/eeg/motor_session01/trial_004_rest.npz",
+          "data/eeg/motor_session01/trial_005_left.npz",
+          "data/eeg/motor_session01/trial_006_right.npz",
+          "data/eeg/motor_session01/trial_007_left.npz",
+          "data/eeg/motor_session01/trial_008_rest.npz",
+          "data/eeg/motor_session01/trial_009_left.npz",
+          "data/eeg/motor_session01/trial_010_right.npz",
+          "data/eeg/motor_session01/trial_012_rest.npz",
+          "data/eeg/motor_session01/trial_013_left.npz",
+          "data/eeg/motor_session01/trial_015_rest.npz",
+          "data/eeg/motor_session01/trial_017_left.npz",
+          "data/eeg/motor_session01/trial_018_left.npz",
+          "data/eeg/motor_session01/trial_019_right.npz",
+          "data/eeg/motor_session01/trial_024_right.npz",
+          "data/eeg/motor_session01/trial_025_rest.npz",
+          "data/eeg/motor_session01/trial_027_left.npz",
+          "data/eeg/motor_session01/trial_030_right.npz",
+          "data/eeg/motor_session01/trial_032_rest.npz",
+          "data/eeg/motor_session01/trial_033_right.npz",
+          "data/eeg/motor_session01/trial_034_rest.npz",
+          "data/eeg/motor_session01/trial_035_left.npz",
+          "data/eeg/motor_session01/trial_039_left.npz",
+          "data/eeg/motor_session01/trial_040_rest.npz",
+          "data/eeg/motor_session01/trial_041_right.npz",
+          "data/eeg/motor_session01/trial_042_right.npz",
+          "data/eeg/motor_session01/trial_044_left.npz",
+          "data/eeg/motor_session01/trial_056_right.npz",
+          "data/eeg/motor_session01/trial_057_right.npz",
+          "data/eeg/motor_session01/trial_059_rest.npz",
+          "data/eeg/motor_session01/trial_060_rest.npz",
+          "data/eeg/motor_session01/trial_061_left.npz",
+          "data/eeg/motor_session01/trial_062_right.npz",
+          "data/eeg/motor_session01/trial_066_right.npz",
+          "data/eeg/motor_session01/trial_067_left.npz",
+          "data/eeg/motor_session01/trial_068_rest.npz",
+          "data/eeg/motor_session01/trial_069_right.npz",
+          "data/eeg/motor_session01/trial_070_rest.npz",
+          "data/eeg/motor_session01/trial_071_left.npz",
+          "data/eeg/motor_session01/trial_072_rest.npz",
+          "data/eeg/motor_session01/trial_073_left.npz",
+          "data/eeg/motor_session01/trial_074_right.npz",
+          "data/eeg/motor_session01/trial_076_left.npz",
+          "data/eeg/motor_session01/trial_077_rest.npz",
+          "data/eeg/motor_session01/trial_078_left.npz",
+          "data/eeg/motor_session01/trial_079_rest.npz",
+          "data/eeg/motor_session01/trial_080_right.npz",
+          "data/eeg/motor_session01/trial_081_rest.npz",
+          "data/eeg/motor_session01/trial_082_left.npz",
+          "data/eeg/motor_session01/trial_084_right.npz",
+          "data/eeg/motor_session01/trial_085_left.npz",
+          "data/eeg/motor_session01/trial_086_rest.npz"
+        ],
+        "validation": [
+          "data/eeg/motor_session01/trial_021_left.npz",
+          "data/eeg/motor_session01/trial_023_right.npz",
+          "data/eeg/motor_session01/trial_037_right.npz",
+          "data/eeg/motor_session01/trial_038_rest.npz",
+          "data/eeg/motor_session01/trial_045_left.npz",
+          "data/eeg/motor_session01/trial_046_right.npz",
+          "data/eeg/motor_session01/trial_047_rest.npz",
+          "data/eeg/motor_session01/trial_053_rest.npz",
+          "data/eeg/motor_session01/trial_063_left.npz",
+          "data/eeg/motor_session01/trial_064_right.npz",
+          "data/eeg/motor_session01/trial_065_rest.npz",
+          "data/eeg/motor_session01/trial_087_rest.npz",
+          "data/eeg/motor_session01/trial_088_left.npz",
+          "data/eeg/motor_session01/trial_089_right.npz"
+        ]
+      }
+    ],
+    "results": {
+      "existing_csp_logistic": {
+        "direction_trials": 45,
+        "rest_trials": 23,
+        "accuracy": 0.3111111111111111,
+        "balanced_accuracy": 0.3092885375494071,
+        "confusion_matrix": [
+          [
+            9,
+            14
+          ],
+          [
+            17,
+            5
+          ]
+        ],
+        "direction_recall": {
+          "left": 0.391304347826087,
+          "right": 0.22727272727272727
+        },
+        "direction_candidate_window_coverage": 0.0,
+        "candidate_direction_window_accuracy": null,
+        "rest_false_candidate_window_rate": 0.0
+      },
+      "frozen_Lee2019_embedding_lr": {
+        "direction_trials": 45,
+        "rest_trials": 23,
+        "accuracy": 0.35555555555555557,
+        "balanced_accuracy": 0.358695652173913,
+        "confusion_matrix": [
+          [
+            5,
+            18
+          ],
+          [
+            11,
+            11
+          ]
+        ],
+        "direction_recall": {
+          "left": 0.21739130434782608,
+          "right": 0.5
+        },
+        "direction_candidate_window_coverage": 0.08888888888888889,
+        "candidate_direction_window_accuracy": 0.5,
+        "rest_false_candidate_window_rate": 0.08695652173913043
+      }
+    },
+    "checkpoint": {
+      "url": "https://huggingface.co/PierreGtch/EEGNetv4/resolve/33f06d333678bbdad928055aa1ff0544e8573fea/EEGNetv4_Lee2019_MI/model-params.pkl",
+      "sha256": "dd2b1cffa6372daaedeb7598511dc87ae9cdb6853936f6985d13947f8327531c"
+    },
+    "adaptations": [
+      "Use observed C3/Cz/C4 from old full montage, not focused two-channel recordings",
+      "Frozen pretrained embedding; newly fitted target logistic head inside each fold",
+      "0.5\u201340 Hz filter cannot restore <5 Hz removed by upstream GUI filtering",
+      "Resample 250 to 128 Hz; 384 observed samples, no artificial extra samples",
+      "Local task epochs begin after cue delay; original pretraining used cue-relative epochs"
+    ],
+    "historical_audit": {
+      "directory": "data/eeg/motor_session02",
+      "accepted_by_class": {
+        "rest": 14,
+        "right": 16,
+        "left": 15
+      },
+      "rejected": [
+        {
+          "file": "data/eeg/motor_session02/trial_000_right.npz",
+          "reason": "large input amplitude / possible artifact or electrical interference"
+        },
+        {
+          "file": "data/eeg/motor_session02/trial_002_left.npz",
+          "reason": "large input amplitude / possible artifact or electrical interference"
+        },
+        {
+          "file": "data/eeg/motor_session02/trial_003_rest.npz",
+          "reason": "large input amplitude / possible artifact or electrical interference"
+        },
+        {
+          "file": "data/eeg/motor_session02/trial_004_right.npz",
+          "reason": "large input amplitude / possible artifact or electrical interference"
+        },
+        {
+          "file": "data/eeg/motor_session02/trial_005_left.npz",
+          "reason": "large input amplitude / possible artifact or electrical interference"
+        },
+        {
+          "file": "data/eeg/motor_session02/trial_006_left.npz",
+          "reason": "large input amplitude / possible artifact or electrical interference"
+        },
+        {
+          "file": "data/eeg/motor_session02/trial_007_right.npz",
+          "reason": "large input amplitude / possible artifact or electrical interference"
+        },
+        {
+          "file": "data/eeg/motor_session02/trial_008_rest.npz",
+          "reason": "large input amplitude / possible artifact or electrical interference"
+        },
+        {
+          "file": "data/eeg/motor_session02/trial_009_rest.npz",
+          "reason": "large input amplitude / possible artifact or electrical interference"
+        },
+        {
+          "file": "data/eeg/motor_session02/trial_012_right.npz",
+          "reason": "large input amplitude / possible artifact or electrical interference"
+        },
+        {
+          "file": "data/eeg/motor_session02/trial_014_rest.npz",
+          "reason": "large input amplitude / possible artifact or electrical interference"
+        },
+        {
+          "file": "data/eeg/motor_session02/trial_018_right.npz",
+          "reason": "large input amplitude / possible artifact or electrical interference"
+        },
+        {
+          "file": "data/eeg/motor_session02/trial_019_left.npz",
+          "reason": "large input amplitude / possible artifact or electrical interference"
+        },
+        {
+          "file": "data/eeg/motor_session02/trial_020_rest.npz",
+          "reason": "large input amplitude / possible artifact or electrical interference"
+        },
+        {
+          "file": "data/eeg/motor_session02/trial_023_left.npz",
+          "reason": "large input amplitude / possible artifact or electrical interference"
+        },
+        {
+          "file": "data/eeg/motor_session02/trial_029_left.npz",
+          "reason": "large input amplitude / possible artifact or electrical interference"
+        },
+        {
+          "file": "data/eeg/motor_session02/trial_030_rest.npz",
+          "reason": "large input amplitude / possible artifact or electrical interference"
+        },
+        {
+          "file": "data/eeg/motor_session02/trial_031_right.npz",
+          "reason": "large input amplitude / possible artifact or electrical interference"
+        },
+        {
+          "file": "data/eeg/motor_session02/trial_032_left.npz",
+          "reason": "large input amplitude / possible artifact or electrical interference"
+        },
+        {
+          "file": "data/eeg/motor_session02/trial_033_right.npz",
+          "reason": "large input amplitude / possible artifact or electrical interference"
+        },
+        {
+          "file": "data/eeg/motor_session02/trial_034_rest.npz",
+          "reason": "large input amplitude / possible artifact or electrical interference"
+        },
+        {
+          "file": "data/eeg/motor_session02/trial_035_left.npz",
+          "reason": "large input amplitude / possible artifact or electrical interference"
+        },
+        {
+          "file": "data/eeg/motor_session02/trial_036_rest.npz",
+          "reason": "large input amplitude / possible artifact or electrical interference"
+        },
+        {
+          "file": "data/eeg/motor_session02/trial_039_rest.npz",
+          "reason": "large input amplitude / possible artifact or electrical interference"
+        },
+        {
+          "file": "data/eeg/motor_session02/trial_045_right.npz",
+          "reason": "large input amplitude / possible artifact or electrical interference"
+        },
+        {
+          "file": "data/eeg/motor_session02/trial_047_left.npz",
+          "reason": "large input amplitude / possible artifact or electrical interference"
+        },
+        {
+          "file": "data/eeg/motor_session02/trial_060_right.npz",
+          "reason": "large input amplitude / possible artifact or electrical interference"
+        },
+        {
+          "file": "data/eeg/motor_session02/trial_062_rest.npz",
+          "reason": "large input amplitude / possible artifact or electrical interference"
+        },
+        {
+          "file": "data/eeg/motor_session02/trial_063_left.npz",
+          "reason": "large input amplitude / possible artifact or electrical interference"
+        },
+        {
+          "file": "data/eeg/motor_session02/trial_066_rest.npz",
+          "reason": "large input amplitude / possible artifact or electrical interference"
+        },
+        {
+          "file": "data/eeg/motor_session02/trial_068_right.npz",
+          "reason": "large input amplitude / possible artifact or electrical interference"
+        },
+        {
+          "file": "data/eeg/motor_session02/trial_069_rest.npz",
+          "reason": "large input amplitude / possible artifact or electrical interference"
+        },
+        {
+          "file": "data/eeg/motor_session02/trial_071_left.npz",
+          "reason": "large input amplitude / possible artifact or electrical interference"
+        },
+        {
+          "file": "data/eeg/motor_session02/trial_072_rest.npz",
+          "reason": "large input amplitude / possible artifact or electrical interference"
+        },
+        {
+          "file": "data/eeg/motor_session02/trial_073_left.npz",
+          "reason": "large input amplitude / possible artifact or electrical interference"
+        },
+        {
+          "file": "data/eeg/motor_session02/trial_079_right.npz",
+          "reason": "large input amplitude / possible artifact or electrical interference"
+        },
+        {
+          "file": "data/eeg/motor_session02/trial_080_left.npz",
+          "reason": "large input amplitude / possible artifact or electrical interference"
+        },
+        {
+          "file": "data/eeg/motor_session02/trial_081_right.npz",
+          "reason": "large input amplitude / possible artifact or electrical interference"
+        },
+        {
+          "file": "data/eeg/motor_session02/trial_082_rest.npz",
+          "reason": "large input amplitude / possible artifact or electrical interference"
+        },
+        {
+          "file": "data/eeg/motor_session02/trial_084_left.npz",
+          "reason": "large input amplitude / possible artifact or electrical interference"
+        },
+        {
+          "file": "data/eeg/motor_session02/trial_085_rest.npz",
+          "reason": "large input amplitude / possible artifact or electrical interference"
+        },
+        {
+          "file": "data/eeg/motor_session02/trial_086_right.npz",
+          "reason": "large input amplitude / possible artifact or electrical interference"
+        },
+        {
+          "file": "data/eeg/motor_session02/trial_087_rest.npz",
+          "reason": "large input amplitude / possible artifact or electrical interference"
+        },
+        {
+          "file": "data/eeg/motor_session02/trial_088_right.npz",
+          "reason": "large input amplitude / possible artifact or electrical interference"
+        },
+        {
+          "file": "data/eeg/motor_session02/trial_089_left.npz",
+          "reason": "large input amplitude / possible artifact or electrical interference"
+        }
+      ],
+      "metrics": {
+        "direction_trials": 31,
+        "rest_trials": 14,
+        "accuracy": 0.4838709677419355,
+        "balanced_accuracy": 0.4895833333333333,
+        "confusion_matrix": [
+          [
+            10,
+            5
+          ],
+          [
+            11,
+            5
+          ]
+        ],
+        "direction_recall": {
+          "left": 0.6666666666666666,
+          "right": 0.3125
+        },
+        "direction_candidate_window_coverage": 0.3225806451612903,
+        "candidate_direction_window_accuracy": 0.4,
+        "rest_false_candidate_window_rate": 0.35714285714285715
+      }
+    }
+  },
+  "inputs": [
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_000_right.npz",
+      "sha256": "7893e0f9531e1895bb535c4992054fbc5acb3541f4ce422942f1310df2f720c3"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_001_left.npz",
+      "sha256": "6dbf7169ab71d352140c0dcc75ee7780d9ff96969bc9702d30d488ecd695161f"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_002_rest.npz",
+      "sha256": "7f36830762c537d8f3bf937ba38357cff0643aacd74511aa18e32d30ef7ce172"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_003_right.npz",
+      "sha256": "75df6ff1176397db7983275eaef89e9266c54dd9b1e3a3d5bc083d44ec4fa798"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_004_rest.npz",
+      "sha256": "4870f7da69938e4830fcaf1dc1d2ad70ff8f8b7d3b9525dc8d96adc078c7c6dd"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_005_left.npz",
+      "sha256": "6a195e70bd90482f307a5bba8ee78725fa99279cd01eed38bb855b48bffd7a78"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_006_right.npz",
+      "sha256": "4cb106725f2e3d075864fb81fbdc6003dcaaefd0c803253c6098b594d5aae188"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_007_rest.npz",
+      "sha256": "3e944683fde2fa5e3bc3694df978521da19448ada27264ee65e24be83f6e0777"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_008_left.npz",
+      "sha256": "d773815c8fb538a811ffebffff1479714470fdfecb967b946530e1624928423a"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_009_right.npz",
+      "sha256": "461deacaa9fe0b1077a044c5450da5a9505076205bc8c5f3077c9970cc68f8bd"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_010_left.npz",
+      "sha256": "329f8c2464bb8257eea18ea01f0f1edf210b1130dd6c5ac31c5af6bcb169b327"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_011_rest.npz",
+      "sha256": "a78496c00d57f76621f50cf263105684dc9a04c33757dab853616a9911cc9898"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_012_right.npz",
+      "sha256": "0045245f064750d4afd33da6c0660074808e29ea6bb7a68c4245e1c895a7e7e7"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_013_left.npz",
+      "sha256": "5b29166f0120cba5eb96070bae2a15575f823cf283bb662ab298c88e7dba9bd5"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_014_rest.npz",
+      "sha256": "2b3f2dbb76d939511fd5f0996cf95d64beffe09df3fc821b1e5f0eb3e544c5ad"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_015_rest.npz",
+      "sha256": "8902cd85263d9befdc76475d65f8a1f4051588a1660503f91a80c5f04b8fa4e3"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_016_left.npz",
+      "sha256": "1b10e654d9ddd96f1e4a73786093aae7de13806260f3ed92f6b3e364e067a8a2"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_017_right.npz",
+      "sha256": "a7664743df5661485d992240dfb6af054fcb2c6c7ade130cdc484b0adac98ffb"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_018_rest.npz",
+      "sha256": "f17f203c245a319cc393c7289b3737e53d56b5d274ae50024f37384660c2d84e"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_019_right.npz",
+      "sha256": "3e674c15476db79399be54af4bded7d0742de6791d987f2ea548fcfdec5615db"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_020_left.npz",
+      "sha256": "e29401e0a0e37af8867f7c68a321c5598470049b5b225836e814d3253741b27f"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_021_right.npz",
+      "sha256": "d89a9de8584d4adfa9fd0e1c7b11e5c120822ceae03658c665d3d5681a94208c"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_022_left.npz",
+      "sha256": "813880500532a213070b96025bc4f43012bb0431d207968322a8238e0c2e9e30"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_023_rest.npz",
+      "sha256": "1ecd0e72a54760ca30a9c914df187c6664d84efdbabe834ad8a0f6e9e07e3007"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_024_rest.npz",
+      "sha256": "ea4c609da495dad1611532e9a58c06eb49902d101deea137cd7b0ecc91899688"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_025_left.npz",
+      "sha256": "acae6f212f7753b20c4013d62c84107bbbcc40bdd5f9d7a7a0b3d186e08a9613"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_026_right.npz",
+      "sha256": "fad28c80b5dafd636c78c5e90ddbe4f624391b6c7736b899344d75673915812f"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_027_right.npz",
+      "sha256": "52c0b545decc2a7d7e5f976fb9b12d225e6e7d70465261d2bf2d0e820d24800b"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_028_left.npz",
+      "sha256": "547ceaa25df21dcf7d0c26232fbe5e523b582f005ad60a29aab07a368e35a915"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_029_rest.npz",
+      "sha256": "aa55b981276e3800746ea40101b927d238d4120aee20d3b79dfc2c066532d1fa"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_030_rest.npz",
+      "sha256": "f3219873c5b8dcc2d6126cda93aa2bef0db56e41d347d83722484b6c70957c3e"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_031_right.npz",
+      "sha256": "e57eefdb9e317776bf11bef967d519906f1b19f6f3bce5f114e311d0b3c3db26"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_032_left.npz",
+      "sha256": "33ccfd0fe3b2e5d5952bea75ae571cb01bf974a396bdc7793fa39c7bf39e7975"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_033_right.npz",
+      "sha256": "6bc04db936a918fdab24e543ed31eb45b738225b20ca099cf0b04070fca751bb"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_034_left.npz",
+      "sha256": "0f5220da47acfa8f002b59f6286bd0ab4fdc6dc3a97413addb21813a6cb817e4"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_035_rest.npz",
+      "sha256": "bc713fee93d5bdb7d6a5bee8b4cfbf13eb1e276cd8be0ca565f57420573ccabd"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_036_rest.npz",
+      "sha256": "103803f17bad8b202b6d4ab0aa0bb5fab444f1c7a8b2c3faa69b8f2396b6dc6d"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_037_left.npz",
+      "sha256": "84fc9e7398c552ca1e3aae23ba11f918356c5160df8703260e5226022f18ab09"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_038_right.npz",
+      "sha256": "0c0437a5c8645350fa8c13ee437ddc695e7dcca1e4a4bdf864ca49c1b451bce3"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_039_right.npz",
+      "sha256": "f3cf46a2fea0b0667b02eec33b141a12040a1b92ba52cd6443e620e47600432e"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_040_left.npz",
+      "sha256": "fb268e39bfc242188df6727833e3d547ee5b389d6c8fd494b4eb4cfe74cb93d6"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_041_rest.npz",
+      "sha256": "7255e990610db5d633a170118ac68c19f7cadeb46cb65181053ed5fdb26944eb"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_042_right.npz",
+      "sha256": "1959de74a1cdedde3a3538dc30e29acaf08e41f7e72d4e4507fde000cd5039a6"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_043_left.npz",
+      "sha256": "41ffb9be940e09f86509527d6369699a73ec6f3ea822b592b94e69bd0b5154a0"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_044_rest.npz",
+      "sha256": "0d112631bfbe23e87c4c66f6b687ba5fe3e130bc015eddc8f4f92fed6ea48a06"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_045_left.npz",
+      "sha256": "8377c8809d1c9557688c57d964697a2bacdeb58f2e1f68c2d49f00a9ff1d76d1"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_046_right.npz",
+      "sha256": "c5d56f0180dd7507608036ee427637dbbe01042cb8a0300f4f0a31b992796521"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_047_rest.npz",
+      "sha256": "fcbcae73f48232811d84be1ff460eff4f7b91d9f2a6da96f074546fd8c7a724f"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_048_left.npz",
+      "sha256": "8fe6074c8c0d8596811382f4d8d1ca529615bae5f8b953df24c8fd1ccff96ad6"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_049_rest.npz",
+      "sha256": "553c479cc647f9c212abb69619b309087d0cbe56805fb70b8947ea64583bac4e"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_050_right.npz",
+      "sha256": "e5a96c400874dc2483b67e482fca1480ec9b4ccdab9157ed958bc58c1549db8a"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_051_rest.npz",
+      "sha256": "287b056e92a44391f1a7ddbd78b9d6547699c483b2eecb718b209ec08c9bb19d"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_052_left.npz",
+      "sha256": "44c8eea5b7d7270a2b364b8fa6ea29012458d47071b4138195b99828487b50c6"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_053_right.npz",
+      "sha256": "d7eac7f8905b8678e12ef7b467ac947f82df763df67faef706fee31647bd35b2"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_054_left.npz",
+      "sha256": "2864577a5af28edc28871e9bc178dfcb70ad13ff21d7f1d4ff8b2fb69a77284b"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_055_rest.npz",
+      "sha256": "b7f507bc20e7535e315255c8391179f2c97ff0c97afcaa05abb25447238cb8ae"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_056_right.npz",
+      "sha256": "a83342f4222363bf8c584bc89a0d307f0a48527eca69e7c29a2b60c56b1a9675"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_057_right.npz",
+      "sha256": "8bfe8beb6d6ea18a610d941088b73f4b2959c9295cec3316f7077c25b1e4357c"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_058_left.npz",
+      "sha256": "519819d65d6da2ad5057bd5d3bd6fc816aac56e857df15df6d4fabd5e0cc80b3"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_059_rest.npz",
+      "sha256": "654add07977b4da93781a0fd2968d02d30faa8015f457858228299c1f1592af9"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_060_right.npz",
+      "sha256": "a16fc59afe43dcdc00cdba1c6a537fe46711b765555dbe5aa9e5ff94f8bd11b7"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_061_left.npz",
+      "sha256": "51423bf11496b02b0f1e687b467e7b1fce5032fe9d5f40f0f615ce92457f872f"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_062_rest.npz",
+      "sha256": "1f07841e8fc2634f153e28c45cddf8d9a6267b8aaaf4e4eafb426fc3ba12c558"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_063_right.npz",
+      "sha256": "d01cad5dfed322ea87b2502f99ddf1fd885a1a8ed416349be08f9048b6705071"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_064_left.npz",
+      "sha256": "b91268b287bae1a5031cc9f8afb27c954fb00f2d54edfb6b4022d5b40d76c463"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_065_rest.npz",
+      "sha256": "8555270a22782f2529351764bdc5db716293c50092887b0558b0757300ed831b"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_066_rest.npz",
+      "sha256": "b53e25a02fbba214713b0b83d2b3062116a7095c62dfea05a29a71198b12699e"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_067_right.npz",
+      "sha256": "f8b8c5f920d9b393030e15565b74addcdec4b5e46403d83d7d5b961aa93d5921"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_068_left.npz",
+      "sha256": "2f1e740a51bab53a2ecc970cb129765a3ce4ef3553ce7d102f6b2eec9d60f957"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_069_left.npz",
+      "sha256": "b944a9599f8202ef93e3e62967944cff7d0587838591790369bb04da14468483"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_070_right.npz",
+      "sha256": "34cc39895d3564055d5d3bb4ed0b65a394a632d9acbc16ec1dafcaaaa1c9ff19"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_071_rest.npz",
+      "sha256": "9e9b4c4e8ffd413c282af954c8fb70ae556800b8137eb5f1b8aea21621b79feb"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_072_rest.npz",
+      "sha256": "d4dc59aee3b3e6cfa496982b7694da1e7ee6c53b61842f511d754087265eb7cc"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_073_left.npz",
+      "sha256": "b0523dc41c4f01b6d0c918be3f1c327d304b73cac2f66da515d692d629347c6e"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_074_right.npz",
+      "sha256": "13d45e090ca5cabf0cea511ab2c5d510834ec125d30379d10444b67230d53d5c"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_075_left.npz",
+      "sha256": "9ee41b8d91f4697de14b34817609fceb17f73b07d686d8e934df9c9f7393b504"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_076_right.npz",
+      "sha256": "a516e30c65d7201163e571e1e6db4436b5add22d2525ab377582f79cdb5b6e83"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_077_rest.npz",
+      "sha256": "93625bdf57c81bdddd868c7368e2c2bde1f760c3972cac132e06ca442cb3ee88"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_078_rest.npz",
+      "sha256": "21457b22d4f13da7801fee5384c5ae8589d4682e2c8ac5f6da75130c5f89e729"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_079_right.npz",
+      "sha256": "ab65386ef0efe6409d8cc04cb9ee21390267b452efd192c58adc44e6c557449d"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_080_left.npz",
+      "sha256": "3bfdd2268bfb708801bae3365cb5d0cde9182d583a4936a808cd6fe3295c40ff"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_081_rest.npz",
+      "sha256": "2c4b4c0737b9999ffe506b78bdd4b160479c4170fb63a28ba4d54c098f20fbe7"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_082_right.npz",
+      "sha256": "39105b2bc904376a05090133e2bc63308aef5dbbef9c8eb3d4c1e3617e639cd7"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_083_left.npz",
+      "sha256": "466e8eaa39db7f87da51d3922b7d4638692aed07585bcc21c3fd21bbfdfe18da"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_084_left.npz",
+      "sha256": "e39e69698aa118b6c4be18ecf384827e240482f54643b884bfc4270de77cbd73"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_085_rest.npz",
+      "sha256": "aa814309a0ce6e171e8655864ae78234479616f94a0dedb6ea24e78632318596"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_086_right.npz",
+      "sha256": "ae1a2f335bb3c1c602258bf56f5550b6ae3d988c330475322d0adba145056fbe"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_087_right.npz",
+      "sha256": "2944a8d9aaf32b0a077584c0f5855db8a3536a2a18cc41b8a37ea607a8803f02"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_088_left.npz",
+      "sha256": "a4d13c40d71a20bac6535b563f9aa2509252fab1ed532f8a234af2e768c3da9e"
+    },
+    {
+      "file": "data/eeg/motor_C3_C4_session01/trial_089_rest.npz",
+      "sha256": "1c130710e2a3925eb3a5a07b97f411c9dcbd85f761bcff5441e2ee891abe5993"
+    },
+    {
+      "file": "data/eeg/motor_session01/trial_000_right.npz",
+      "sha256": "f624c381bf22f3e869a8c8a7df92abd5516d562710aec9c08caf5559acf56447"
+    },
+    {
+      "file": "data/eeg/motor_session01/trial_001_left.npz",
+      "sha256": "7c82e779d51dc0e9c8e63ddc75648a763f98bd780ef8cc093808d386ff43c0bf"
+    },
+    {
+      "file": "data/eeg/motor_session01/trial_002_rest.npz",
+      "sha256": "39a7df816372b3820f199b33e2cbe69a8a0a0bbf264affb3ef5769a4fa639e41"
+    },
+    {
+      "file": "data/eeg/motor_session01/trial_003_right.npz",
+      "sha256": "7309de5ad30a184c7dfc8a2679ac1896ac7741d06b59e4ff7185e71cecc4cdfe"
+    },
+    {
+      "file": "data/eeg/motor_session01/trial_004_rest.npz",
+      "sha256": "cb77cf693f1c094b8d8a3bb0fcbfcb54b5ac7c58afe9b868297baa8162e1a2e8"
+    },
+    {
+      "file": "data/eeg/motor_session01/trial_005_left.npz",
+      "sha256": "7872985f0fde9be46255c6af1fccafe10698cc0b3b0ff8114ff4be65c7f0a5db"
+    },
+    {
+      "file": "data/eeg/motor_session01/trial_006_right.npz",
+      "sha256": "7e5c911f8040cd8d4619f504962a4baabb606c0d95752190641fac208090ab0a"
+    },
+    {
+      "file": "data/eeg/motor_session01/trial_007_left.npz",
+      "sha256": "3b2969c049e33e5b463a6834aa4d4233aaad423bab6dbf24b0caebf76e6f2d26"
+    },
+    {
+      "file": "data/eeg/motor_session01/trial_008_rest.npz",
+      "sha256": "33c5522ec566e5f547e0d3ea54d91c5184213f727471cb15d590e2f3c8527ce3"
+    },
+    {
+      "file": "data/eeg/motor_session01/trial_009_left.npz",
+      "sha256": "ee5d4718c81c58184d28a82c5f287b658b4df3d07f48b27379d4f91cdcb82e74"
+    },
+    {
+      "file": "data/eeg/motor_session01/trial_010_right.npz",
+      "sha256": "0d87fa980f45695d742ff2af1f4210ab794a1e32022f32eab741ef80d742c181"
+    },
+    {
+      "file": "data/eeg/motor_session01/trial_011_rest.npz",
+      "sha256": "b610846e5be6e98ef494af17f6aba8adbc783b8729f3971b553e264e69d42ab4"
+    },
+    {
+      "file": "data/eeg/motor_session01/trial_012_rest.npz",
+      "sha256": "e4486bef172afbc165a7055e07afe4faf174ba21fe70ef169050e111e9759622"
+    },
+    {
+      "file": "data/eeg/motor_session01/trial_013_left.npz",
+      "sha256": "1a0e345cabaf742d023db8ec178feb5453853943c6d39b78dfb795ffca601862"
+    },
+    {
+      "file": "data/eeg/motor_session01/trial_014_right.npz",
+      "sha256": "57951b2f0a434012dc5ec78d18b00e474617f4ccb5bce9ca4409ed68100f3703"
+    },
+    {
+      "file": "data/eeg/motor_session01/trial_015_rest.npz",
+      "sha256": "63a59dfbb452dcf6485b53f14c0f15dc82bf293d976fe2a27ddb0c6615d0e3a3"
+    },
+    {
+      "file": "data/eeg/motor_session01/trial_016_right.npz",
+      "sha256": "da17f21497a878171857ca72d61d9a46d5e6965b5bc058cb97a40a34c274723f"
+    },
+    {
+      "file": "data/eeg/motor_session01/trial_017_left.npz",
+      "sha256": "0b8bdf00ecbe64708d4d2fe37c4be69458fefb26f712d0947bd59c91b73d1db1"
+    },
+    {
+      "file": "data/eeg/motor_session01/trial_018_left.npz",
+      "sha256": "bbcdae28486d2635c57360e6141f9578bf5175343ca3c7b8b6d744a7a3455d3e"
+    },
+    {
+      "file": "data/eeg/motor_session01/trial_019_right.npz",
+      "sha256": "a66ecd9e97d0ee60623919f30adcb058a661a92f58493d54203b8df34cd57e9c"
+    },
+    {
+      "file": "data/eeg/motor_session01/trial_020_rest.npz",
+      "sha256": "944c8cd122fa3b2c756083a73e2ac97e925d2a844cf64e72b93a563f5147b5d1"
+    },
+    {
+      "file": "data/eeg/motor_session01/trial_021_left.npz",
+      "sha256": "5d94b6098e620b6363bc40ab0ff5de1a278e223057f64609ddd19524a906947c"
+    },
+    {
+      "file": "data/eeg/motor_session01/trial_022_rest.npz",
+      "sha256": "817e379122ee1fa76ecb05aa08643047149f25fdf3fd717a8a180391e7bcf992"
+    },
+    {
+      "file": "data/eeg/motor_session01/trial_023_right.npz",
+      "sha256": "696c87fa24c587f74e0741fd32a7d61d46f4369a1e0c2f40aa8e04e2c0773555"
+    },
+    {
+      "file": "data/eeg/motor_session01/trial_024_right.npz",
+      "sha256": "f4dee84a2dcb80dbf9faf198adc54a3208f5f2196a8c1e398de265006ff8388b"
+    },
+    {
+      "file": "data/eeg/motor_session01/trial_025_rest.npz",
+      "sha256": "9d350b6096cd7a7853c6870f642372cbc65f36f41ebfa1abbec446465427b18f"
+    },
+    {
+      "file": "data/eeg/motor_session01/trial_026_left.npz",
+      "sha256": "2b7d45a6b382f73d5d1b9ba5ef6bc3b1fa0812c5f80215056ad8619e28df0b86"
+    },
+    {
+      "file": "data/eeg/motor_session01/trial_027_left.npz",
+      "sha256": "5abf8245ad39f823e1b626c58e213bdffbbc846243a81dc3accf1a1bfa5c5070"
+    },
+    {
+      "file": "data/eeg/motor_session01/trial_028_rest.npz",
+      "sha256": "ff21c05c6d70ab47e40059ff8d943f8522548db6edc9ce8cd22470b33894daf3"
+    },
+    {
+      "file": "data/eeg/motor_session01/trial_029_right.npz",
+      "sha256": "c5bca9e4d627419a1a2df2fd6ad0d1570d7b41b8be06b973d6c00505a45586e8"
+    },
+    {
+      "file": "data/eeg/motor_session01/trial_030_right.npz",
+      "sha256": "0f01cb91c6099b3b7a89fbbdc8b1b83e3f92e113556b8bafb860bb808b0e5cd7"
+    },
+    {
+      "file": "data/eeg/motor_session01/trial_031_left.npz",
+      "sha256": "ec741d65e29d5bc9ef49182e881c90bf48f42fbac2a104da4f3df90264193c2d"
+    },
+    {
+      "file": "data/eeg/motor_session01/trial_032_rest.npz",
+      "sha256": "a76e0d488c37b4260d79f8301fc92de5af621f0d93bd66f083d504b46b86281a"
+    },
+    {
+      "file": "data/eeg/motor_session01/trial_033_right.npz",
+      "sha256": "d41a394680bc0bc09738f40f5f5c448ab6979a2f89ce136e32db111ebb0cfc56"
+    },
+    {
+      "file": "data/eeg/motor_session01/trial_034_rest.npz",
+      "sha256": "595cfa902ed1e55958397f0821cbf89cfd1f02fa4396498355cb3de00dbca32c"
+    },
+    {
+      "file": "data/eeg/motor_session01/trial_035_left.npz",
+      "sha256": "22fc670f4b37780ccd201699618ed9257502d24c4e88b0367842ee90120835ad"
+    },
+    {
+      "file": "data/eeg/motor_session01/trial_036_left.npz",
+      "sha256": "50445c7d86228c639c8ab75b68467e3293991501a34e07114b343c976c651604"
+    },
+    {
+      "file": "data/eeg/motor_session01/trial_037_right.npz",
+      "sha256": "4c8d704095b3f3f9005922eaf35ca6a635a4bd962ae43a71ef8866afcf79a717"
+    },
+    {
+      "file": "data/eeg/motor_session01/trial_038_rest.npz",
+      "sha256": "68272130394c195a8a567d081178a59b123fe2f6c847249564faa445d01502ca"
+    },
+    {
+      "file": "data/eeg/motor_session01/trial_039_left.npz",
+      "sha256": "df35589d628f2a77785aa3b226063f5c807e9742ec6ae1fe4d045f7dc823e063"
+    },
+    {
+      "file": "data/eeg/motor_session01/trial_040_rest.npz",
+      "sha256": "5b39dcc7f6edef10687339a667d708834f5718804a2195c5eb66f371c411a8fe"
+    },
+    {
+      "file": "data/eeg/motor_session01/trial_041_right.npz",
+      "sha256": "e223cfecbfa62022d726c7f2efe1317b5c386fdc5b86bec2aef0b44ea7185c0c"
+    },
+    {
+      "file": "data/eeg/motor_session01/trial_042_right.npz",
+      "sha256": "342599f8ff6b60e3b7f9ff1050c9829591b7a9b0a3372d7ea686bb893840cbe5"
+    },
+    {
+      "file": "data/eeg/motor_session01/trial_043_rest.npz",
+      "sha256": "1782aa3414f9aaf85af703ea64c05d0b6e63815f2f8ac9c44a3ce57f3e5ec0e9"
+    },
+    {
+      "file": "data/eeg/motor_session01/trial_044_left.npz",
+      "sha256": "d0868a38a9ddee27a4c30cbf3b46d7d41243f888eab8dfcacaa6b44cfc95a7e7"
+    },
+    {
+      "file": "data/eeg/motor_session01/trial_045_left.npz",
+      "sha256": "9776c3e22917543a98f2064fe65a37cecb21fd0e9f3b8f41f9ad3ed1ed5b8103"
+    },
+    {
+      "file": "data/eeg/motor_session01/trial_046_right.npz",
+      "sha256": "de361ba5c371651a6b27e680362e854de4b6016bcd8dbc04ab393e1e0c37a58d"
+    },
+    {
+      "file": "data/eeg/motor_session01/trial_047_rest.npz",
+      "sha256": "cab62859168222707e48d6e2a08ad2c278f9270413d8535b9342af19eecc09a3"
+    },
+    {
+      "file": "data/eeg/motor_session01/trial_048_rest.npz",
+      "sha256": "0965667470a50059a55c2f23b92f855016671bedcfaf7fb09667237965b16e88"
+    },
+    {
+      "file": "data/eeg/motor_session01/trial_049_right.npz",
+      "sha256": "066cd1522fe076a11006216a4a53bf7b9e4637ad906ae166b7869877349f198b"
+    },
+    {
+      "file": "data/eeg/motor_session01/trial_050_left.npz",
+      "sha256": "a686f16636304e36b348edc559a88deeb6a66ba6b70494a2bd7cbdeecedf417b"
+    },
+    {
+      "file": "data/eeg/motor_session01/trial_051_left.npz",
+      "sha256": "c5f1e4955d629b47d3585a5a1fd4f5e5dc3ec5f54e35c6245053386b73f644cc"
+    },
+    {
+      "file": "data/eeg/motor_session01/trial_052_right.npz",
+      "sha256": "02d9ec124343f670764bb2eb441e796ae66c1a8a0f71d54fdb372030ad1fb3f4"
+    },
+    {
+      "file": "data/eeg/motor_session01/trial_053_rest.npz",
+      "sha256": "b2c248932e57939fc2ad46b4df0314a602bdde5c856f088d24842c2a775fa055"
+    },
+    {
+      "file": "data/eeg/motor_session01/trial_054_left.npz",
+      "sha256": "17ba82c681ff04e0c26298159abdc4fde7cba9acc51b8ca7e3a82b7997328776"
+    },
+    {
+      "file": "data/eeg/motor_session01/trial_055_rest.npz",
+      "sha256": "68891e8ab0707bd7063b8a24644ba575fb4add5c9960d2745d3436294b763612"
+    },
+    {
+      "file": "data/eeg/motor_session01/trial_056_right.npz",
+      "sha256": "0bcf73634116d2754bb61735349cab64f1c9a65fb966c659d42059b1c764b437"
+    },
+    {
+      "file": "data/eeg/motor_session01/trial_057_right.npz",
+      "sha256": "d73e9d617e98dfcf8ee705ff268d4734982c2ea70b29501dd885ef7999183f42"
+    },
+    {
+      "file": "data/eeg/motor_session01/trial_058_left.npz",
+      "sha256": "d2651a3ded5cde2b8d8dfb41feca98c9e277a995600e7b0193954e806e40fa2f"
+    },
+    {
+      "file": "data/eeg/motor_session01/trial_059_rest.npz",
+      "sha256": "129677fcc6a4293016063d415975f9a6020fac8d49380ba6c611760d1cd778b4"
+    },
+    {
+      "file": "data/eeg/motor_session01/trial_060_rest.npz",
+      "sha256": "bdffb1610ed31aa185624129675b57e2e93a18bd54367867fb1bd50772acae8a"
+    },
+    {
+      "file": "data/eeg/motor_session01/trial_061_left.npz",
+      "sha256": "5229a2fdb00a6cecc05e01e9d8944e9065e030a493adedbaa66896c07d38ebad"
+    },
+    {
+      "file": "data/eeg/motor_session01/trial_062_right.npz",
+      "sha256": "627b73d8e841bf410b5ffc522b4e352738b2900c24718e657db5966a34142bea"
+    },
+    {
+      "file": "data/eeg/motor_session01/trial_063_left.npz",
+      "sha256": "ce4a46ed9d8009388f1a868ebb928870f61993d259bdc04e62dcb6551521c90d"
+    },
+    {
+      "file": "data/eeg/motor_session01/trial_064_right.npz",
+      "sha256": "8acee739978673eb562d1fccf7263af3095fef1339efc6e48531d961f4940c93"
+    },
+    {
+      "file": "data/eeg/motor_session01/trial_065_rest.npz",
+      "sha256": "354d235e910a6a6fc5d005f0eff81581878e8797bf26744d7e7e77ff37acb952"
+    },
+    {
+      "file": "data/eeg/motor_session01/trial_066_right.npz",
+      "sha256": "89992a3f649a3bf7c9e007fd601d7272392562a72980d19334f5c8f955e9c405"
+    },
+    {
+      "file": "data/eeg/motor_session01/trial_067_left.npz",
+      "sha256": "998800896b87e8117ad2a205b9bb313aadfe37d2634c607ee17cb303243bae7d"
+    },
+    {
+      "file": "data/eeg/motor_session01/trial_068_rest.npz",
+      "sha256": "01bfa6f3199b7c4ee19fc651a73fdd10e3c8a13437d98831260d4d0e6effec07"
+    },
+    {
+      "file": "data/eeg/motor_session01/trial_069_right.npz",
+      "sha256": "b732d90066918a97780734654fe4e65c4f567a97781ea31a37e8e559699b3f19"
+    },
+    {
+      "file": "data/eeg/motor_session01/trial_070_rest.npz",
+      "sha256": "08c5226cd38b95f27a95830b70122e0613c6fc245893e9aaa7b02cb1a22ad8a5"
+    },
+    {
+      "file": "data/eeg/motor_session01/trial_071_left.npz",
+      "sha256": "ff097be45740adcea6a139691ebdf690503acea7330a69d9685a6a6b87bcb6f6"
+    },
+    {
+      "file": "data/eeg/motor_session01/trial_072_rest.npz",
+      "sha256": "91af7c4efdf684cbbe7cc9a31a61bef83dffa9f0a00aebd590d7c012804acf01"
+    },
+    {
+      "file": "data/eeg/motor_session01/trial_073_left.npz",
+      "sha256": "2e43247d507179b2d3e46943cf7aa72986e2c0c200015a04f4844d0bbdf0f9a6"
+    },
+    {
+      "file": "data/eeg/motor_session01/trial_074_right.npz",
+      "sha256": "c9809e6d9c903707272b88d94c95076bbf0600125ee1101bd495d04c038651f6"
+    },
+    {
+      "file": "data/eeg/motor_session01/trial_075_right.npz",
+      "sha256": "9210deea067ccf2eda1a547990bd6d43d69d711620c5b9742709b8f7f7007a49"
+    },
+    {
+      "file": "data/eeg/motor_session01/trial_076_left.npz",
+      "sha256": "395fbf245fae9bd7f1cd823c2443b2299c9be4311b005415263bf40d4487f0bf"
+    },
+    {
+      "file": "data/eeg/motor_session01/trial_077_rest.npz",
+      "sha256": "e59e3eb1fd4282acaee9682f4ff4d504eb157e14e63dae1e1b48b4e567a573c5"
+    },
+    {
+      "file": "data/eeg/motor_session01/trial_078_left.npz",
+      "sha256": "13d410f54704dad06b89d477121df2532c0890e7b956767305cc214609e7ada5"
+    },
+    {
+      "file": "data/eeg/motor_session01/trial_079_rest.npz",
+      "sha256": "616e0c3746134406c258ba97ebcff38d3bd6644df25f092cdcae9bc0062ebd1e"
+    },
+    {
+      "file": "data/eeg/motor_session01/trial_080_right.npz",
+      "sha256": "c01f2d519d27f8dd9dccf650f92ac699f8e0eddfdb93a691f22ea8ceb61f7832"
+    },
+    {
+      "file": "data/eeg/motor_session01/trial_081_rest.npz",
+      "sha256": "f46eee84a9a71a064afe1ff1fab418f5f272f4b838b95bae1c2f783b1d42db18"
+    },
+    {
+      "file": "data/eeg/motor_session01/trial_082_left.npz",
+      "sha256": "ebdfb89e0e3272839c658add1a2b279dcca63f6a7669d830698b0e70084ab556"
+    },
+    {
+      "file": "data/eeg/motor_session01/trial_083_right.npz",
+      "sha256": "4c6739c264bbe60f57a56b2f77b63c410aa8f178970d2057ce73b4f06626c73f"
+    },
+    {
+      "file": "data/eeg/motor_session01/trial_084_right.npz",
+      "sha256": "3287814e96228adc559385eb51f26957ac8c68887ef91623f13eb83abad9b089"
+    },
+    {
+      "file": "data/eeg/motor_session01/trial_085_left.npz",
+      "sha256": "3aff7b5ecbaf6b18e1c71ec6945526904f829941ee48bfe569fecfd41cbc563a"
+    },
+    {
+      "file": "data/eeg/motor_session01/trial_086_rest.npz",
+      "sha256": "fde0697dafc15b8259865dbd0673c55a5f230d82e97a65a9ac41d163cb99ec8b"
+    },
+    {
+      "file": "data/eeg/motor_session01/trial_087_rest.npz",
+      "sha256": "b7499ba322334772331ce9510f9a843bcbace699a269c1944ec74ad0e5efe051"
+    },
+    {
+      "file": "data/eeg/motor_session01/trial_088_left.npz",
+      "sha256": "c7a9ecd0cf2897238864f797cc52bc79027a6ad4924b6493fe910cf644b06c06"
+    },
+    {
+      "file": "data/eeg/motor_session01/trial_089_right.npz",
+      "sha256": "3fd83a54e19d7daf85ff4756474372c971a4b8f4485d16c447b3bfdd8a1e5f31"
+    },
+    {
+      "file": "data/eeg/motor_session02/trial_000_right.npz",
+      "sha256": "a71d8519212a50805479a6b2af46bf8696ab391c9f48d5aa529c19e3339f0d51"
+    },
+    {
+      "file": "data/eeg/motor_session02/trial_001_rest.npz",
+      "sha256": "ea79dab3fef80bf2d17e5ab228b7bca3ce17455f14a13b82cfb1aa53d8fc9013"
+    },
+    {
+      "file": "data/eeg/motor_session02/trial_002_left.npz",
+      "sha256": "0ffd76b4cb72182667f2bac27d207f4c0fc5e9f7982dd6724173936df61703b5"
+    },
+    {
+      "file": "data/eeg/motor_session02/trial_003_rest.npz",
+      "sha256": "637e405a08b9cf5291638927d60d4c298a89efd1eb3559748f9986486400ded8"
+    },
+    {
+      "file": "data/eeg/motor_session02/trial_004_right.npz",
+      "sha256": "c0ab0c228da2bc690c234e14090b3f8d3c0e5c41991b9e3e3452c6e70ff169cc"
+    },
+    {
+      "file": "data/eeg/motor_session02/trial_005_left.npz",
+      "sha256": "2dc08afa29500ca1b224f3d9628f62272e8488249703725958373fb1f5f30318"
+    },
+    {
+      "file": "data/eeg/motor_session02/trial_006_left.npz",
+      "sha256": "2fccd38111a3e6c8ffaca84b14a53d62d206d84d7664677b5a9a5df56d38ca63"
+    },
+    {
+      "file": "data/eeg/motor_session02/trial_007_right.npz",
+      "sha256": "ace80c603935a52dd88b6d91354857b85e9856d0faee5b2b59ffd2c4ba68e44d"
+    },
+    {
+      "file": "data/eeg/motor_session02/trial_008_rest.npz",
+      "sha256": "83e1cba89cef0f2091a168831b6d215e9f35ab921ce25aef35a19a786dc2a1e4"
+    },
+    {
+      "file": "data/eeg/motor_session02/trial_009_rest.npz",
+      "sha256": "4f17e3c3bebf409fe5631ea61b4775f69bf6de9ac9f9ca958f6484b5f48c8dd1"
+    },
+    {
+      "file": "data/eeg/motor_session02/trial_010_right.npz",
+      "sha256": "95b7c2f093a6349e03c9f8db78fb4d57c6f02e71f0d0e35ffbb3368cb1f71a06"
+    },
+    {
+      "file": "data/eeg/motor_session02/trial_011_left.npz",
+      "sha256": "cca035a40666a26e380795578f8cba7fdaccafb0ac50fa96e9e35159cd8eb3c0"
+    },
+    {
+      "file": "data/eeg/motor_session02/trial_012_right.npz",
+      "sha256": "9b4cfa9c8b842d65526046fbaeb2b4420a0d351c15b19294743d75b6e4a5e90c"
+    },
+    {
+      "file": "data/eeg/motor_session02/trial_013_left.npz",
+      "sha256": "93e9cdb51a3d42611b3fbd5e8a7b3a9ae836fa9e10a4fd6422c7848d84cc3099"
+    },
+    {
+      "file": "data/eeg/motor_session02/trial_014_rest.npz",
+      "sha256": "7637be6358bf227d38641b197ee9ffd910f5d8f2dcba27a0ca91b07fce683590"
+    },
+    {
+      "file": "data/eeg/motor_session02/trial_015_rest.npz",
+      "sha256": "86a7f82acf9a0450666779ce115cf7c84ead049a38778ad4d48a1ab0370bae84"
+    },
+    {
+      "file": "data/eeg/motor_session02/trial_016_left.npz",
+      "sha256": "4dd56b8d83131bb467df6553474ba404f2aa892c07d7d5ae1a423b11afb55ac2"
+    },
+    {
+      "file": "data/eeg/motor_session02/trial_017_right.npz",
+      "sha256": "65e084e81d34ed555dce9c8c40f55266d6c01277d7baf76dd79f524f945defe1"
+    },
+    {
+      "file": "data/eeg/motor_session02/trial_018_right.npz",
+      "sha256": "9d25e1e5b0b33cfd3eaa86706a71fcac675737ca330ae46a3afc92a981d6ddfc"
+    },
+    {
+      "file": "data/eeg/motor_session02/trial_019_left.npz",
+      "sha256": "904740e8d6b53dac8140e9dbd2bf07b351bdda0547cd10b712ab841d196ecc57"
+    },
+    {
+      "file": "data/eeg/motor_session02/trial_020_rest.npz",
+      "sha256": "11a2d44dc50b438e26c0b84fcf9c001c814cc028caa66db31301ca4024cc0ab3"
+    },
+    {
+      "file": "data/eeg/motor_session02/trial_021_rest.npz",
+      "sha256": "d4a0730daf376a3f01a71e4d855cc4a4b0b5194bab198ca6eddd32caa6f2763b"
+    },
+    {
+      "file": "data/eeg/motor_session02/trial_022_right.npz",
+      "sha256": "070731ed057c08eb50601a13bd2ed48b390ed831e2567f0203875ed45cdf67c1"
+    },
+    {
+      "file": "data/eeg/motor_session02/trial_023_left.npz",
+      "sha256": "38874c873e806f58b3b31c2f7176461b61be9c5313ad494fbc87a4196335ec34"
+    },
+    {
+      "file": "data/eeg/motor_session02/trial_024_right.npz",
+      "sha256": "8c297363dbffe6a4255a50fb66f691e860c753aabfd449e383ed406958cf167e"
+    },
+    {
+      "file": "data/eeg/motor_session02/trial_025_rest.npz",
+      "sha256": "a5d95d6a4b259d3692f189cd87a96e9e98ab1aff5b931b7c9d6882b90523e25a"
+    },
+    {
+      "file": "data/eeg/motor_session02/trial_026_left.npz",
+      "sha256": "ac9a2d1ceb3958d62c83c32852d3e164703b04ca26e3b002bf4b492b97dcfa79"
+    },
+    {
+      "file": "data/eeg/motor_session02/trial_027_right.npz",
+      "sha256": "84135442600f48fdb24bea78b6e00b481d6cf2ace6c0a523ac463ad5f5d8a007"
+    },
+    {
+      "file": "data/eeg/motor_session02/trial_028_rest.npz",
+      "sha256": "0a36492e057c2e96fbfd9d52797d8402374d988ba563639783184f816befaacd"
+    },
+    {
+      "file": "data/eeg/motor_session02/trial_029_left.npz",
+      "sha256": "0a6a499e75dd15a8a54f0710464cbd14f863f9f5c1271e0a2d6f3f94fd566e2b"
+    },
+    {
+      "file": "data/eeg/motor_session02/trial_030_rest.npz",
+      "sha256": "46ab7037724f0c5f1d8d4c049556da416677c40fd5f864369fd8607525dc4532"
+    },
+    {
+      "file": "data/eeg/motor_session02/trial_031_right.npz",
+      "sha256": "5a4084e70fa38652db2e1b15d1bd7527ccb254ceeb33fd0c1f65527c20431d9d"
+    },
+    {
+      "file": "data/eeg/motor_session02/trial_032_left.npz",
+      "sha256": "ff835b1bf09df5dc01ccd0b439f50f629027f5bebfd5ea09bb3c274721cdaf35"
+    },
+    {
+      "file": "data/eeg/motor_session02/trial_033_right.npz",
+      "sha256": "f3de5f45abd491f2e52fadfe13746775f7ca4bd8b2b6d481682b142f3691f884"
+    },
+    {
+      "file": "data/eeg/motor_session02/trial_034_rest.npz",
+      "sha256": "a5a4160437e6d06b19f7206584bb1dc56f87032f10ef22be783b1f7d6adcb81e"
+    },
+    {
+      "file": "data/eeg/motor_session02/trial_035_left.npz",
+      "sha256": "8b645a41fdd3a092603f2256548b08255890cf6a723f51810eba951d3138b511"
+    },
+    {
+      "file": "data/eeg/motor_session02/trial_036_rest.npz",
+      "sha256": "2b92b1e8a7478fb6a87e9db9d680ccc2dbfde4fda7a359dad8c0b96c3d40a81d"
+    },
+    {
+      "file": "data/eeg/motor_session02/trial_037_left.npz",
+      "sha256": "90d4688d256a14f8caff0cd4b072cd3ff933f10bb8afdb3620e8106b81679f8b"
+    },
+    {
+      "file": "data/eeg/motor_session02/trial_038_right.npz",
+      "sha256": "18e045181f1d206ae6a7c57d2e41a98fe6c4ecd35d17010c30fec73c4ca9f2a4"
+    },
+    {
+      "file": "data/eeg/motor_session02/trial_039_rest.npz",
+      "sha256": "e187e4495c04f29a45b9a2c842b9bb35b003895149e8beb2495a1069a6ca921b"
+    },
+    {
+      "file": "data/eeg/motor_session02/trial_040_left.npz",
+      "sha256": "c7b95aceeaa41d55f368521f4c6510a0aeef0fdfa6894d3527aaf4f2333c845c"
+    },
+    {
+      "file": "data/eeg/motor_session02/trial_041_right.npz",
+      "sha256": "862f9f615f79c0fc6dc3f43a8116e9b0b7675855c0ce8a4cedec6dbeee574f3a"
+    },
+    {
+      "file": "data/eeg/motor_session02/trial_042_rest.npz",
+      "sha256": "f44b744c4d366fca26d192597dcfbf516e439f8c93677ac281454fa33be2da54"
+    },
+    {
+      "file": "data/eeg/motor_session02/trial_043_right.npz",
+      "sha256": "bef9632a07cdbbc7dfade353dee16ca89fea55e69bb24d54d5800750c984ff2d"
+    },
+    {
+      "file": "data/eeg/motor_session02/trial_044_left.npz",
+      "sha256": "b4fd94b1b5c535b106dd3157c87e837185fba611734bdcab8daaad060e0db794"
+    },
+    {
+      "file": "data/eeg/motor_session02/trial_045_right.npz",
+      "sha256": "31d0b3be2ea7c9d37c3e8d0f5d8fc2325e712b3f86c1575083bbe60392a6450d"
+    },
+    {
+      "file": "data/eeg/motor_session02/trial_046_rest.npz",
+      "sha256": "20b0e96dc6aca0bb29f0d633ffa67dd092a05114eb780cfd0a1e78b402758735"
+    },
+    {
+      "file": "data/eeg/motor_session02/trial_047_left.npz",
+      "sha256": "d1a0f203da3140a3ab43ee7ad63835c2b9b7c60cf664cf740dc34001093ee361"
+    },
+    {
+      "file": "data/eeg/motor_session02/trial_048_rest.npz",
+      "sha256": "88c84f632bebf287c6bb57ba5b3acb646f28c429b47f7f1ef9155c77c2c052c3"
+    },
+    {
+      "file": "data/eeg/motor_session02/trial_049_left.npz",
+      "sha256": "d56c4e9523049eeea728f300d0cdecb3a4e28736277b629b4bc1a393597ddb37"
+    },
+    {
+      "file": "data/eeg/motor_session02/trial_050_right.npz",
+      "sha256": "f238620cc6b1061899a91ffd6b7f6239210c6d95915af8c36579096bcf7c5904"
+    },
+    {
+      "file": "data/eeg/motor_session02/trial_051_rest.npz",
+      "sha256": "dabc0d88687de0bfa2712f55f2b5c90cc8c16e8566d1975607c9cde4ea268a9b"
+    },
+    {
+      "file": "data/eeg/motor_session02/trial_052_left.npz",
+      "sha256": "80b05803dda9be73b37b7bf91cd032049f6804efed8c351ebbca213940e5ca03"
+    },
+    {
+      "file": "data/eeg/motor_session02/trial_053_right.npz",
+      "sha256": "3d3847ec96604ae9dfcb3ac6ba02e1d451a5ac4f911f641b1b9480f42bedfd37"
+    },
+    {
+      "file": "data/eeg/motor_session02/trial_054_right.npz",
+      "sha256": "57239b6d27a42d54996fea07df73951e550fbdd6ea5747293b1e82eea571a439"
+    },
+    {
+      "file": "data/eeg/motor_session02/trial_055_left.npz",
+      "sha256": "34ba31a119ac7e11bb3a79674151c10df903782ed1d62ab74e5922238b61ff8a"
+    },
+    {
+      "file": "data/eeg/motor_session02/trial_056_rest.npz",
+      "sha256": "4ba232e496e93b585f0d73d250e6b52f7726e4fa8ee9cdd859f1ea7598e4e247"
+    },
+    {
+      "file": "data/eeg/motor_session02/trial_057_right.npz",
+      "sha256": "2eb9884d76ae9d7800bb427ea04952e8fbb42492e7fb721872d8ccf7fac503a5"
+    },
+    {
+      "file": "data/eeg/motor_session02/trial_058_left.npz",
+      "sha256": "e957c286aaaf78568e633be9e51ce892c35c0fd7cec4632dc7c8f37cb92b9c32"
+    },
+    {
+      "file": "data/eeg/motor_session02/trial_059_rest.npz",
+      "sha256": "290b39c43fe2b49db29c47c903a14b88c8396749d5c92216eceb615ab004a135"
+    },
+    {
+      "file": "data/eeg/motor_session02/trial_060_right.npz",
+      "sha256": "c2a9f3517ac078f1b4ccc4247837d18497d34eeed5942ddacab81aa3a162bc08"
+    },
+    {
+      "file": "data/eeg/motor_session02/trial_061_left.npz",
+      "sha256": "ef8f4857ed96438d17b6b6e88fc28e38b94272799c36a303ae0c1b9d02ccec17"
+    },
+    {
+      "file": "data/eeg/motor_session02/trial_062_rest.npz",
+      "sha256": "ed49c0821babf9db2f8185beb27d5c555a5c4d34e13d1cacb99b2b6144a17d65"
+    },
+    {
+      "file": "data/eeg/motor_session02/trial_063_left.npz",
+      "sha256": "1b64bfc1a784644962b7ce792459ddc48e33384e2fd99df325518c45a445ed02"
+    },
+    {
+      "file": "data/eeg/motor_session02/trial_064_rest.npz",
+      "sha256": "d51fda715a7f951b1ff569f2146cc118fd1ed8c8f07e40325ae37b1d7e4efcb0"
+    },
+    {
+      "file": "data/eeg/motor_session02/trial_065_right.npz",
+      "sha256": "af3c28c125e371c318c2b460dd47c9a1d6f3e0c1b3c78a2a3d5352dc557996ab"
+    },
+    {
+      "file": "data/eeg/motor_session02/trial_066_rest.npz",
+      "sha256": "7fe266beaf24e0e29d2e27777a6d50b94ad9440c31470661b9c469114d969410"
+    },
+    {
+      "file": "data/eeg/motor_session02/trial_067_left.npz",
+      "sha256": "933c15eeb260a5c33baf75ba107cdf399be485a93d82f218a7fa0c15be5d0c43"
+    },
+    {
+      "file": "data/eeg/motor_session02/trial_068_right.npz",
+      "sha256": "69208b49cca253db6961fa5bb60a85b41034e45c22dc9869aa22b8168c53bedd"
+    },
+    {
+      "file": "data/eeg/motor_session02/trial_069_rest.npz",
+      "sha256": "0f37de4cefad9b308aa74d4c93a6ffbfbca9dfc2adc13ce11937d0e904edf949"
+    },
+    {
+      "file": "data/eeg/motor_session02/trial_070_right.npz",
+      "sha256": "2915afde621483633e6c632be14c208dacb5eb645ea18327ddc3ce95fff72113"
+    },
+    {
+      "file": "data/eeg/motor_session02/trial_071_left.npz",
+      "sha256": "1db303068170e3c169bade3b5569e650e94429569084223b5017f21c9da9a7d5"
+    },
+    {
+      "file": "data/eeg/motor_session02/trial_072_rest.npz",
+      "sha256": "6c10c878baa262724cb4696abccd550d6b636f7344391da689b6be032ee695ad"
+    },
+    {
+      "file": "data/eeg/motor_session02/trial_073_left.npz",
+      "sha256": "ecbf249c3010d210ebcd66d6af27236aa7d92318967ded752593bd71ef49307e"
+    },
+    {
+      "file": "data/eeg/motor_session02/trial_074_right.npz",
+      "sha256": "acc7df80dc2d894f0734698ee053184b3c52814253ff08cc225b3d4a16206d31"
+    },
+    {
+      "file": "data/eeg/motor_session02/trial_075_right.npz",
+      "sha256": "db84982820bdfb8bd7d059ca0414ab95d66f6ae33a7d248f67606164e966a54f"
+    },
+    {
+      "file": "data/eeg/motor_session02/trial_076_rest.npz",
+      "sha256": "eb286985d1e1fda5481b1f4a5a340c5a045850bf1c7687564c9fb46d18c07331"
+    },
+    {
+      "file": "data/eeg/motor_session02/trial_077_left.npz",
+      "sha256": "8a5fb49c06bd26d2cc8da724e83644ab125d0b9b1ae847f48b7ffa358d8c98f3"
+    },
+    {
+      "file": "data/eeg/motor_session02/trial_078_rest.npz",
+      "sha256": "dfca318a9740e83b96636854aef08a4dbf5e946842416f877916180d2dbeba3c"
+    },
+    {
+      "file": "data/eeg/motor_session02/trial_079_right.npz",
+      "sha256": "f37424281eea3d9b8b9deb043684548cf65e577dfb2a14a791caf0f0f2ce88c5"
+    },
+    {
+      "file": "data/eeg/motor_session02/trial_080_left.npz",
+      "sha256": "93ad3862ec7ce43e25309da8e0e16735ea44deb9c0e9c4accb1acb0a57a1d898"
+    },
+    {
+      "file": "data/eeg/motor_session02/trial_081_right.npz",
+      "sha256": "74e34d5c012595d30585e87f490e12a5bb32e60e9aa46ce66815b14d2c8b1e97"
+    },
+    {
+      "file": "data/eeg/motor_session02/trial_082_rest.npz",
+      "sha256": "66d568c697167c583498d15700252ff90c5b9a8eb769d0defc1e1b1895d3fbc3"
+    },
+    {
+      "file": "data/eeg/motor_session02/trial_083_left.npz",
+      "sha256": "b083d06ac897256b02282eb0abce1514000e1d359f92ee37003757d258d064e3"
+    },
+    {
+      "file": "data/eeg/motor_session02/trial_084_left.npz",
+      "sha256": "ba0fef19c64255174c9bbc5ef973335331f7cf4ea032239977f142074cfbddfd"
+    },
+    {
+      "file": "data/eeg/motor_session02/trial_085_rest.npz",
+      "sha256": "c4757432f7a53b8035961c35803d478a12cb30d6678ba508bb558cd548b3dfe8"
+    },
+    {
+      "file": "data/eeg/motor_session02/trial_086_right.npz",
+      "sha256": "310be61638fb65f7b8932b81b591a61aeaac72c6241e70d67551e977fba938ab"
+    },
+    {
+      "file": "data/eeg/motor_session02/trial_087_rest.npz",
+      "sha256": "aad3bcb4eeae193d895bc8688fb448805669b81a9e02503069a5a64fdb607494"
+    },
+    {
+      "file": "data/eeg/motor_session02/trial_088_right.npz",
+      "sha256": "2cec907ee891e2d7e594f41f3387ad99f77cca3e01c99d04269660929e20cd1d"
+    },
+    {
+      "file": "data/eeg/motor_session02/trial_089_left.npz",
+      "sha256": "6d8621d01218ae1ef0c65eb18bd0741867c106f477f5eb0fe709e29097da9fb3"
+    }
+  ]
+}

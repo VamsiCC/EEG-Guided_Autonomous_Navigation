@@ -1,0 +1,5 @@
+-r requirements-eeg-analysis.txt
+pyriemann>=0.10
+torch>=2.6
+# Matches the architecture/parameter names in PierreGtch's 2023 checkpoint.
+braindecode==0.7
