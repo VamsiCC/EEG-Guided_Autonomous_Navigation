@@ -1,5 +1,7 @@
 __pycache__/
 .pytest_cache/
 .venv/
+.venv-hand/
 data/eeg/
 models/eeg/
+models/hand_drive/

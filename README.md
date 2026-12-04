@@ -13,6 +13,8 @@ The EEG workflow is in [`src/eeg`](src/eeg).
   and implementation notes.
 - [December 17 demo work plan](docs/demo_plan.md): today's recording commands,
   offline analysis, fresh validation, and integration milestones.
+- [Webcam hand-drive backup](docs/hand_drive.md) for manual TurtleBot control
+  with a thumb–index pinch.
 - [December 3 model comparison](docs/eeg_results_2026-12-03.md): results from
   the existing C3/C4 data and what they imply for the next collection.
 - [External model review and tests](docs/external_models_review.md): neuromotion,

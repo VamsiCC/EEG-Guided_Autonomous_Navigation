@@ -28,6 +28,7 @@ established a useful decoder, so the new-data checkpoint remains the priority.
 This is a work schedule, not a guarantee that motor imagery will become
 decodable. Keep a clearly labeled manual-input mode for testing the robot
 interface independently while EEG work continues.
+Rehearse manual driving with the [webcam hand-drive backup](hand_drive.md).
 
 Proposed project targets to agree with the team: at least 80% balanced
 direction accuracy on a fresh recording with at least 30 accepted trials per
