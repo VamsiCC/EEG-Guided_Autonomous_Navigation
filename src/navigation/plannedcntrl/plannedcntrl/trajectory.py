@@ -395,12 +395,14 @@ def plan_trajectory(obstacles_base, robot_pose, mode='bezier', plot=True,
             raise ValueError('select left or right with two distinct forward cones')
         left = cone_side == 'left'
         x, y = pair[0 if left else 1]
-        margin = SAFETY * OBSTACLE_RADIUS + tracking_offset
-        if x - margin <= tracking_offset:
+        # Allow 2 cm for corner rounding beyond the checked clearance.
+        margin = OBSTACLE_RADIUS + tracking_offset + 0.02
+        half_span = margin / 2
+        if x - half_span <= tracking_offset:
             raise ValueError('selected cone is too close for a forward approach')
         outside = y + (margin if left else -margin)
-        route = [start, to_odom((x - margin, outside)),
-                 to_odom((x + margin, outside)), to_odom((x + 2 * margin, y))]
+        route = [start, to_odom((x - half_span, outside)),
+                 to_odom((x + half_span, outside)), to_odom((x + half_span + margin, y))]
 
     vertices = avoid_obstacles(route, obstacles)
     raw = vertices

@@ -17,8 +17,8 @@ def test_passes_outside_selected_cone(side, sign, mode):
     points = [(y - 2, 3 - x) for _, x, y, _, _ in timed]
     cone_x, cone_y = cones[1 if side == 'left' else 0]
     at_cone = min(points, key=lambda point: abs(point[0] - cone_x))
-    assert sign * (at_cone[1] - cone_y) >= OBSTACLE_RADIUS
-    assert points[-1][0] > cone_x
+    assert OBSTACLE_RADIUS <= sign * (at_cone[1] - cone_y) <= 0.48
+    assert 0 < points[-1][0] - cone_x < 0.72
     assert points[-1][1] == pytest.approx(cone_y)
     assert path_clearance(points, cones) >= OBSTACLE_RADIUS + 0.1
     assert timed[-1][-1] == 0
