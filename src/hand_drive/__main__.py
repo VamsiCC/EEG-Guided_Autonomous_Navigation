@@ -36,10 +36,6 @@ def run_camera(args):
         camera.set(cv2.CAP_PROP_FRAME_WIDTH, 640)
         camera.set(cv2.CAP_PROP_FRAME_HEIGHT, 480)
         client = None
-        if args.send:
-            client = stack.enter_context(socket.create_connection((HOST, args.port), timeout=2))
-            client.setblocking(False)
-
         cv2.namedWindow(window)
         stack.callback(cv2.destroyAllWindows)
         last_video_ms = -1
@@ -69,7 +65,16 @@ def run_camera(args):
                 control.enabled = not control.enabled
                 control.reset()
                 motion = STOP
-            if client is not None:
+            if args.send:
+                if client is None:
+                    # Window creation and first inference can exceed the link timeout.
+                    # Connect once a frame is ready, starting with a stopped command.
+                    client = stack.enter_context(
+                        socket.create_connection((HOST, args.port), timeout=2)
+                    )
+                    client.setblocking(False)
+                    control.reset()
+                    motion = STOP
                 reply(client, motion if time.monotonic() - frame_time < MAX_FRAME_AGE else STOP)
 
 

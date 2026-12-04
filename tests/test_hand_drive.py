@@ -85,3 +85,47 @@ def test_lidar_clearance_includes_reverse_and_turning():
     assert not sector_clear(scan, forward)
     scan.ranges = [math.inf] * 180
     assert not sector_clear(scan, turn)
+
+
+def test_camera_waits_for_first_frame_before_connecting(monkeypatch, tmp_path):
+    """Slow window/inference startup must complete before the poll timeout starts."""
+    import sys
+    from unittest.mock import MagicMock
+
+    from src.hand_drive import __main__ as camera_app
+
+    frame_ready = False
+    tracker = MagicMock()
+    tracker.__enter__.return_value = tracker
+    tracker.detect_for_video.return_value.hand_landmarks = []
+    cv2 = MagicMock()
+    cv2.VideoCapture.return_value.read.return_value = (
+        True, SimpleNamespace(shape=(480, 640, 3)),
+    )
+    cv2.flip.side_effect = lambda frame, _: frame
+    cv2.getWindowProperty.return_value = 1
+
+    def key_after_frame(_):
+        nonlocal frame_ready
+        if frame_ready:
+            return ord("q")
+        frame_ready = True
+        return -1
+
+    cv2.waitKey.side_effect = key_after_frame
+
+    def connect(*args, **kwargs):
+        assert frame_ready, "Connected before startup and first frame completed"
+        return MagicMock()
+
+    mp = MagicMock()
+    mp.tasks.vision.HandLandmarker.create_from_options.return_value = tracker
+    monkeypatch.setitem(sys.modules, "cv2", cv2)
+    monkeypatch.setitem(sys.modules, "mediapipe", mp)
+    monkeypatch.setattr(camera_app.socket, "create_connection", connect)
+    replies = []
+    monkeypatch.setattr(camera_app, "reply", lambda client, motion: replies.append(motion))
+    model = tmp_path / "model.task"
+    model.touch()
+    camera_app.run_camera(SimpleNamespace(model=model, camera=2, send=True, port=10680))
+    assert replies == [STOP]
