@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 
 import math
+import time
 
 import numpy as np
 import rclpy
@@ -8,6 +9,7 @@ import tf2_ros
 import transforms3d.euler as euler
 from geometry_msgs.msg import PoseArray, Twist
 from rclpy.node import Node
+from std_msgs.msg import String
 from std_srvs.srv import Trigger
 
 from plannedcntrl.trajectory import ordered_cone_pair, plan_trajectory, sample_trajectory
@@ -17,6 +19,9 @@ GOAL_TOL = 0.05
 MAX_LINEAR = 0.22
 MAX_ANGULAR = 2.0
 CONTROL_PERIOD = 0.05
+EEG_CONFIRM_TIMEOUT = 15.0
+EEG_ACQUISITION_TIMEOUT = 10.0
+EEG_GOAL_SETTLE_TIMEOUT = 5.0
 
 # Plan once: the cones leave the camera's view as soon as the robot turns.
 SNAPSHOT_FRAMES = 10
@@ -31,9 +36,12 @@ class TurtleBotController(Node):
         self.declare_parameter('path_mode', 'bezier')   # 'straight' or 'bezier'
         self.declare_parameter('cone_side', 'auto')
         side = self.get_parameter('cone_side').value
-        if side not in ('auto', 'left', 'right'):
-            raise ValueError('cone_side must be auto, left or right')
-        self.cone_side = None if side == 'auto' else side
+        if side not in ('auto', 'left', 'right', 'eeg'):
+            raise ValueError('cone_side must be auto, left, right or eeg')
+        self.eeg_mode = side == 'eeg'
+        self.cone_side = side if side in ('left', 'right') else None
+        self.eeg_candidate = None
+        self.eeg_deadline = None
         self.declare_parameter('k1', 1.0)
         self.declare_parameter('k2', 1.0)
         self.declare_parameter('offset_l', OFFSET_L)
@@ -49,6 +57,11 @@ class TurtleBotController(Node):
 
         self.create_subscription(PoseArray, '/cones', self.planning_callback, 10)
         self.create_service(Trigger, 'replan', self.replan_callback)
+        if self.eeg_mode:
+            self.create_subscription(String, '/bci/destination_candidate',
+                                     self.eeg_candidate_callback, 1)
+            self.create_service(Trigger, 'confirm_eeg', self.confirm_eeg_callback)
+            self.get_logger().info('Waiting for an EEG destination candidate.')
         self.timer = self.create_timer(CONTROL_PERIOD, self.control_loop)
 
         self.trajectory = None
@@ -60,6 +73,54 @@ class TurtleBotController(Node):
             f'TurtleBot controller initialized: mode={self.path_mode}, '
             f'k=[{self.k1}, {self.k2}], l={self.offset_l}'
         )
+
+    def expire_eeg_selection(self):
+        if self.eeg_deadline is None or time.monotonic() < self.eeg_deadline:
+            return
+        reason = ('Cone acquisition timed out' if self.cone_side
+                  else 'EEG confirmation timed out')
+        self.reset_eeg_run(reason)
+
+    def eeg_candidate_callback(self, msg):
+        self.expire_eeg_selection()
+        if self.eeg_candidate is not None or self.cone_side is not None:
+            return
+        if msg.data not in ('left', 'right'):
+            self.get_logger().warn(f'Ignoring invalid EEG candidate: {msg.data!r}')
+            return
+        self.eeg_candidate = msg.data
+        self.eeg_deadline = time.monotonic() + EEG_CONFIRM_TIMEOUT
+        self.get_logger().info(
+            f'EEG proposed {msg.data}. Call /confirm_eeg within '
+            f'{EEG_CONFIRM_TIMEOUT:g}s to drive, or /replan to reject.'
+        )
+
+    def confirm_eeg_callback(self, request, response):
+        self.expire_eeg_selection()
+        if self.eeg_candidate is None:
+            response.message = 'No pending EEG candidate to confirm.'
+            return response
+        self.cone_side = self.eeg_candidate
+        self.eeg_candidate = None
+        self.snapshot.clear()
+        self.eeg_deadline = time.monotonic() + EEG_ACQUISITION_TIMEOUT
+        response.success = True
+        response.message = (
+            f'Confirmed {self.cone_side}. Collecting {SNAPSHOT_FRAMES} cone frames.'
+        )
+        self.get_logger().info(response.message)
+        return response
+
+    def reset_eeg_run(self, reason):
+        self.pub.publish(Twist())
+        self.trajectory = None
+        self.t_start = None
+        self.snapshot.clear()
+        self.planned = False
+        self.eeg_candidate = None
+        self.cone_side = None
+        self.eeg_deadline = None
+        self.get_logger().info(f'{reason}. Waiting for a new EEG candidate.')
 
     def robot_pose(self):
         """(x, y, theta) in odom, or None if tf is not up yet."""
@@ -77,11 +138,14 @@ class TurtleBotController(Node):
         )
 
     def control_loop(self):
+        self.expire_eeg_selection()
         if not self.trajectory:
             return
 
         pose = self.robot_pose()
         if pose is None:
+            if self.eeg_mode:
+                self.reset_eeg_run('Odometry transform unavailable during drive')
             return
         x, y, theta = pose
 
@@ -96,6 +160,9 @@ class TurtleBotController(Node):
         ex, ey = xd - a, yd - b
 
         if finished and math.hypot(ex, ey) < GOAL_TOL:
+            if self.eeg_mode:
+                self.reset_eeg_run('Goal reached')
+                return
             self.trajectory = None
             self.pub.publish(Twist())
             self.get_logger().info(
@@ -103,6 +170,10 @@ class TurtleBotController(Node):
                 'ros2 service call /replan '
                 'std_srvs/srv/Trigger'
             )
+            return
+
+        if self.eeg_mode and elapsed > self.trajectory[-1][0] + EEG_GOAL_SETTLE_TIMEOUT:
+            self.reset_eeg_run('Goal tracking timed out')
             return
 
         ux = xd_dot + self.k1 * ex
@@ -123,7 +194,8 @@ class TurtleBotController(Node):
         self.pub.publish(control_cmd)
 
     def planning_callback(self, msg: PoseArray):
-        if self.planned:
+        self.expire_eeg_selection()
+        if self.planned or (self.eeg_mode and self.cone_side is None):
             return
 
         points = [(p.position.x, p.position.y) for p in msg.poses]
@@ -156,6 +228,7 @@ class TurtleBotController(Node):
             self.snapshot.clear()
             return
         self.planned = True
+        self.eeg_deadline = None
         self.t_start = self.get_clock().now()
         self.get_logger().info(
             f'Trajectory: {len(self.trajectory)} points, '
@@ -163,7 +236,12 @@ class TurtleBotController(Node):
         )
 
     def replan_callback(self, request, response):
-        """Plan again from wherever the robot is standing now."""
+        """Re-arm manual planning or cancel the EEG selection or drive."""
+        if self.eeg_mode:
+            self.reset_eeg_run('EEG run canceled')
+            response.success = True
+            response.message = 'Waiting for a new EEG candidate.'
+            return response
         self.pub.publish(Twist())
         self.trajectory = None
         self.t_start = None

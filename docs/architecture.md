@@ -20,13 +20,12 @@ navigation system.
 
 | Imagery label | Intended destination mapping |
 | --- | --- |
-| `left` | Destination A, coordinates to be configured |
-| `right` | Destination B, coordinates to be configured |
+| `left` | Route around the left cone |
+| `right` | Route around the right cone |
 | `rest` | No intended selection; used as a control condition |
 
 The imagery labels are symbolic destination choices, not immediate left/right
-wheel commands. No arbitrary word/thought decoder is implemented. Destination
-coordinates and the confirmation policy remain integration work.
+wheel commands. No arbitrary word/thought decoder is implemented. In EEG mode the controller confirms the choice before planning from the camera detections.
 
 ## 2. Current implementation status
 
@@ -39,8 +38,8 @@ coordinates and the confirmation policy remain integration work.
 | Separate-recording evaluation | Implemented and exercised |
 | Bounded live classification and candidate gate | Implemented; useful intent decoding not established |
 | Optional ROS candidate publisher | Implemented on `/bci/destination_candidate` |
-| Camera-based cone perception and trajectory controller | Existing ROS 2 code, independent of EEG |
-| Confirmed EEG destination → robot goal | Planned; no subscriber/goal adapter is implemented here |
+| Camera-based cone perception and trajectory controller | Implemented in ROS 2 |
+| Confirmed EEG destination → robot goal | Implemented as opt-in `cone_side:=eeg` |
 | Integrated stop/watchdog/arrival state machine | Planned; not implemented by the EEG CLI |
 | Reliable brain-controlled robot demonstration | Not demonstrated by current model results |
 
@@ -67,13 +66,12 @@ flowchart TD
     Q --> P
     P --> C["Agreement gate: one destination candidate"]
     C --> O["JSON output or optional ROS candidate string"]
-    O -.-> S["Planned selection manager and confirmation"]
-    S -.-> N["Planned destination goal adapter"]
-    N -.-> V["TurtleBot navigation and motion control"]
+    O --> S["Controller receives candidate and waits for confirmation"]
+    S --> N["Selected-cone planner"]
+    N --> V["TurtleBot navigation and motion control"]
 ```
 
-The current cone controller is described separately below; it is not already
-connected to the dashed path.
+The cone controller subscribes to EEG candidates when launched with `cone_side:=eeg`.
 
 ## 4. Hardware
 
@@ -365,7 +363,8 @@ a robot confirmation mechanism.
 With `--ros`, the CLI publishes one `std_msgs/msg/String` containing `left` or
 `right` on `/bci/destination_candidate`, after finding a subscriber. It does not
 publish the JSON envelope, timestamps, or a request ID on that topic. The
-navigation adapter must enforce freshness, confirmation, and duplicate handling.
+controller expires a pending candidate 15 seconds after receipt and requires
+explicit confirmation. It accepts one candidate at a time.
 The EEG CLI never publishes `/cmd_vel`.
 
 ## 11. Existing robot software
@@ -391,17 +390,15 @@ commands at a nominal 20 Hz, capped at 0.22 m/s linear and 2.0 rad/s angular.
 | `/cones` | Cone positions consumed by trajectory controller |
 | TF `odom` → `base_link` | Robot pose for planning/tracking |
 | `/cmd_vel` | Velocity command output from the existing controller |
-| `replan` Trigger service | Clears the current plan and re-arms cone collection |
-| `/bci/destination_candidate` | Optional EEG output; not consumed by current navigation code |
+| `replan` Trigger service | Clears the current plan. In EEG mode it cancels and waits for a fresh candidate. |
+| `/bci/destination_candidate` | Optional EEG output consumed in EEG mode |
 
-The controller starts planning after enough cone messages arrive, independently
-of EEG. It must not be treated as an EEG-gated listener. It publishes a zero
-Twist when its goal-reached condition is met and when replanning is requested,
-but does not implement the proposed integrated stop/watchdog policy. In
-particular, its control loop returns on missing TF without an explicit stop
-command at that point.
+In EEG mode, `/confirm_eeg` starts cone collection for the selected side.
+The controller has ten seconds to collect a valid pair snapshot and find a
+route. Arrival, cancellation, and timeout reset the controller to idle.
+See the [README](../README.md#drive-to-an-eeg-selected-cone) for commands.
 
-## 12. Planned selection and navigation integration
+## 12. Proposed session management
 
 A selection manager should own the high-level task. Its required responsibilities
 are to open a deliberate selection interval, accept a fresh candidate only for

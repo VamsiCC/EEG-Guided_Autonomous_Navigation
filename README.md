@@ -38,11 +38,10 @@ with a selection-adjusted permutation test. Install its plotting dependencies
 with `python -m pip install -r requirements-eeg-analysis.txt`. Collection can
 optionally retain pre-cue rest with `--baseline-seconds 2 --rest-seconds 3`.
 
-The existing ROS 2 packages in `src/navigation` implement cone perception and
-trajectory following. They do not currently consume EEG destination candidates.
-The EEG CLI can optionally publish a candidate on `/bci/destination_candidate`
-(`std_msgs/msg/String`, `left` or `right`). Mapping a confirmed candidate to
-actual destination coordinates remains an integration step.
+The ROS 2 navigation packages implement cone perception and trajectory
+following. The EEG CLI can publish a candidate on `/bci/destination_candidate`
+(`std_msgs/msg/String`, `left` or `right`). In EEG mode the controller uses
+the candidate after operator confirmation.
 
 ### Drive around a selected cone
 
@@ -71,3 +70,31 @@ approach is too close or the computed path has insufficient clearance.
 The run uses the initial snapshot. To take a fresh snapshot with the same
 choice, call `ros2 service call /replan std_srvs/srv/Trigger "{}"` in the
 default namespace. Omitting `cone_side` selects the original six-foot goal.
+
+### Drive to an EEG-selected cone
+
+With camera perception and odometry running as above, launch the controller:
+
+```bash
+ros2 run plannedcntrl turtlebot_control --ros-args -p cone_side:=eeg
+```
+
+Use `--ros` with the EEG `predict` command to deliver its candidate, or
+inject one from another terminal for an integration test:
+
+```bash
+ros2 topic pub --once /bci/destination_candidate std_msgs/msg/String "{data: left}"
+```
+
+Check the proposed side in the controller log. Confirm within 15 seconds:
+
+```bash
+ros2 service call /confirm_eeg std_srvs/srv/Trigger "{}"
+```
+
+Confirmation starts a fresh cone snapshot. The controller has 10 seconds
+to collect ten consecutive valid pairs and find a feasible route. It then
+drives around the confirmed cone using the existing planner. Use
+`ros2 service call /replan std_srvs/srv/Trigger "{}"` to reject a candidate
+or stop a run. Arrival, timeout, or cancellation returns the controller to
+waiting for a new EEG candidate. Service paths above use the default namespace.
