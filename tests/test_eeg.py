@@ -274,6 +274,54 @@ def test_prediction_attempt_expires_without_a_candidate(capsys):
     assert '"event": "destination_candidate"' not in output
 
 
+@pytest.mark.parametrize("with_display", [False, True])
+def test_live_monitor_continues_after_confident_prediction(monkeypatch, capsys, with_display):
+    now = [0.0]
+    predictions = iter([[0.9, 0.1], [0.1, 0.9], [0.49, 0.51]])
+    classifier = SimpleNamespace(classes_=np.asarray(["left", "right"]),
+                                 predict_proba=lambda x: np.array([next(predictions)]))
+    model = dict(metadata=dict(fs=125, channels=[1, 2, 3], n_samples=500,
+                               subject="test", channel_names=["C3", "Cz", "C4"],
+                               cue_delay_seconds=0.5),
+                 classifier=classifier, max_ptp_uv=250)
+
+    displayed = []
+    polls = []
+    phases = []
+    display = SimpleNamespace(ready=lambda stream: None, poll=lambda: polls.append(True),
+                              thinking=lambda seconds: phases.append(("think", seconds)),
+                              prediction=lambda label, scores, confidence, threshold:
+                              displayed.append((label, confidence >= threshold))) if with_display else None
+
+    def read_window(seconds, on_poll=None):
+        if on_poll is not None:
+            on_poll()
+        now[0] += seconds
+        return synthetic_signal("left", np.random.default_rng(1)), None
+
+    def wait(seconds, on_poll, allow_missing=False):
+        phases.append(("feedback" if allow_missing else "cue delay", seconds))
+        on_poll()
+        now[0] += seconds
+
+    monkeypatch.setattr("src.eeg.__main__.time.monotonic", lambda: now[0])
+    stream = SimpleNamespace(fs=125, channels=[1, 2, 3], read_window=read_window, wait=wait)
+    args = SimpleNamespace(threshold=0.8, consecutive=1, timeout_seconds=25.5 if with_display else 12,
+                           ros=False, monitor=True)
+    predict(args, stream, model, display)
+    output = capsys.readouterr().out
+    assert output.count('"prediction":') == 3
+    assert '"prediction": "left"' in output
+    assert '"prediction": "right"' in output
+    assert '"above_threshold": false' in output
+    assert '"event": "monitor_finished"' in output
+    assert '"event": "destination_candidate"' not in output
+    if with_display:
+        assert displayed == [("left", True), ("right", True), ("right", False)]
+        assert phases == [("think", 4.5), ("cue delay", 0.5), ("feedback", 4.0)] * 3
+        assert len(polls) == 9
+
+
 def fake_info(name, kind, channels, fs):
     return SimpleNamespace(name=lambda: name, type=lambda: kind,
                            channel_count=lambda: channels, nominal_srate=lambda: fs)

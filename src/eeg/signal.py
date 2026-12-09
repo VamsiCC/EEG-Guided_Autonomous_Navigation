@@ -45,7 +45,7 @@ def timing_error(timestamps, fs):
     return None
 
 
-def bandpass_windows(X, fs):
+def bandpass_windows(X, fs, band=(7, 30)):
     """Filter complete windows independently, with no cross-trial statistics."""
     x = np.asarray(X, dtype=float)
     if x.ndim != 3 or not np.isfinite(fs) or fs <= 64:
@@ -53,7 +53,7 @@ def bandpass_windows(X, fs):
     if x.shape[1] < 2 or x.shape[2] < 32 or not np.isfinite(x).all():
         raise ValueError("Need finite EEG windows with at least two channels and 32 samples")
     x = x - np.mean(x, axis=-1, keepdims=True)
-    sos = butter(4, [7, 30], fs=fs, btype="bandpass", output="sos")
+    sos = butter(4, band, fs=fs, btype="bandpass", output="sos")
     return sosfiltfilt(sos, x, axis=-1)
 
 
@@ -94,13 +94,19 @@ class CSPLogPower(TransformerMixin, BaseEstimator):
     for the CSP construction. All spatial filters are fitted on training only.
     """
 
-    def __init__(self, fs=250.0, n_components=2, reg=0.1):
+    def __init__(self, fs=250.0, n_components=2, reg=0.1, band=(7, 30)):
         self.fs = fs
         self.n_components = n_components
         self.reg = reg
+        self.band = band
+
+    def __setstate__(self, state):
+        # Models saved before filter-bank support use the original 7–30 Hz band.
+        state.setdefault("band", (7, 30))
+        super().__setstate__(state)
 
     def fit(self, X, y):
-        x = bandpass_windows(X, self.fs)
+        x = bandpass_windows(X, self.fs, self.band)
         y = np.asarray(y)
         if y.ndim != 1 or len(y) != len(x) or set(y) != set(DIRECTION_LABELS):
             raise ValueError("Binary CSP needs left and right training trials only")
@@ -132,7 +138,7 @@ class CSPLogPower(TransformerMixin, BaseEstimator):
 
     def transform(self, X):
         check_is_fitted(self, "filters_")
-        x = bandpass_windows(X, self.fs)
+        x = bandpass_windows(X, self.fs, self.band)
         if x.shape[1] != self.n_channels_in_:
             raise ValueError("CSP input channel count differs from calibration")
         projected = np.einsum("kc,nct->nkt", self.filters_, x)

@@ -152,30 +152,41 @@ class EEGStream:
         """Feed LSL's timestamp estimator before any labeled trial begins."""
         self.wait(seconds)
 
-    def wait(self, seconds):
+    def wait(self, seconds, on_poll=None, allow_missing=False):
         """Wait while continuously consuming unlabeled samples.
 
         Keep the online timestamp processor fed during rest/cue intervals;
         sleeping then flushing would skip samples in its observation history.
         """
         deadline = time.monotonic() + seconds
+        next_poll = 0.0
         while time.monotonic() < deadline:
-            sample, _ = self.inlet.pull_sample(timeout=1.0)
-            if sample is None:
+            if on_poll is not None and time.monotonic() >= next_poll:
+                on_poll()
+                next_poll = time.monotonic() + 0.05
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                break
+            sample, _ = self.inlet.pull_sample(timeout=min(1.0, remaining) if allow_missing else 1.0)
+            if sample is None and not allow_missing:
                 raise TimeoutError("No EEG samples during wait/warm-up; check GUI streaming")
 
     def close(self):
         self.inlet.close_stream()
 
-    def read_window(self, seconds, strict_timing=True):
+    def read_window(self, seconds, strict_timing=True, on_poll=None):
         """Take fresh data after this call; fail on stale data or interruptions."""
         n = round(seconds * self.fs)
         if n < 32:
             raise ValueError("Window is too short")
         start = self.lsl.local_clock()
         deadline = time.monotonic() + seconds + 5
+        next_poll = 0.0
         samples, timestamps = [], []
         while len(samples) < n:
+            if on_poll is not None and time.monotonic() >= next_poll:
+                on_poll()
+                next_poll = time.monotonic() + 0.05
             if time.monotonic() > deadline:
                 raise TimeoutError("Incomplete EEG window; check GUI streaming")
             sample, ts = self.inlet.pull_sample(timeout=1.0)

@@ -7,6 +7,9 @@ The EEG workflow is in [`src/eeg`](src/eeg).
 
 - [EEG setup and data collection](docs/eeg_data_collection.md): hardware wiring,
   OpenBCI GUI/LSL setup, Python commands, recording, troubleshooting, and training.
+- **[Preferred live EEG model and setup](docs/preferred_live_model.md):** selected
+  pooled ball-squeezing CSP + Logistic Regression model, exact launch command,
+  architecture, hardware configuration, and validation results.
 - [System architecture](docs/architecture.md): project goals, hardware/software,
   model design, data formats, current evidence, and planned robot integration.
 - [Detailed EEG implementation guide](docs/eeg_pipeline.md): additional experiment
@@ -22,7 +25,8 @@ The default setup is **8-channel Cyton mode** with **binary CSP + logistic
 regression**, following the classifier design in OpenBCI's motor imagery
 tutorial. It needs participant-specific left/right calibration. Rest trials
 measure unwanted selections; they are not a learned class in the binary model.
-Each live prediction run is one bounded destination-selection attempt.
+The standard prediction mode runs one bounded destination-selection attempt.
+The visual monitor supports repeated thinking and feedback windows for live testing.
 
 ```bash
 python3 -m src.eeg --help

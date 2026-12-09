@@ -13,6 +13,13 @@ from .signal import DecisionGate, LABELS, quality_error, spectral_diagnostics, t
 from .stream import EEGStream, EEGTimingError, diagnose_timing, list_streams
 
 
+IMAGERY_TASKS = {
+    "curl": "fingers curl and release",
+    "squeeze": "hand squeeze and release an imaginary ball",
+    "tap": "fingers tap one at a time",
+}
+
+
 def check(args, stream):
     print(f"Stream: {stream.name}, nominal {stream.fs:g} Hz, channels {stream.channels}")
     for _ in range(args.windows):
@@ -35,10 +42,12 @@ def check(args, stream):
                       f"60 Hz={100*d['line_60_fraction']:.1f}%, below 7 Hz={100*d['below_7_fraction']:.1f}%")
 
 
-def collect(args, stream):
+def collect(args, stream, display=None):
     if not args.channel_names or len(args.channel_names) != len(stream.channels):
         raise ValueError("Supply --channel-names for every selected channel, in actual electrode wiring order")
     baseline_seconds = getattr(args, "baseline_seconds", 0.0)
+    imagery_task = getattr(args, "imagery_task", "curl")
+    imagery_instruction = IMAGERY_TASKS[imagery_task]
     if baseline_seconds and (baseline_seconds > args.rest_seconds or round(baseline_seconds * stream.fs) < 32):
         raise ValueError("--baseline-seconds must fit within --rest-seconds and contain at least 32 samples")
     output = Path(args.output)
@@ -50,19 +59,25 @@ def collect(args, stream):
     # Each block contains every class once, in a shuffled order.
     schedule = [str(label) for _ in range(args.trials_per_class) for label in rng.permutation(LABELS)]
     print("Keep eyes centered and hands/jaw still. Keep both real hands relaxed.")
-    print("Imagine the FEELING of the cued hand's fingers slowly curling and releasing, from inside that hand.")
+    print(f"Imagine the FEELING of the cued hand's movement: {imagery_instruction}.")
     print(f"Declared input filtering: {args.input_filtering}. Keep the GUI settings fixed.")
     if any(name.upper() == f"CH{ch}" for name, ch in zip(args.channel_names, stream.channels)):
         print("CH labels identify wires, not scalp positions. Verify C3/C4 coverage and record your wiring.")
     print("LEFT = left hand; RIGHT = right hand; REST = relax without imagery.")
     if baseline_seconds:
         print(f"Saving {baseline_seconds:g}s of pre-cue rest per trial for baseline diagnostics.")
+    if display is not None:
+        display.ready(stream)
+        display.show("GET READY", "Relax both hands. Starting in three seconds.")
     print("Starting in 3 seconds. Ctrl+C preserves completed trials.")
     stream.wait(3)
     rejected_attempts = 0
     for index, label in enumerate(schedule):
         for attempt in range(1, 4):
+            progress = f"Trial {index + 1} of {len(schedule)}"
             print(f"\n{index + 1}/{len(schedule)}: RELAX for {args.rest_seconds:g}s (attempt {attempt}/3)", flush=True)
+            if display is not None:
+                display.show("RELAX", "Relax both hands. Keep your gaze centered.", progress)
             try:
                 baseline = {}
                 if baseline_seconds:
@@ -82,8 +97,10 @@ def collect(args, stream):
                 else:
                     stream.wait(args.rest_seconds)
                 instruction = ("Relax both hands; no imagery." if label == "rest" else
-                               f"FEEL your {label.upper()} fingers curl and release; keep the hand still.")
+                               f"FEEL your {label.upper()} {imagery_instruction}; keep the hand still.")
                 print(f"TASK: {label.upper()} - {instruction} Keep this task until DONE.", flush=True)
+                if display is not None:
+                    display.show(label.upper(), instruction, progress)
                 cue_time = stream.lsl.local_clock()
                 # Keep consuming unlabeled samples during the cue delay.
                 stream.wait(args.cue_delay)
@@ -109,12 +126,15 @@ def collect(args, stream):
                 channel_names=np.asarray(args.channel_names), channels=np.asarray(stream.channels),
                 cue_lsl_time=cue_time, cue_delay_seconds=args.cue_delay, stream_name=stream.name,
                 input_filtering=args.input_filtering, acquisition_attempt=attempt,
-                trial_index=index, block_index=index // len(LABELS), **baseline,
+                trial_index=index, block_index=index // len(LABELS), imagery_task=imagery_task, **baseline,
             )
         print(f"DONE. Saved {path.name}; {quality_error(x, args.max_ptp_uv) or 'basic checks passed'}", flush=True)
         if baseline.get("baseline_quality_error"):
             print(f"  Baseline flagged: {baseline['baseline_quality_error']}; imagery trial retained.", flush=True)
     print(f"Recording finished: {len(schedule)} trials saved to {output}; {rejected_attempts} timing attempts rejected.")
+    if display is not None:
+        display.show("DONE", f"{len(schedule)} trials saved. Take a break.")
+        stream.wait(2)
 
 
 def publish_candidate(label):
@@ -140,7 +160,7 @@ def publish_candidate(label):
         rclpy.shutdown()
 
 
-def predict(args, stream, model):
+def predict(args, stream, model, display=None):
     metadata = model["metadata"]
     if stream.fs != metadata["fs"] or stream.channels != metadata["channels"]:
         raise ValueError("Live channel selection and sample rate must match the trained model")
@@ -148,30 +168,76 @@ def predict(args, stream, model):
     if expected_filtering != "unknown" and expected_filtering != args.input_filtering:
         raise ValueError("Declared live input filtering differs from the calibration. Match GUI settings and --input-filtering.")
     gate = DecisionGate(args.threshold, args.consecutive)
+    monitor = getattr(args, "monitor", False)
+    if monitor and args.ros:
+        raise ValueError("Live monitoring cannot publish robot commands")
+    if display is not None and not monitor:
+        raise ValueError("Live prediction display requires --monitor")
     seconds = metadata["n_samples"] / stream.fs
+    cue_delay = float(metadata.get("cue_delay_seconds", 0.0)) if display is not None else 0.0
+    feedback_seconds = 4.0
     print(f"Subject: {metadata['subject']}; electrode order: {metadata['channel_names']}")
-    print(f"One selection attempt, up to {args.timeout_seconds:g}s. Ctrl+C cancels.")
-    print("Model scores are uncalibrated. Output is a candidate requiring navigation confirmation.")
+    if monitor:
+        duration = "until stopped" if args.timeout_seconds is None else f"for up to {args.timeout_seconds:g}s"
+        if display is not None:
+            print(f"Live monitor {duration}: think for {seconds + cue_delay:g}s, view prediction for {feedback_seconds:g}s, repeat.")
+        else:
+            print(f"Live monitor {duration}; one prediction per {seconds:g}s window. Ctrl+C cancels.")
+        print("Model scores are uncalibrated. Predictions below the threshold are uncertain.")
+    else:
+        print(f"One selection attempt, up to {args.timeout_seconds:g}s. Ctrl+C cancels.")
+        print("Model scores are uncalibrated. Output is a candidate requiring navigation confirmation.")
     if set(model["classifier"].classes_) == {"left", "right"}:
         print("Binary classifier: no learned rest state. Begin left/right imagery now.")
-    deadline = time.monotonic() + args.timeout_seconds
+    if display is not None:
+        display.ready(stream)
+    deadline = float("inf") if args.timeout_seconds is None else time.monotonic() + args.timeout_seconds
+    timeout_event = "monitor_finished" if monitor else "selection_timeout"
     while True:
-        if time.monotonic() + seconds > deadline:
-            print(json.dumps(dict(event="selection_timeout", destination=None)), flush=True)
+        if time.monotonic() + seconds + cue_delay > deadline:
+            print(json.dumps(dict(event=timeout_event, destination=None)), flush=True)
             return
-        x, _ = stream.read_window(seconds)
-        if time.monotonic() > deadline:
-            print(json.dumps(dict(event="selection_timeout", destination=None)), flush=True)
-            return
-        error = quality_error(x, model["max_ptp_uv"])
+        try:
+            if display is None:
+                x, _ = stream.read_window(seconds)
+            else:
+                display.thinking(seconds + cue_delay)
+                if cue_delay:
+                    stream.wait(cue_delay, on_poll=display.poll)
+                x, _ = stream.read_window(seconds, on_poll=display.poll)
+        except (EEGTimingError, TimeoutError) as exc:
+            if not monitor:
+                raise
+            error = str(exc)
+        else:
+            if time.monotonic() > deadline:
+                print(json.dumps(dict(event=timeout_event, destination=None)), flush=True)
+                return
+            error = quality_error(x, model["max_ptp_uv"])
         if error:
             gate.reset()
             print(f"Rejected: {error}", flush=True)
+            if display is not None:
+                display.rejected(error)
+                stream.wait(min(feedback_seconds, max(0.0, deadline - time.monotonic())),
+                            on_poll=display.poll, allow_missing=True)
             continue
         classifier = model["classifier"]
         probabilities = classifier.predict_proba(x[np.newaxis])[0]
         index = int(probabilities.argmax())
         label, confidence = str(classifier.classes_[index]), float(probabilities[index])
+        if monitor:
+            scores = {str(name): round(float(score), 3)
+                      for name, score in zip(classifier.classes_, probabilities)}
+            print(json.dumps(dict(prediction=label, score=round(confidence, 3),
+                                  above_threshold=confidence >= args.threshold,
+                                  scores=scores)), flush=True)
+            if display is not None:
+                display.prediction(label, dict(zip(classifier.classes_, probabilities)),
+                                   confidence, args.threshold)
+                stream.wait(min(feedback_seconds, max(0.0, deadline - time.monotonic())),
+                            on_poll=display.poll, allow_missing=True)
+            continue
         print(json.dumps(dict(prediction=label, score=round(confidence, 3))), flush=True)
         candidate = gate.update(label, confidence)
         if candidate:
@@ -236,6 +302,9 @@ def main():
     p.add_argument("--baseline-seconds", type=positive_float, default=0.0,
                    help="Save this duration of pre-cue rest within --rest-seconds (default: off)")
     p.add_argument("--seed", type=int, default=None)
+    p.add_argument("--imagery-task", choices=tuple(IMAGERY_TASKS), default="curl",
+                   help="Kinesthetic task used for LEFT/RIGHT cues and saved with each trial")
+    p.add_argument("--visual-cues", action="store_true", help="Show prompts in a local cue window")
     p = sub.add_parser("train")
     p.add_argument("--data", required=True)
     p.add_argument("--test-session", help="Separate, untouched recording-session directory")
@@ -249,9 +318,12 @@ def main():
     p.add_argument("--model", required=True, help="A trusted, locally trained .pkl model")
     p.add_argument("--threshold", type=positive_float, default=0.8)
     p.add_argument("--consecutive", type=positive_int, default=2)
-    p.add_argument("--timeout-seconds", type=positive_float, default=30.0,
-                   help="Stop the selection attempt after this duration, without a candidate")
-    p.add_argument("--ros", action="store_true", help="Publish one candidate to /bci/destination_candidate")
+    p.add_argument("--timeout-seconds", type=positive_float,
+                   help="Stop after this duration (default: 30s, or until stopped for the visual monitor)")
+    mode = p.add_mutually_exclusive_group()
+    mode.add_argument("--ros", action="store_true", help="Publish one candidate to /bci/destination_candidate")
+    mode.add_argument("--monitor", action="store_true", help="Continuously print predictions without publishing a destination")
+    p.add_argument("--visual-cues", action="store_true", help="Show live predictions in a popup (requires --monitor)")
     p = sub.add_parser("analyze", help="Offline signal report and grouped three-model comparison")
     p.add_argument("--data", required=True, help="Calibration recording directory")
     p.add_argument("--output", required=True, help="New report directory")
@@ -263,6 +335,10 @@ def main():
     p.add_argument("--max-ptp-uv", type=positive_float, default=250.0)
     p.add_argument("--threshold", type=positive_float, default=0.8)
     args = parser.parse_args()
+    if args.command == "predict" and args.visual_cues and not args.monitor:
+        parser.error("predict --visual-cues requires --monitor")
+    if args.command == "predict" and not args.visual_cues and args.timeout_seconds is None:
+        args.timeout_seconds = 30.0
     stream = None
     try:
         if args.command == "streams":
@@ -297,9 +373,25 @@ def main():
         if args.command == "check":
             check(args, stream)
         elif args.command == "collect":
-            collect(args, stream)
+            if args.visual_cues:
+                from .cue_display import CueDisplay
+                display = CueDisplay()
+                try:
+                    collect(args, stream, display)
+                finally:
+                    display.close()
+            else:
+                collect(args, stream)
         else:
-            predict(args, stream, model)
+            if args.visual_cues:
+                from .cue_display import PredictionDisplay
+                display = PredictionDisplay()
+                try:
+                    predict(args, stream, model, display)
+                finally:
+                    display.close()
+            else:
+                predict(args, stream, model)
     except KeyboardInterrupt:
         print("\nStopped. Completed trials remain saved.")
     except (ValueError, RuntimeError, TimeoutError, OSError) as exc:
