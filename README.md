@@ -98,3 +98,15 @@ drives around the confirmed cone using the existing planner. Use
 `ros2 service call /replan std_srvs/srv/Trigger "{}"` to reject a candidate
 or stop a run. Arrival, timeout, or cancellation returns the controller to
 waiting for a new EEG candidate. Service paths above use the default namespace.
+
+To drive automatically when the predictor publishes a candidate, start the
+controller once with the following command:
+
+```bash
+ros2 run plannedcntrl turtlebot_control --ros-args -p cone_side:=eeg -p eeg_auto_confirm:=true
+```
+
+Then run the usual EEG prediction command with `--ros` once per drive.
+With this setting, any valid left/right message on the candidate topic starts
+cone acquisition while idle. The predictor applies the score and consecutive
+window settings before publishing. Use `/replan` to cancel.

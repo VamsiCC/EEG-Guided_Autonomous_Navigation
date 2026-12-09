@@ -58,6 +58,9 @@ class TurtleBotController(Node):
         self.create_subscription(PoseArray, '/cones', self.planning_callback, 10)
         self.create_service(Trigger, 'replan', self.replan_callback)
         if self.eeg_mode:
+            self.eeg_auto_confirm = self.declare_parameter("eeg_auto_confirm", False).value
+            if self.eeg_auto_confirm:
+                self.get_logger().info("Automatic EEG confirmation enabled.")
             self.create_subscription(String, '/bci/destination_candidate',
                                      self.eeg_candidate_callback, 1)
             self.create_service(Trigger, 'confirm_eeg', self.confirm_eeg_callback)
@@ -88,6 +91,9 @@ class TurtleBotController(Node):
         if msg.data not in ('left', 'right'):
             self.get_logger().warn(f'Ignoring invalid EEG candidate: {msg.data!r}')
             return
+        if self.eeg_auto_confirm:
+            self.start_eeg_acquisition(msg.data)
+            return
         self.eeg_candidate = msg.data
         self.eeg_deadline = time.monotonic() + EEG_CONFIRM_TIMEOUT
         self.get_logger().info(
@@ -100,16 +106,20 @@ class TurtleBotController(Node):
         if self.eeg_candidate is None:
             response.message = 'No pending EEG candidate to confirm.'
             return response
-        self.cone_side = self.eeg_candidate
+        response.message = self.start_eeg_acquisition(self.eeg_candidate)
+        response.success = True
+        return response
+
+    def start_eeg_acquisition(self, side):
+        self.cone_side = side
         self.eeg_candidate = None
         self.snapshot.clear()
         self.eeg_deadline = time.monotonic() + EEG_ACQUISITION_TIMEOUT
-        response.success = True
-        response.message = (
+        message = (
             f'Confirmed {self.cone_side}. Collecting {SNAPSHOT_FRAMES} cone frames.'
         )
-        self.get_logger().info(response.message)
-        return response
+        self.get_logger().info(message)
+        return message
 
     def reset_eeg_run(self, reason):
         self.pub.publish(Twist())
