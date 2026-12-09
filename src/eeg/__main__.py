@@ -315,7 +315,7 @@ def main():
                    help="csp: binary CSP/logistic; csp-lda and bandpower-binary: binary LDA; bandpower: 3-class LDA")
     p.add_argument("--csp-components", type=positive_int, default=2)
     p = sub.choices["predict"]
-    p.add_argument("--model", required=True, help="A trusted, locally trained .pkl model")
+    p.add_argument("--model", required=True, help="A trusted .pkl model or portable CSP .json model")
     p.add_argument("--threshold", type=positive_float, default=0.8)
     p.add_argument("--consecutive", type=positive_int, default=2)
     p.add_argument("--timeout-seconds", type=positive_float,

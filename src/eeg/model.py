@@ -6,6 +6,7 @@ import pickle
 from pathlib import Path
 
 import numpy as np
+from scipy.special import expit
 from sklearn.discriminant_analysis import LinearDiscriminantAnalysis
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import balanced_accuracy_score, classification_report, confusion_matrix
@@ -155,8 +156,33 @@ def train_model(directory, output, test_session=None, max_ptp_uv=250.0, threshol
     return report
 
 
+class PortableBinaryCSP:
+    """Inference from fitted CSP, scaler and binary logistic coefficients."""
+
+    def __init__(self, data):
+        self.classes_ = np.asarray(data["classes"])
+        self.csp = CSPLogPower(fs=data["metadata"]["fs"], band=tuple(data["band"]))
+        self.csp.filters_ = np.asarray(data["filters"])
+        self.csp.n_channels_in_ = len(data["metadata"]["channels"])
+        self.mean = np.asarray(data["mean"])
+        self.scale = np.asarray(data["scale"])
+        self.coef = np.asarray(data["coef"])
+        self.intercept = data["intercept"]
+
+    def predict_proba(self, windows):
+        features = (self.csp.transform(windows) - self.mean) / self.scale
+        positive = expit(features @ self.coef + self.intercept)
+        return np.column_stack((1 - positive, positive))
+
+
 def load_model(path):
     """Only load model files you trained or otherwise trust (pickle format)."""
+    if Path(path).suffix == ".json":
+        data = json.loads(Path(path).read_text())
+        if data.get("format") != "brainnav-binary-csp-v1":
+            raise ValueError("Expected a portable binary CSP model")
+        return dict(metadata=data["metadata"], max_ptp_uv=data["max_ptp_uv"],
+                    classifier=PortableBinaryCSP(data))
     with Path(path).open("rb") as f:
         model = pickle.load(f)
     if model["version"] != 1:
