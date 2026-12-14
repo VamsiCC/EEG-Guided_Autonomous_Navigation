@@ -180,10 +180,7 @@ battery-powered board and power it off before changing connections.
 ```text
 EEG-Guided_Autonomous_Navigation/
 ├── README.md
-├── .gitignore
-├── requirements-eeg.txt
-├── requirements-eeg-analysis.txt
-├── requirements-eeg-external.txt
+├── requirements.txt
 ├── data/
 │   └── eeg/
 │       ├── motor_session01/                 # Original 90-trial recording
@@ -192,12 +189,16 @@ EEG-Guided_Autonomous_Navigation/
 │       ├── motor_C3_C4_validation01/        # Separate 30-trial recording
 │       ├── motor_C3_C4_20261203_train/
 │       │   └── run01/                       # Baseline-enabled calibration
+│       ├── motor_8CH_20261208_squeeze/
+│       │   └── run01/                       # 30 trials for the 78.89% pilot
 │       └── ...                            # Additional local recording sessions
 ├── models/
 │   └── eeg/
 │       ├── montage_20261208_squeeze01/
 │       │   ├── pilot_csp.pkl                # Selected live-demo model
-│       │   └── pooled_csp.pkl               # Two-session comparison model
+│       │   ├── pooled_csp.pkl               # Two-session comparison model
+│       │   ├── results.json                 # Pilot montage and model comparison
+│       │   └── pilot_validation_run02.json # Independent-session validation results
 │       ├── analysis_C3_C4_20261203_01/      # Reports, plots, model
 │       ├── external/Lee2019_MI/             # External EEGNet checkpoints
 │       ├── external_comparison_20261203_01/
@@ -242,18 +243,25 @@ EEG-Guided_Autonomous_Navigation/
     ├── eeg_results_2026-12-03.md
     ├── eeg_personalized_results_2026-12-07.md
     ├── external_models_review.md
-    ├── preferred_live_model.md
-    ├── demo_plan.md
-    └── BrainNav_Chat_Handoff_2026-12-03.md
+    ├── README.md
+    ├── live_demo.md
+    ├── navigation.md
+    ├── results.md
+    └── archive/
+        ├── pooled_model_2026-12-08.md
+        └── demo_plan_2026-12-03.md
 ```
 
 The tree summarizes key tracked files rather than listing every recorded trial
-and ROS package helper. Although `data/eeg/` and `models/eeg/` are ignored for
-new files, selected existing recordings and model artifacts have been explicitly
-committed, including both saved ball-squeezing models. Additional December 8
-recordings and evaluation JSON files remain local. Obtain approved copies from
-the team if reproducing those experiments. Do not publish new participant EEG
-without the appropriate permission.
+and ROS package helper. The local ignore configuration excludes new
+recordings and generated models by default. Selected existing recordings and
+model artifacts have been explicitly committed, including both saved
+ball-squeezing models. The December 8 run01
+recording used for the 78.89% pilot and its evaluation JSON files are included
+for reproducibility; other local sessions remain ignored. Do not publish new
+participant EEG without the appropriate permission. Keep a local `.gitignore`
+or configure `.git/info/exclude` to avoid accidentally committing environments,
+build outputs, or additional recordings in each clone.
 
 <p align="right"><a href="#readme-top">Back to top</a></p>
 
@@ -292,17 +300,14 @@ Replace `XXXX` with your macOS username, or use the actual repository path.
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install -r requirements-eeg.txt
+python -m pip install -r requirements.txt
 python -m src.eeg --help
 ```
 
-Optional packages for offline analysis and external-model comparisons:
-
-```bash
-python -m pip install -r requirements-eeg-analysis.txt
-# Only needed for the experimental EEGNet / Riemannian comparisons:
-python -m pip install -r requirements-eeg-external.txt
-```
+The single requirements file includes the core EEG dependencies, offline
+analysis, experimental EEGNet/Riemannian classifiers and pytest. For a
+lightweight live-only environment, install just NumPy, SciPy, scikit-learn
+and pylsl using a model-compatible environment.
 
 ### Configure OpenBCI GUI
 
@@ -435,7 +440,7 @@ pilot**, saved at:
 
 `models/eeg/montage_20261208_squeeze01/pilot_csp.pkl`
 
-The earlier [preferred live model guide](docs/preferred_live_model.md) documents
+The earlier [preferred live model guide](docs/archive/pooled_model_2026-12-08.md) documents
 the pooled model chosen during the December 8 testing. It remains useful for the
 architecture and setup, but the pilot is the model selected for the current demo.
 
@@ -822,14 +827,13 @@ Run EEG software tests from the project root:
 
 ```bash
 source .venv/bin/activate
-python -m pip install -r requirements-eeg-analysis.txt pytest
+python -m pip install -r requirements.txt
 python -m pytest tests/test_eeg.py tests/test_eeg_analysis.py
 ```
 
-The additional external-model test suite uses the experimental dependencies:
+The additional external-model test suite:
 
 ```bash
-python -m pip install -r requirements-eeg-external.txt
 python -m pytest tests/test_eeg_external.py
 ```
 
@@ -861,7 +865,7 @@ correct wiring, or safe navigation in every environment.
 - [ ] Report repeatable end-to-end latency, false selections, route completion
   and collision-free navigation across sessions.
 
-**Demo day:** December 17, 2026. See the [demo work plan](docs/demo_plan.md) for
+**Demo day:** December 17, 2026. See the [demo work plan](docs/archive/demo_plan_2026-12-03.md) for
 the earlier collection and experimentation schedule.
 
 ## Documentation
@@ -874,9 +878,8 @@ the earlier collection and experimentation schedule.
 | [December 3 EEG results](docs/eeg_results_2026-12-03.md) | Early signal-quality audit and classifier performance |
 | [Personalized models](docs/eeg_personalized_results_2026-12-07.md) | December 7 custom model experiments and cross-session metrics |
 | [External models](docs/external_models_review.md) | Public BCI models, compatibility and comparative results |
-| [Earlier preferred pooled live model](docs/preferred_live_model.md) | December 8 pooled model architecture, setup and validation |
-| [Demo plan](docs/demo_plan.md) | Collection, analysis and integration milestones |
-| [Project chat handoff](docs/BrainNav_Chat_Handoff_2026-12-03.md) | Historical project context and troubleshooting history |
+| [Earlier preferred pooled live model](docs/archive/pooled_model_2026-12-08.md) | December 8 pooled model architecture, setup and validation |
+| [Demo plan](docs/archive/demo_plan_2026-12-03.md) | Collection, analysis and integration milestones |
 
 ## Contributing
 

@@ -1,4 +1,7 @@
-# Preferred live EEG model and setup
+# Archived pooled EEG model and setup
+
+> **Historical reference.** For the current ball-squeezing pilot and demo commands, see [Live EEG demo](../live_demo.md).
+
 
 **Selected on December 8, 2026, for BrainNav live motor-imagery testing.**
 
@@ -43,7 +46,7 @@ cd /Users/XXXX/EEG-Guided_Autonomous_Navigation
 ```
 
 Replace `XXXX` with your macOS username. For environment installation, channel
-wiring and stream troubleshooting, see [EEG setup and data collection](eeg_data_collection.md).
+wiring and stream troubleshooting, see [EEG setup and data collection](../eeg_data_collection.md).
 
 1. Start the Cyton session using 8 channels in OpenBCI GUI.
 2. Verify C3, Cz and C4 are connected to CH1, CH2 and CH3 respectively. The
@@ -81,7 +84,7 @@ channels, non-finite values and windows exceeding 250 µV peak-to-peak.
 
 The live monitor displays results in a Tkinter popup and prints JSON to the
 terminal. Robot integration uses the separate destination-candidate interface
-described in [system architecture](architecture.md). The popup runs in monitoring
+described in [system architecture](../architecture.md). The popup runs in monitoring
 mode, which disables ROS publication.
 
 ## 3. Model architecture and feature extraction
@@ -199,9 +202,9 @@ NumPy 2.5.5, SciPy 1.18.1, scikit-learn 1.9.1 and pylsl 1.18.7.
 
 | File | Responsibility |
 | --- | --- |
-| [`src/eeg/stream.py`](../src/eeg/stream.py) | LSL reception, channel selection and timestamp validation |
-| [`src/eeg/signal.py`](../src/eeg/signal.py) | Signal quality checks, bandpass, CSP and log-power extraction |
-| [`src/eeg/model.py`](../src/eeg/model.py) | Scikit-learn pipeline, training and saved-model loading |
-| [`src/eeg/__main__.py`](../src/eeg/__main__.py) | Live inference, monitor timing and command-line arguments |
-| [`src/eeg/cue_display.py`](../src/eeg/cue_display.py) | Calibration and live prediction popup |
+| [`src/eeg/stream.py`](../../src/eeg/stream.py) | LSL reception, channel selection and timestamp validation |
+| [`src/eeg/signal.py`](../../src/eeg/signal.py) | Signal quality checks, bandpass, CSP and log-power extraction |
+| [`src/eeg/model.py`](../../src/eeg/model.py) | Scikit-learn pipeline, training and saved-model loading |
+| [`src/eeg/__main__.py`](../../src/eeg/__main__.py) | Live inference, monitor timing and command-line arguments |
+| [`src/eeg/cue_display.py`](../../src/eeg/cue_display.py) | Calibration and live prediction popup |
 

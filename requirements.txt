@@ -1,0 +1,15 @@
+# EEG acquisition, signal processing, and classification
+numpy>=1.26
+scipy>=1.11
+scikit-learn>=1.4
+pylsl>=1.17,<2
+
+# Offline analysis and experimental classifiers
+matplotlib>=3.9
+pyriemann>=0.10
+torch>=2.6
+# Compatible with the pretrained EEGNet checkpoint used in this project.
+braindecode==0.7
+
+# Software tests
+pytest

@@ -52,7 +52,7 @@ The fine-tuned network predicts predominantly RIGHT. Its leave-one-session-out c
 
 ```bash
 source .venv/bin/activate
-python -m pip install -r requirements-eeg-external.txt
+python -m pip install -r requirements.txt
 python -m src.eeg.personalized_compare \
   --older data/eeg/motor_C3_C4_session01 \
   --latest data/eeg/motor_C3_C4_20261203_train \

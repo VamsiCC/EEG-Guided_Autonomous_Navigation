@@ -6,13 +6,12 @@ commands from the repository root. For the system design, see
 [architecture.md](architecture.md); for additional implementation detail, see
 [eeg_pipeline.md](eeg_pipeline.md).
 
-For the December 17 deadline, start with the [current work plan](demo_plan.md).
-It includes today's short recording check, baseline-enabled collection, and
-the new offline model-comparison command.
+For the selected demo model and current ball-squeezing calibration, see the [live EEG demo guide](live_demo.md). The [earlier work plan](archive/demo_plan_2026-12-03.md) documents the focused C3/C4 experiments.
 
-The current experiment uses **left-hand versus right-hand motor imagery**.
+The earlier focused C3/C4 experiments used **left-hand versus right-hand motor imagery**.
 Imagine the sensation of opening and closing the cued hand while the actual
-hand stays relaxed and still. REST means relaxing without hand imagery.
+hand stays relaxed and still. REST means relaxing without hand imagery. For
+the current three-channel ball-squeezing task, follow the [live demo guide](live_demo.md).
 
 ## 1. Know the two channel configurations
 
@@ -165,7 +164,7 @@ Activate it in each new terminal and install the EEG dependencies:
 
 ```bash
 source .venv/bin/activate
-python -m pip install -r requirements-eeg.txt
+python -m pip install -r requirements.txt
 python -m src.eeg --help
 ```
 
@@ -396,7 +395,7 @@ uses band-power features and a three-class shrinkage-LDA classifier. The new
 `--method csp-lda` and `--method bandpower-binary` options learn binary directions
 with shrinkage LDA. Use `analyze` to compare the three binary methods on the
 same grouped training folds before evaluating a frozen choice on fresh data;
-see [the current work plan](demo_plan.md).
+see [the earlier work plan](archive/demo_plan_2026-12-03.md).
 
 ### Existing focused data snapshot
 

@@ -2,6 +2,8 @@
 
 import argparse
 import json
+import shlex
+import subprocess
 import time
 import uuid
 from pathlib import Path
@@ -160,6 +162,26 @@ def publish_candidate(label):
         rclpy.shutdown()
 
 
+def send_robot_selection(label, host, setup, domain_id):
+    """Call the ROS service client on a remote Linux host over SSH."""
+    if label not in ("left", "right") or not host or host.startswith("-"):
+        raise ValueError("Invalid robot destination or SSH host")
+    command = (f"source {shlex.quote(setup)} && "
+               f"ROS_DOMAIN_ID={domain_id} ros2 run plannedcntrl eeg_select {label}")
+    try:
+        result = subprocess.run(
+            ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=5",
+             "-o", "StrictHostKeyChecking=yes", "--", host, "bash -lc " + shlex.quote(command)],
+            capture_output=True, text=True, timeout=20,
+        )
+    except subprocess.TimeoutExpired as exc:
+        raise RuntimeError("Robot selection acknowledgement timed out; check controller state before retrying") from exc
+    if result.returncode != 0:
+        raise RuntimeError(f"Robot selection not acknowledged; check controller state: "
+                           f"{result.stdout.strip()} {result.stderr.strip()}")
+    return result.stdout.strip()
+
+
 def predict(args, stream, model, display=None):
     metadata = model["metadata"]
     if stream.fs != metadata["fs"] or stream.channels != metadata["channels"]:
@@ -169,6 +191,7 @@ def predict(args, stream, model, display=None):
         raise ValueError("Declared live input filtering differs from the calibration. Match GUI settings and --input-filtering.")
     gate = DecisionGate(args.threshold, args.consecutive)
     monitor = getattr(args, "monitor", False)
+    robot_host = getattr(args, "robot_host", None)
     if monitor and args.ros:
         raise ValueError("Live monitoring cannot publish robot commands")
     if display is not None and not monitor:
@@ -235,8 +258,18 @@ def predict(args, stream, model, display=None):
             if display is not None:
                 display.prediction(label, dict(zip(classifier.classes_, probabilities)),
                                    confidence, args.threshold)
-                stream.wait(min(feedback_seconds, max(0.0, deadline - time.monotonic())),
-                            on_poll=display.poll, allow_missing=True)
+                remaining = min(feedback_seconds, max(0.0, deadline - time.monotonic()))
+                if robot_host and label in ("left", "right"):
+                    if display.confirm_prediction(stream, label, remaining):
+                        display.show("SENDING", f"Confirmed {label.upper()}. Waiting for ROS acknowledgement.")
+                        message = send_robot_selection(label, robot_host, args.robot_setup, args.robot_domain_id)
+                        print(json.dumps(dict(event="robot_selection_acknowledged", destination=label,
+                                              message=message)), flush=True)
+                        display.show("SENT", message)
+                        stream.wait(2, on_poll=display.poll, allow_missing=True)
+                        return
+                else:
+                    stream.wait(remaining, on_poll=display.poll, allow_missing=True)
             continue
         print(json.dumps(dict(prediction=label, score=round(confidence, 3))), flush=True)
         candidate = gate.update(label, confidence)
@@ -324,6 +357,9 @@ def main():
     mode.add_argument("--ros", action="store_true", help="Publish one candidate to /bci/destination_candidate")
     mode.add_argument("--monitor", action="store_true", help="Continuously print predictions without publishing a destination")
     p.add_argument("--visual-cues", action="store_true", help="Show live predictions in a popup (requires --monitor)")
+    p.add_argument("--robot-host", help="SSH user@host for confirmed robot selection (requires visual monitor)")
+    p.add_argument("--robot-setup", help="Absolute ROS workspace install/setup.bash on the SSH host")
+    p.add_argument("--robot-domain-id", type=int, default=0, help="ROS_DOMAIN_ID on the remote ROS host")
     p = sub.add_parser("analyze", help="Offline signal report and grouped three-model comparison")
     p.add_argument("--data", required=True, help="Calibration recording directory")
     p.add_argument("--output", required=True, help="New report directory")
@@ -337,6 +373,11 @@ def main():
     args = parser.parse_args()
     if args.command == "predict" and args.visual_cues and not args.monitor:
         parser.error("predict --visual-cues requires --monitor")
+    if args.command == "predict" and args.robot_host:
+        if not (args.monitor and args.visual_cues and args.robot_setup):
+            parser.error("--robot-host requires --monitor, --visual-cues and --robot-setup")
+        if not args.robot_setup.startswith("/") or not 0 <= args.robot_domain_id <= 232:
+            parser.error("Use an absolute --robot-setup path and ROS domain ID from 0 to 232")
     if args.command == "predict" and not args.visual_cues and args.timeout_seconds is None:
         args.timeout_seconds = 30.0
     stream = None

@@ -69,7 +69,7 @@ each imagery trial's immediate pre-cue baseline.
 
 ## Deliverables and next action
 
-The reproducible command is in [the demo work plan](demo_plan.md). The detailed
+The reproducible command is in [the demo work plan](archive/demo_plan_2026-12-03.md). The detailed
 local artifacts are in `models/eeg/analysis_C3_C4_20261203_01/`:
 
 - `report.md` and `results.json`, including exact folds, input checksums, and scores.
@@ -80,4 +80,4 @@ local artifacts are in `models/eeg/analysis_C3_C4_20261203_01/`:
 
 The next recording should retain two seconds of pre-cue rest, begin with a
 nine-trial recording check, and continue in short runs only after signal
-inspection. See [today's commands and milestones](demo_plan.md).
+inspection. See [today's commands and milestones](archive/demo_plan_2026-12-03.md).

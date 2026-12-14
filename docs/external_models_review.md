@@ -110,7 +110,7 @@ trial pools. Do not combine them into one winner ranking.
 
 Keep CSP/logistic regression as the reference and tangent-space logistic
 regression as one experimental alternative. Finish the baseline-enabled
-recording check in [the work plan](demo_plan.md), inspect signal stability, and
+recording check in [the work plan](archive/demo_plan_2026-12-03.md), inspect signal stability, and
 then collect fresh short runs. A new independent recording is needed before
 claiming an improvement. Score both direction recalls, idle false activations,
 candidate coverage, and complete selections.
@@ -124,7 +124,7 @@ priority; changing repositories has not resolved the problem in our recordings.
 ## Reproduce these experiments
 
 ```bash
-python -m pip install -r requirements-eeg-external.txt
+python -m pip install -r requirements.txt
 python -m src.eeg.external_compare \
   --focused data/eeg/motor_C3_C4_session01 \
   --focused-audit data/eeg/motor_C3_C4_validation01 \

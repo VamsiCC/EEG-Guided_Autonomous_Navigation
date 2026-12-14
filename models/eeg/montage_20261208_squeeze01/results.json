@@ -1,0 +1,721 @@
+{
+  "recording": "data/eeg/motor_8CH_20261208_squeeze/run01",
+  "recorded": 30,
+  "channel_task_passes": {
+    "C3": 29,
+    "Cz": 29,
+    "C4": 29,
+    "P3": 29,
+    "Pz": 29,
+    "P4": 29,
+    "O1": 29,
+    "O2": 29
+  },
+  "channel_baseline_passes": {
+    "C3": 29,
+    "Cz": 29,
+    "C4": 29,
+    "P3": 29,
+    "Pz": 29,
+    "P4": 29,
+    "O1": 29,
+    "O2": 29
+  },
+  "common_counts": {
+    "right": 9,
+    "rest": 10,
+    "left": 10
+  },
+  "experiments": {
+    "common: C3 C4": {
+      "channels": [
+        "C3",
+        "C4"
+      ],
+      "files": [
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_000_right.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_001_rest.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_002_left.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_004_left.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_005_rest.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_006_rest.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_007_left.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_008_right.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_009_left.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_010_rest.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_011_right.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_012_right.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_013_rest.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_014_left.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_015_rest.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_016_right.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_017_left.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_018_left.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_019_right.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_020_rest.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_021_right.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_022_left.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_023_rest.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_024_left.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_025_right.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_026_rest.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_027_rest.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_028_right.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_029_left.npz"
+      ],
+      "counts": {
+        "right": 9,
+        "rest": 10,
+        "left": 10
+      },
+      "metrics": {
+        "CSP": {
+          "direction_trials": 19,
+          "rest_trials": 10,
+          "accuracy": 0.6842105263157895,
+          "balanced_accuracy": 0.6833333333333333,
+          "confusion_matrix": [
+            [
+              7,
+              3
+            ],
+            [
+              3,
+              6
+            ]
+          ],
+          "direction_recall": {
+            "left": 0.7,
+            "right": 0.6666666666666666
+          },
+          "direction_candidate_window_coverage": 0.10526315789473684,
+          "candidate_direction_window_accuracy": 0.0,
+          "rest_false_candidate_window_rate": 0.1
+        },
+        "Filter Bank CSP": {
+          "direction_trials": 19,
+          "rest_trials": 10,
+          "accuracy": 0.7368421052631579,
+          "balanced_accuracy": 0.7388888888888889,
+          "confusion_matrix": [
+            [
+              7,
+              3
+            ],
+            [
+              2,
+              7
+            ]
+          ],
+          "direction_recall": {
+            "left": 0.7,
+            "right": 0.7777777777777778
+          },
+          "direction_candidate_window_coverage": 0.42105263157894735,
+          "candidate_direction_window_accuracy": 0.625,
+          "rest_false_candidate_window_rate": 0.3
+        },
+        "Riemannian + LR": {
+          "direction_trials": 19,
+          "rest_trials": 10,
+          "accuracy": 0.7368421052631579,
+          "balanced_accuracy": 0.7333333333333334,
+          "confusion_matrix": [
+            [
+              8,
+              2
+            ],
+            [
+              3,
+              6
+            ]
+          ],
+          "direction_recall": {
+            "left": 0.8,
+            "right": 0.6666666666666666
+          },
+          "direction_candidate_window_coverage": 0.0,
+          "candidate_direction_window_accuracy": null,
+          "rest_false_candidate_window_rate": 0.0
+        }
+      }
+    },
+    "common: C3 Cz C4": {
+      "channels": [
+        "C3",
+        "Cz",
+        "C4"
+      ],
+      "files": [
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_000_right.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_001_rest.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_002_left.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_004_left.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_005_rest.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_006_rest.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_007_left.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_008_right.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_009_left.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_010_rest.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_011_right.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_012_right.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_013_rest.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_014_left.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_015_rest.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_016_right.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_017_left.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_018_left.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_019_right.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_020_rest.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_021_right.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_022_left.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_023_rest.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_024_left.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_025_right.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_026_rest.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_027_rest.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_028_right.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_029_left.npz"
+      ],
+      "counts": {
+        "right": 9,
+        "rest": 10,
+        "left": 10
+      },
+      "metrics": {
+        "CSP": {
+          "direction_trials": 19,
+          "rest_trials": 10,
+          "accuracy": 0.7894736842105263,
+          "balanced_accuracy": 0.788888888888889,
+          "confusion_matrix": [
+            [
+              8,
+              2
+            ],
+            [
+              2,
+              7
+            ]
+          ],
+          "direction_recall": {
+            "left": 0.8,
+            "right": 0.7777777777777778
+          },
+          "direction_candidate_window_coverage": 0.21052631578947367,
+          "candidate_direction_window_accuracy": 0.5,
+          "rest_false_candidate_window_rate": 0.1
+        },
+        "Filter Bank CSP": {
+          "direction_trials": 19,
+          "rest_trials": 10,
+          "accuracy": 0.7368421052631579,
+          "balanced_accuracy": 0.7388888888888889,
+          "confusion_matrix": [
+            [
+              7,
+              3
+            ],
+            [
+              2,
+              7
+            ]
+          ],
+          "direction_recall": {
+            "left": 0.7,
+            "right": 0.7777777777777778
+          },
+          "direction_candidate_window_coverage": 0.3684210526315789,
+          "candidate_direction_window_accuracy": 0.8571428571428571,
+          "rest_false_candidate_window_rate": 0.3
+        },
+        "Riemannian + LR": {
+          "direction_trials": 19,
+          "rest_trials": 10,
+          "accuracy": 0.7368421052631579,
+          "balanced_accuracy": 0.7388888888888889,
+          "confusion_matrix": [
+            [
+              7,
+              3
+            ],
+            [
+              2,
+              7
+            ]
+          ],
+          "direction_recall": {
+            "left": 0.7,
+            "right": 0.7777777777777778
+          },
+          "direction_candidate_window_coverage": 0.0,
+          "candidate_direction_window_accuracy": null,
+          "rest_false_candidate_window_rate": 0.0
+        }
+      }
+    },
+    "common: Six channels": {
+      "channels": [
+        "C3",
+        "Cz",
+        "C4",
+        "P3",
+        "O1",
+        "O2"
+      ],
+      "files": [
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_000_right.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_001_rest.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_002_left.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_004_left.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_005_rest.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_006_rest.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_007_left.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_008_right.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_009_left.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_010_rest.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_011_right.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_012_right.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_013_rest.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_014_left.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_015_rest.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_016_right.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_017_left.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_018_left.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_019_right.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_020_rest.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_021_right.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_022_left.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_023_rest.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_024_left.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_025_right.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_026_rest.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_027_rest.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_028_right.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_029_left.npz"
+      ],
+      "counts": {
+        "right": 9,
+        "rest": 10,
+        "left": 10
+      },
+      "metrics": {
+        "CSP": {
+          "direction_trials": 19,
+          "rest_trials": 10,
+          "accuracy": 0.5263157894736842,
+          "balanced_accuracy": 0.5277777777777778,
+          "confusion_matrix": [
+            [
+              5,
+              5
+            ],
+            [
+              4,
+              5
+            ]
+          ],
+          "direction_recall": {
+            "left": 0.5,
+            "right": 0.5555555555555556
+          },
+          "direction_candidate_window_coverage": 0.42105263157894735,
+          "candidate_direction_window_accuracy": 0.625,
+          "rest_false_candidate_window_rate": 0.3
+        },
+        "Filter Bank CSP": {
+          "direction_trials": 19,
+          "rest_trials": 10,
+          "accuracy": 0.5789473684210527,
+          "balanced_accuracy": 0.5777777777777777,
+          "confusion_matrix": [
+            [
+              6,
+              4
+            ],
+            [
+              4,
+              5
+            ]
+          ],
+          "direction_recall": {
+            "left": 0.6,
+            "right": 0.5555555555555556
+          },
+          "direction_candidate_window_coverage": 0.3684210526315789,
+          "candidate_direction_window_accuracy": 0.8571428571428571,
+          "rest_false_candidate_window_rate": 0.5
+        },
+        "Riemannian + LR": {
+          "direction_trials": 19,
+          "rest_trials": 10,
+          "accuracy": 0.5789473684210527,
+          "balanced_accuracy": 0.5777777777777777,
+          "confusion_matrix": [
+            [
+              6,
+              4
+            ],
+            [
+              4,
+              5
+            ]
+          ],
+          "direction_recall": {
+            "left": 0.6,
+            "right": 0.5555555555555556
+          },
+          "direction_candidate_window_coverage": 0.0,
+          "candidate_direction_window_accuracy": null,
+          "rest_false_candidate_window_rate": 0.0
+        }
+      }
+    },
+    "common: All eight": {
+      "channels": [
+        "C3",
+        "Cz",
+        "C4",
+        "P3",
+        "Pz",
+        "P4",
+        "O1",
+        "O2"
+      ],
+      "files": [
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_000_right.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_001_rest.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_002_left.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_004_left.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_005_rest.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_006_rest.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_007_left.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_008_right.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_009_left.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_010_rest.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_011_right.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_012_right.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_013_rest.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_014_left.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_015_rest.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_016_right.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_017_left.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_018_left.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_019_right.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_020_rest.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_021_right.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_022_left.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_023_rest.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_024_left.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_025_right.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_026_rest.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_027_rest.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_028_right.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_029_left.npz"
+      ],
+      "counts": {
+        "right": 9,
+        "rest": 10,
+        "left": 10
+      },
+      "metrics": {
+        "CSP": {
+          "direction_trials": 19,
+          "rest_trials": 10,
+          "accuracy": 0.5789473684210527,
+          "balanced_accuracy": 0.5777777777777777,
+          "confusion_matrix": [
+            [
+              6,
+              4
+            ],
+            [
+              4,
+              5
+            ]
+          ],
+          "direction_recall": {
+            "left": 0.6,
+            "right": 0.5555555555555556
+          },
+          "direction_candidate_window_coverage": 0.21052631578947367,
+          "candidate_direction_window_accuracy": 0.5,
+          "rest_false_candidate_window_rate": 0.3
+        },
+        "Filter Bank CSP": {
+          "direction_trials": 19,
+          "rest_trials": 10,
+          "accuracy": 0.5263157894736842,
+          "balanced_accuracy": 0.5222222222222221,
+          "confusion_matrix": [
+            [
+              6,
+              4
+            ],
+            [
+              5,
+              4
+            ]
+          ],
+          "direction_recall": {
+            "left": 0.6,
+            "right": 0.4444444444444444
+          },
+          "direction_candidate_window_coverage": 0.15789473684210525,
+          "candidate_direction_window_accuracy": 0.3333333333333333,
+          "rest_false_candidate_window_rate": 0.6
+        },
+        "Riemannian + LR": {
+          "direction_trials": 19,
+          "rest_trials": 10,
+          "accuracy": 0.6842105263157895,
+          "balanced_accuracy": 0.6777777777777778,
+          "confusion_matrix": [
+            [
+              8,
+              2
+            ],
+            [
+              4,
+              5
+            ]
+          ],
+          "direction_recall": {
+            "left": 0.8,
+            "right": 0.5555555555555556
+          },
+          "direction_candidate_window_coverage": 0.0,
+          "candidate_direction_window_accuracy": null,
+          "rest_false_candidate_window_rate": 0.0
+        }
+      }
+    },
+    "central: C3 C4": {
+      "channels": [
+        "C3",
+        "C4"
+      ],
+      "files": [
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_000_right.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_001_rest.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_002_left.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_004_left.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_005_rest.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_006_rest.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_007_left.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_008_right.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_009_left.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_010_rest.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_011_right.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_012_right.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_013_rest.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_014_left.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_015_rest.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_016_right.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_017_left.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_018_left.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_019_right.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_020_rest.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_021_right.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_022_left.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_023_rest.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_024_left.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_025_right.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_026_rest.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_027_rest.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_028_right.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_029_left.npz"
+      ],
+      "counts": {
+        "right": 9,
+        "rest": 10,
+        "left": 10
+      },
+      "metrics": {
+        "CSP": {
+          "direction_trials": 19,
+          "rest_trials": 10,
+          "accuracy": 0.6842105263157895,
+          "balanced_accuracy": 0.6833333333333333,
+          "confusion_matrix": [
+            [
+              7,
+              3
+            ],
+            [
+              3,
+              6
+            ]
+          ],
+          "direction_recall": {
+            "left": 0.7,
+            "right": 0.6666666666666666
+          },
+          "direction_candidate_window_coverage": 0.10526315789473684,
+          "candidate_direction_window_accuracy": 0.0,
+          "rest_false_candidate_window_rate": 0.1
+        },
+        "Filter Bank CSP": {
+          "direction_trials": 19,
+          "rest_trials": 10,
+          "accuracy": 0.7368421052631579,
+          "balanced_accuracy": 0.7388888888888889,
+          "confusion_matrix": [
+            [
+              7,
+              3
+            ],
+            [
+              2,
+              7
+            ]
+          ],
+          "direction_recall": {
+            "left": 0.7,
+            "right": 0.7777777777777778
+          },
+          "direction_candidate_window_coverage": 0.42105263157894735,
+          "candidate_direction_window_accuracy": 0.625,
+          "rest_false_candidate_window_rate": 0.3
+        },
+        "Riemannian + LR": {
+          "direction_trials": 19,
+          "rest_trials": 10,
+          "accuracy": 0.7368421052631579,
+          "balanced_accuracy": 0.7333333333333334,
+          "confusion_matrix": [
+            [
+              8,
+              2
+            ],
+            [
+              3,
+              6
+            ]
+          ],
+          "direction_recall": {
+            "left": 0.8,
+            "right": 0.6666666666666666
+          },
+          "direction_candidate_window_coverage": 0.0,
+          "candidate_direction_window_accuracy": null,
+          "rest_false_candidate_window_rate": 0.0
+        }
+      }
+    },
+    "central: C3 Cz C4": {
+      "channels": [
+        "C3",
+        "Cz",
+        "C4"
+      ],
+      "files": [
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_000_right.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_001_rest.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_002_left.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_004_left.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_005_rest.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_006_rest.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_007_left.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_008_right.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_009_left.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_010_rest.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_011_right.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_012_right.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_013_rest.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_014_left.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_015_rest.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_016_right.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_017_left.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_018_left.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_019_right.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_020_rest.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_021_right.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_022_left.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_023_rest.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_024_left.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_025_right.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_026_rest.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_027_rest.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_028_right.npz",
+        "data/eeg/motor_8CH_20261208_squeeze/run01/trial_029_left.npz"
+      ],
+      "counts": {
+        "right": 9,
+        "rest": 10,
+        "left": 10
+      },
+      "metrics": {
+        "CSP": {
+          "direction_trials": 19,
+          "rest_trials": 10,
+          "accuracy": 0.7894736842105263,
+          "balanced_accuracy": 0.788888888888889,
+          "confusion_matrix": [
+            [
+              8,
+              2
+            ],
+            [
+              2,
+              7
+            ]
+          ],
+          "direction_recall": {
+            "left": 0.8,
+            "right": 0.7777777777777778
+          },
+          "direction_candidate_window_coverage": 0.21052631578947367,
+          "candidate_direction_window_accuracy": 0.5,
+          "rest_false_candidate_window_rate": 0.1
+        },
+        "Filter Bank CSP": {
+          "direction_trials": 19,
+          "rest_trials": 10,
+          "accuracy": 0.7368421052631579,
+          "balanced_accuracy": 0.7388888888888889,
+          "confusion_matrix": [
+            [
+              7,
+              3
+            ],
+            [
+              2,
+              7
+            ]
+          ],
+          "direction_recall": {
+            "left": 0.7,
+            "right": 0.7777777777777778
+          },
+          "direction_candidate_window_coverage": 0.3684210526315789,
+          "candidate_direction_window_accuracy": 0.8571428571428571,
+          "rest_false_candidate_window_rate": 0.3
+        },
+        "Riemannian + LR": {
+          "direction_trials": 19,
+          "rest_trials": 10,
+          "accuracy": 0.7368421052631579,
+          "balanced_accuracy": 0.7388888888888889,
+          "confusion_matrix": [
+            [
+              7,
+              3
+            ],
+            [
+              2,
+              7
+            ]
+          ],
+          "direction_recall": {
+            "left": 0.7,
+            "right": 0.7777777777777778
+          },
+          "direction_candidate_window_coverage": 0.0,
+          "candidate_direction_window_accuracy": null,
+          "rest_false_candidate_window_rate": 0.0
+        }
+      }
+    }
+  }
+}

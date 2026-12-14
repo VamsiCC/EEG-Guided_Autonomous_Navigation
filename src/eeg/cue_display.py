@@ -1,5 +1,7 @@
 """Optional local visual prompts and live EEG prediction feedback."""
 
+import time
+
 
 class CueDisplay:
     def __init__(self):
@@ -59,8 +61,13 @@ class CueDisplay:
 class PredictionDisplay(CueDisplay):
     def __init__(self):
         super().__init__()
+        import tkinter as tk
+
         self.root.title("BrainNav live prediction")
+        self.root.geometry("780x480")
         self.button.configure(text="Start live test")
+        self.confirmed = False
+        self.confirm_button = tk.Button(self.root, font=("Helvetica", 19), command=self.confirm)
 
     def ready(self, stream):
         self.show("READY", "Use the imagined movement from calibration. Keep both hands still and your gaze centered.",
@@ -86,3 +93,22 @@ class PredictionDisplay(CueDisplay):
     def rejected(self, reason):
         self.title.configure(fg="#fcd34d")
         self.show("REJECTED", reason, "Live EEG prediction · signal quality")
+
+    def confirm(self):
+        self.confirmed = True
+
+    def confirm_prediction(self, stream, label, seconds):
+        self.confirmed = False
+        self.confirm_button.configure(text=f"Confirm {label.upper()} and send to robot")
+        self.confirm_button.pack(before=self.button, pady=4)
+        deadline = time.monotonic() + seconds
+        try:
+            while time.monotonic() < deadline:
+                self.poll()
+                if self.confirmed:
+                    return True
+                stream.wait(min(.05, max(0.0, deadline - time.monotonic())),
+                            on_poll=self.poll, allow_missing=True)
+            return False
+        finally:
+            self.confirm_button.pack_forget()

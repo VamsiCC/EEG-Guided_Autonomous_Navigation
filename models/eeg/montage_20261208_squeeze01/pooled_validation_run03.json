@@ -1,0 +1,260 @@
+{
+  "recorded": 30,
+  "accepted_counts": {
+    "rest": 10,
+    "right": 8,
+    "left": 8
+  },
+  "rejected": [
+    {
+      "file": "data/eeg/motor_8CH_20261208_squeeze/run03/trial_000_left.npz",
+      "reason": "large input amplitude / possible artifact or electrical interference"
+    },
+    {
+      "file": "data/eeg/motor_8CH_20261208_squeeze/run03/trial_001_right.npz",
+      "reason": "large input amplitude / possible artifact or electrical interference"
+    },
+    {
+      "file": "data/eeg/motor_8CH_20261208_squeeze/run03/trial_004_left.npz",
+      "reason": "large input amplitude / possible artifact or electrical interference"
+    },
+    {
+      "file": "data/eeg/motor_8CH_20261208_squeeze/run03/trial_028_right.npz",
+      "reason": "large input amplitude / possible artifact or electrical interference"
+    }
+  ],
+  "model_sha256": "ae8c1c08d04721c94456ba740415d4c3481299ed1e7ccfc6ed9995a9e4d0e8c4",
+  "metrics": {
+    "direction_trials": 16,
+    "rest_trials": 10,
+    "accuracy": 0.5625,
+    "balanced_accuracy": 0.5625,
+    "confusion_matrix": [
+      [
+        1,
+        7
+      ],
+      [
+        0,
+        8
+      ]
+    ],
+    "direction_recall": {
+      "left": 0.125,
+      "right": 1.0
+    },
+    "direction_candidate_window_coverage": 0.0,
+    "candidate_direction_window_accuracy": null,
+    "rest_false_candidate_window_rate": 0.0
+  },
+  "trial_predictions": [
+    {
+      "file": "data/eeg/motor_8CH_20261208_squeeze/run03/trial_002_rest.npz",
+      "label": "rest",
+      "probabilities": [
+        0.4208585281020274,
+        0.5791414718979726
+      ]
+    },
+    {
+      "file": "data/eeg/motor_8CH_20261208_squeeze/run03/trial_003_right.npz",
+      "label": "right",
+      "probabilities": [
+        0.4489101941756345,
+        0.5510898058243655
+      ]
+    },
+    {
+      "file": "data/eeg/motor_8CH_20261208_squeeze/run03/trial_005_rest.npz",
+      "label": "rest",
+      "probabilities": [
+        0.4523911628018955,
+        0.5476088371981045
+      ]
+    },
+    {
+      "file": "data/eeg/motor_8CH_20261208_squeeze/run03/trial_006_rest.npz",
+      "label": "rest",
+      "probabilities": [
+        0.49564914940797256,
+        0.5043508505920274
+      ]
+    },
+    {
+      "file": "data/eeg/motor_8CH_20261208_squeeze/run03/trial_007_left.npz",
+      "label": "left",
+      "probabilities": [
+        0.4608990580923895,
+        0.5391009419076105
+      ]
+    },
+    {
+      "file": "data/eeg/motor_8CH_20261208_squeeze/run03/trial_008_right.npz",
+      "label": "right",
+      "probabilities": [
+        0.4655987344910354,
+        0.5344012655089646
+      ]
+    },
+    {
+      "file": "data/eeg/motor_8CH_20261208_squeeze/run03/trial_009_right.npz",
+      "label": "right",
+      "probabilities": [
+        0.4514362679975966,
+        0.5485637320024034
+      ]
+    },
+    {
+      "file": "data/eeg/motor_8CH_20261208_squeeze/run03/trial_010_rest.npz",
+      "label": "rest",
+      "probabilities": [
+        0.44388579336842093,
+        0.5561142066315791
+      ]
+    },
+    {
+      "file": "data/eeg/motor_8CH_20261208_squeeze/run03/trial_011_left.npz",
+      "label": "left",
+      "probabilities": [
+        0.48135356567552023,
+        0.5186464343244798
+      ]
+    },
+    {
+      "file": "data/eeg/motor_8CH_20261208_squeeze/run03/trial_012_rest.npz",
+      "label": "rest",
+      "probabilities": [
+        0.4140110191824,
+        0.5859889808176
+      ]
+    },
+    {
+      "file": "data/eeg/motor_8CH_20261208_squeeze/run03/trial_013_left.npz",
+      "label": "left",
+      "probabilities": [
+        0.5099164663012914,
+        0.4900835336987086
+      ]
+    },
+    {
+      "file": "data/eeg/motor_8CH_20261208_squeeze/run03/trial_014_right.npz",
+      "label": "right",
+      "probabilities": [
+        0.43841571699559545,
+        0.5615842830044045
+      ]
+    },
+    {
+      "file": "data/eeg/motor_8CH_20261208_squeeze/run03/trial_015_right.npz",
+      "label": "right",
+      "probabilities": [
+        0.4638496765133553,
+        0.5361503234866447
+      ]
+    },
+    {
+      "file": "data/eeg/motor_8CH_20261208_squeeze/run03/trial_016_rest.npz",
+      "label": "rest",
+      "probabilities": [
+        0.4705695693458478,
+        0.5294304306541522
+      ]
+    },
+    {
+      "file": "data/eeg/motor_8CH_20261208_squeeze/run03/trial_017_left.npz",
+      "label": "left",
+      "probabilities": [
+        0.4307267783481141,
+        0.5692732216518859
+      ]
+    },
+    {
+      "file": "data/eeg/motor_8CH_20261208_squeeze/run03/trial_018_right.npz",
+      "label": "right",
+      "probabilities": [
+        0.44191353819753154,
+        0.5580864618024685
+      ]
+    },
+    {
+      "file": "data/eeg/motor_8CH_20261208_squeeze/run03/trial_019_left.npz",
+      "label": "left",
+      "probabilities": [
+        0.469787033215715,
+        0.530212966784285
+      ]
+    },
+    {
+      "file": "data/eeg/motor_8CH_20261208_squeeze/run03/trial_020_rest.npz",
+      "label": "rest",
+      "probabilities": [
+        0.472633915384739,
+        0.527366084615261
+      ]
+    },
+    {
+      "file": "data/eeg/motor_8CH_20261208_squeeze/run03/trial_021_rest.npz",
+      "label": "rest",
+      "probabilities": [
+        0.46628242633928985,
+        0.5337175736607102
+      ]
+    },
+    {
+      "file": "data/eeg/motor_8CH_20261208_squeeze/run03/trial_022_right.npz",
+      "label": "right",
+      "probabilities": [
+        0.451350168241771,
+        0.548649831758229
+      ]
+    },
+    {
+      "file": "data/eeg/motor_8CH_20261208_squeeze/run03/trial_023_left.npz",
+      "label": "left",
+      "probabilities": [
+        0.48012201147984734,
+        0.5198779885201527
+      ]
+    },
+    {
+      "file": "data/eeg/motor_8CH_20261208_squeeze/run03/trial_024_rest.npz",
+      "label": "rest",
+      "probabilities": [
+        0.47294172150103264,
+        0.5270582784989674
+      ]
+    },
+    {
+      "file": "data/eeg/motor_8CH_20261208_squeeze/run03/trial_025_left.npz",
+      "label": "left",
+      "probabilities": [
+        0.41826344223239376,
+        0.5817365577676062
+      ]
+    },
+    {
+      "file": "data/eeg/motor_8CH_20261208_squeeze/run03/trial_026_right.npz",
+      "label": "right",
+      "probabilities": [
+        0.4567738370367517,
+        0.5432261629632483
+      ]
+    },
+    {
+      "file": "data/eeg/motor_8CH_20261208_squeeze/run03/trial_027_rest.npz",
+      "label": "rest",
+      "probabilities": [
+        0.45718120919790417,
+        0.5428187908020958
+      ]
+    },
+    {
+      "file": "data/eeg/motor_8CH_20261208_squeeze/run03/trial_029_left.npz",
+      "label": "left",
+      "probabilities": [
+        0.443158841324068,
+        0.556841158675932
+      ]
+    }
+  ]
+}

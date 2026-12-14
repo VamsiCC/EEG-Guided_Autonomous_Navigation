@@ -142,7 +142,7 @@ Run commands from the repository root, using Python 3.10 or later:
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install -r requirements-eeg.txt
+python -m pip install -r requirements.txt
 python -m src.eeg check
 ```
 

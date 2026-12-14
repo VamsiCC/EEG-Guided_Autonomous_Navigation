@@ -2,13 +2,12 @@
 
 EECS 149 project: **EEG-guided autonomous destination selection for a TurtleBot**.
 
-This document describes the code in this checkout and the November 19, 2026
-recordings. For setup, GUI controls, and copyable terminal commands, use the
+This document preserves the system design and early recording experiments. For the December demo configuration, see the [live EEG guide](live_demo.md) and [model results](results.md). For setup, GUI controls, and copyable terminal commands, use the
 [data collection guide](eeg_data_collection.md).
 
 December 3 update: grouped three-model offline analysis and optional pre-cue
 baseline recording are now implemented. See the [new results](eeg_results_2026-12-03.md)
-and [December 17 work plan](demo_plan.md). Navigation is reported complete on
+and [December 17 work plan](archive/demo_plan_2026-12-03.md). Navigation is reported complete on
 the deployed robot; its connection to EEG must be checked against that deployment.
 
 ## 1. Goal and scope
@@ -136,7 +135,7 @@ the model.
 | [`turtlebot_control.py`](../src/navigation/plannedcntrl/plannedcntrl/turtlebot_control.py) | Cone snapshot collection, trajectory tracking, and `/cmd_vel` output |
 
 The EEG Python environment uses NumPy, SciPy, scikit-learn, and pylsl, as declared
-in [`requirements-eeg.txt`](../requirements-eeg.txt). The collection environment
+in [`requirements.txt`](../requirements.txt). The collection environment
 used Python 3.13 and GUI v5.0.8. Requirements specify version ranges rather than
 a fully pinned environment.
 

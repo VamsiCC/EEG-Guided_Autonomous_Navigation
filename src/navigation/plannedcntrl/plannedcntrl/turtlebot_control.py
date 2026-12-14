@@ -31,9 +31,10 @@ class TurtleBotController(Node):
         self.declare_parameter('path_mode', 'bezier')   # 'straight' or 'bezier'
         self.declare_parameter('cone_side', 'auto')
         side = self.get_parameter('cone_side').value
-        if side not in ('auto', 'left', 'right'):
-            raise ValueError('cone_side must be auto, left or right')
-        self.cone_side = None if side == 'auto' else side
+        if side not in ('auto', 'left', 'right', 'bci'):
+            raise ValueError('cone_side must be auto, left, right or bci')
+        self.bci_mode = side == 'bci'
+        self.cone_side = None if side in ('auto', 'bci') else side
         self.declare_parameter('k1', 1.0)
         self.declare_parameter('k2', 1.0)
         self.declare_parameter('offset_l', OFFSET_L)
@@ -55,6 +56,13 @@ class TurtleBotController(Node):
         self.t_start = None
         self.planned = False
         self.snapshot = []
+
+        if self.bci_mode:
+            self.create_service(Trigger, '/bci/select_left',
+                                lambda req, res: self.select_direction('left', res))
+            self.create_service(Trigger, '/bci/select_right',
+                                lambda req, res: self.select_direction('right', res))
+            self.get_logger().info('Waiting for a confirmed EEG destination.')
 
         self.get_logger().info(
             f'TurtleBot controller initialized: mode={self.path_mode}, '
@@ -123,7 +131,7 @@ class TurtleBotController(Node):
         self.pub.publish(control_cmd)
 
     def planning_callback(self, msg: PoseArray):
-        if self.planned:
+        if self.planned or (self.bci_mode and self.cone_side is None):
             return
 
         points = [(p.position.x, p.position.y) for p in msg.poses]
@@ -162,6 +170,19 @@ class TurtleBotController(Node):
             f'{self.trajectory[-1][0]:.1f}s'
         )
 
+    def select_direction(self, side, response):
+        """Latch one confirmed destination until the operator rearms."""
+        if not self.bci_mode or self.cone_side is not None or self.planned:
+            response.success = False
+            response.message = 'Selection unavailable; rearm before another destination.'
+            return response
+        self.cone_side = side
+        self.snapshot.clear()
+        response.success = True
+        response.message = f'Confirmed {side}; collecting cone frames.'
+        self.get_logger().info(response.message)
+        return response
+
     def replan_callback(self, request, response):
         """Plan again from wherever the robot is standing now."""
         self.pub.publish(Twist())
@@ -169,6 +190,12 @@ class TurtleBotController(Node):
         self.t_start = None
         self.snapshot = []
         self.planned = False
+        if self.bci_mode:
+            self.cone_side = None
+            response.success = True
+            response.message = 'Rearmed; waiting for a confirmed EEG destination.'
+            self.get_logger().info(response.message)
+            return response
         self.get_logger().info('Re-arming: collecting cone frames again.')
         response.success = True
         response.message = f'collecting {SNAPSHOT_FRAMES} frames, mode={self.path_mode}'

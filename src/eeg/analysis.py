@@ -357,7 +357,7 @@ def analyze_recording(directory, output, audit_session=None, folds=5, permutatio
         matplotlib.use("Agg")
         import matplotlib.pyplot as plt
     except ImportError as exc:
-        raise RuntimeError("Install analysis dependencies: python -m pip install -r requirements-eeg-analysis.txt") from exc
+        raise RuntimeError("Install analysis dependencies: python -m pip install -r requirements.txt") from exc
     rows, metadata, rejected = load_trials(directory, max_ptp_uv)
     if len({r[3] for r in rows}) != len(rows):
         raise ValueError("Duplicate EEG trials in training data")
