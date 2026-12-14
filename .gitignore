@@ -1,0 +1,47 @@
+# Local-only ignore configuration
+.gitignore
+
+# macOS and editor metadata
+.DS_Store
+.AppleDouble
+.LSOverride
+.idea/
+.vscode/
+*.swp
+
+# Python environments and generated files
+.venv/
+.venv-*/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# ROS 2 / colcon build outputs
+/build/
+/install/
+/log/
+
+# Local recordings and experiment artifacts (existing tracked files retained)
+data/eeg/*
+!data/eeg/motor_8CH_20261208_squeeze/
+data/eeg/motor_8CH_20261208_squeeze/*
+!data/eeg/motor_8CH_20261208_squeeze/run01/
+data/eeg/motor_8CH_20261208_squeeze/run01/*
+!data/eeg/motor_8CH_20261208_squeeze/run01/trial_*.npz
+
+models/eeg/*
+!models/eeg/montage_20261208_squeeze01/
+models/eeg/montage_20261208_squeeze01/*
+!models/eeg/montage_20261208_squeeze01/results.json
+!models/eeg/montage_20261208_squeeze01/pilot_validation_run02.json
+!models/eeg/montage_20261208_squeeze01/pooled_validation_run03.json
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
